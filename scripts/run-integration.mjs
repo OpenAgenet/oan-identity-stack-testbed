@@ -17,7 +17,7 @@ const selected = manifest.topologies.filter(topology => (!id || topology.id === 
 if (!selected.length) throw new Error('Unknown topology; see config/topologies.json');
 for (const topology of selected) {
   const report = await runTopology(topology, resolve(root, '.state/integration-reports'));
-  console.log(JSON.stringify({ topology: topology.id, level: topology.level, status: report.status, reason: report.reason, cases: report.cases, components: report.components }, null, 2));
+  console.log(JSON.stringify({ topology: topology.id, level: topology.level, acceptanceRevision: report.acceptanceRevision, scope: report.scope, status: report.status, reason: report.reason, cases: report.cases, components: report.components }, null, 2));
   if (report.status === 'failed') process.exitCode = 1;
   if (report.status === 'blocked' && process.argv.includes('--require-ready')) process.exitCode = 2;
 }

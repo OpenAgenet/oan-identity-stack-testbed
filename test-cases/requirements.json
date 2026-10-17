@@ -1,0 +1,234 @@
+{
+  "schemaVersion": 1,
+  "requirements": [
+    {
+      "id": "L0-PUBLICATION",
+      "level": "L0",
+      "owner": [
+        "oan-sdk-ts",
+        "oan-community-skill"
+      ],
+      "scenarios": [
+        "sdk-register-discover",
+        "tools-register-discover",
+        "skill-register-discover"
+      ],
+      "acceptance": [
+        "remote registration/discovery result and artifact availability are explicit; full trust verdict belongs to L1 evidence verification",
+        "resolved DID equals requested resource DID",
+        "discovered endpoint matches the published DID Document",
+        "no business operation is executed"
+      ]
+    },
+    {
+      "id": "L1-EVIDENCE",
+      "level": "L1",
+      "owner": [
+        "oan-identity-runtime",
+        "oan-sdk-ts"
+      ],
+      "scenarios": [
+        "runtime-mcp",
+        "runtime-a2a-l1"
+      ],
+      "acceptance": [
+        "DID Document, registration VC, package and trust status are independently checked",
+        "unknown or stale evidence is never reported as verified",
+        "resource identity is not replaced by controller identity"
+      ]
+    },
+    {
+      "id": "MUTUAL-HANDSHAKE",
+      "level": "mutual",
+      "owner": [
+        "oan-identity-runtime",
+        "oan-community-skill"
+      ],
+      "scenarios": [
+        "skill-hermes-mutual",
+        "tools-mutual"
+      ],
+      "acceptance": [
+        "both resources prove possession of their own keys",
+        "challenge, audience, purpose, expiry and nonce are bound",
+        "missing final confirmation, reflection and replay are rejected",
+        "no business operation is invoked"
+      ]
+    },
+    {
+      "id": "L2-BINDING",
+      "level": "L2",
+      "owner": [
+        "oan-identity-runtime",
+        "oan-protocol-common"
+      ],
+      "scenarios": [
+        "runtime-a2a-l2",
+        "runtime-mcp-stdio-l2",
+        "runtime-http-l2",
+        "skill-protected-call",
+        "runtime-mcp-http-l2"
+      ],
+      "acceptance": [
+        "real request and result are signed and correlated",
+        "authorization is checked before the handler",
+        "tampered or wrong-bound messages fail before side effects",
+        "trustedResult is reported only after response verification"
+      ]
+    },
+    {
+      "id": "REPLAY-DURABILITY",
+      "level": "L2",
+      "owner": [
+        "oan-identity-runtime",
+        "oan-identity-sidecar"
+      ],
+      "scenarios": [
+        "runtime-a2a-l2",
+        "sidecar-a2a-l2"
+      ],
+      "acceptance": [
+        "replay is rejected once",
+        "replay state survives process restart",
+        "concurrent duplicate operation has at most one business effect"
+      ]
+    },
+    {
+      "id": "MCP-PROFILES",
+      "level": "L1",
+      "owner": [
+        "oan-identity-runtime",
+        "oan-identity-sidecar"
+      ],
+      "scenarios": [
+        "runtime-mcp",
+        "runtime-mcp-stdio-l2",
+        "sidecar-mcp-l2",
+        "hermes-mcp-l2"
+      ],
+      "acceptance": [
+        "stdio is labelled local IPC",
+        "HTTP protects tool name, schema/version, arguments and result digest",
+        "OAuth/session context cannot silently replace OAN resource identity"
+      ]
+    },
+    {
+      "id": "A2A-PROFILES",
+      "level": "L2",
+      "owner": [
+        "oan-identity-runtime",
+        "oan-identity-sidecar"
+      ],
+      "scenarios": [
+        "runtime-a2a-l2",
+        "sidecar-a2a-l2"
+      ],
+      "acceptance": [
+        "Task, taskId, final result and stream sequence are bound",
+        "callback/artifact from another DID is rejected",
+        "incomplete stream is not reported as completed"
+      ]
+    },
+    {
+      "id": "HERMES-ADAPTER",
+      "level": "mutual",
+      "owner": [
+        "oan-community-skill",
+        "oan-identity-runtime"
+      ],
+      "scenarios": [
+        "skill-hermes-mutual",
+        "hermes-outbound-a2a-l2"
+      ],
+      "acceptance": [
+        "pinned Hermes runtime and actual adapter are observed",
+        "Skill-only mutual verification is distinguished from protected invocation",
+        "missing runtime capability is blocked, never downgraded silently"
+      ]
+    },
+    {
+      "id": "SKILL-PATH",
+      "level": "mutual",
+      "owner": [
+        "oan-community-skill"
+      ],
+      "scenarios": [
+        "skill-hermes-mutual",
+        "skill-protected-call"
+      ],
+      "acceptance": [
+        "registration/discovery and bilateral verification work without protocol plugin",
+        "private keys stay in local Runtime and out of model/tool output",
+        "user receives precise verification status and recovery action"
+      ]
+    },
+    {
+      "id": "SIDECAR-ENVELOPE",
+      "level": "L2",
+      "owner": [
+        "oan-identity-sidecar",
+        "oan-protocol-common"
+      ],
+      "scenarios": [
+        "sidecar-a2a-l2",
+        "sidecar-mcp-l2"
+      ],
+      "acceptance": [
+        "verified principal, request id and body digest survive ingress",
+        "forged headers and direct backend bypass fail",
+        "sidecar cannot impersonate the resource"
+      ]
+    },
+    {
+      "id": "GATEWAY-ISOLATION",
+      "level": "L2",
+      "owner": [
+        "oan-identity-gateway",
+        "oan-protocol-common"
+      ],
+      "scenarios": [
+        "gateway-http-l2"
+      ],
+      "acceptance": [
+        "tenant/session isolation is enforced",
+        "gateway delegation is explicit and bounded",
+        "HTTP/TLS target policy is enforced without weakening certificate checks"
+      ]
+    },
+    {
+      "id": "STORAGE-RECOVERY",
+      "level": "L2",
+      "owner": [
+        "oan-identity-runtime"
+      ],
+      "scenarios": [
+        "runtime-a2a-l2"
+      ],
+      "acceptance": [
+        "encrypted provider references and leases are used",
+        "lock/expiry prevents signing",
+        "restart and publication uncertainty do not create a new DID"
+      ]
+    },
+    {
+      "id": "EVIDENCE-REPORTING",
+      "level": "L0",
+      "owner": [
+        "oan-identity-runtime",
+        "oan-community-skill",
+        "oan-identity-sidecar",
+        "oan-identity-gateway"
+      ],
+      "scenarios": [
+        "sdk-register-discover",
+        "runtime-mcp",
+        "sidecar-a2a-l2",
+        "gateway-http-l2"
+      ],
+      "acceptance": [
+        "signature, document binding, registration trust, freshness, replay and authorization are separate fields",
+        "reports contain references and codes only, never keys or raw credentials"
+      ]
+    }
+  ]
+}

@@ -4,12 +4,18 @@
 /** Lab extension contract, not an OAN wire format or substitute for a component API. */
 export type Protocol = 'a2a' | 'mcp-http' | 'mcp-stdio' | 'http' | 'hermes-a2a';
 export type Level = 'native' | 'L0' | 'L1' | 'mutual' | 'L2';
-export type Fault = 'none' | 'tampered-request' | 'tampered-response' | 'wrong-audience' | 'wrong-identity' | 'expired' | 'replay' | 'bypass' | 'forged-principal';
+export type Fault = 'none' | 'tampered-request' | 'tampered-response' | 'wrong-audience' | 'wrong-identity' | 'expired' | 'replay' | 'bypass' | 'forged-principal'
+  | 'invalid-evidence' | 'unknown-status' | 'controller-substitution' | 'wrong-purpose'
+  | 'missing-confirmation' | 'reflection' | 'unauthorized-operation'
+  | 'restart-replay' | 'concurrent-replay' | 'vault-locked' | 'wrong-tenant' | 'ipc-impersonation'
+  | 'stream-gap' | 'stream-reordered' | 'callback-substitution' | 'artifact-substitution';
 export interface PublicActor { identityRef: string; did: string; role: 'resource' | 'controller'; }
 export interface Topology {
   id: string; level: Level; protocol: Protocol;
   path: 'native' | 'embedded' | 'sidecar' | 'gateway' | 'skill' | 'tools';
   adapterModule?: string;
+  /** Extra acceptance suites; passing synchronous calls alone does not certify these. */
+  suites?: Array<'lifecycle' | 'isolation' | 'stream'>;
   actors?: { caller: PublicActor; resource: PublicActor };
 }
 export interface Context {
@@ -24,7 +30,10 @@ export interface Observation {
   /** Code/ref only: never raw identity bundles, tokens or private material. */
   errorCode?: string; evidenceRefs?: string[];
   publication?: { resourceDid: string; resolvedDid: string; endpointMatched: boolean; state: 'registered' | 'discovered' };
-  verification?: { localDid: string; peerDid: string; registrationTrust: 'verified' | 'unknown' | 'rejected'; mutual: boolean; requestBound: boolean; responseBound: boolean; authorized: boolean; replayChecked: boolean };
+  verification?: { localDid: string; peerDid: string; registrationTrust: 'verified' | 'unknown' | 'rejected'; mutual: boolean; requestBound: boolean; responseBound: boolean; authorized: boolean; replayChecked: boolean;
+    /** Independently obtained local results, not the remote peer's self-declared state. */
+    confirmations?: { caller: 'confirmed' | 'pending'; resource: 'confirmed' | 'pending' };
+  };
 }
 export interface Adapter {
   contractVersion: 1;

@@ -6,12 +6,34 @@ import { access, mkdir, readFile, writeFile } from 'node:fs/promises';
 import { resolve, join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { randomUUID } from 'node:crypto';
-import type { Adapter, Context, Fault, Topology } from './contracts.js';
+import type { Adapter, Context, Fault, Level, Topology } from './contracts.js';
 import { openFixture } from './fixture.js';
 import { nativeRecord } from './clients.js';
 export const requiredFaults: Fault[] = ['tampered-request', 'tampered-response', 'wrong-audience', 'wrong-identity', 'expired', 'replay', 'bypass', 'forged-principal'];
+/** Acceptance gates are layer-specific; capabilities must advertise real fault injection. */
+export function faultsForLevel(level: Level): Fault[] {
+  const evidence: Fault[] = ['invalid-evidence','unknown-status','controller-substitution'];
+  const handshake: Fault[] = ['wrong-audience','wrong-identity','wrong-purpose','expired','replay','missing-confirmation','reflection'];
+  if (level === 'L1') return evidence;
+  if (level === 'mutual') return [...evidence,...handshake];
+  if (level === 'L2') return [...requiredFaults,...evidence,'wrong-purpose','missing-confirmation','reflection','unauthorized-operation'];
+  return [];
+}
+export function faultsForTopology(topology: Topology): Fault[] {
+  const suites: Record<string, Fault[]> = {
+    lifecycle: ['restart-replay','concurrent-replay','vault-locked'],
+    isolation: ['wrong-tenant','ipc-impersonation'],
+    stream: ['stream-gap','stream-reordered','callback-substitution','artifact-substitution'],
+  };
+  return [...new Set([...faultsForLevel(topology.level),...(topology.suites ?? []).flatMap(suite => suites[suite])])];
+}
+export function expectedExecutions(level: Level, fault: Fault): number {
+  return level === 'L2' && ['tampered-response','replay','restart-replay','concurrent-replay','stream-gap','stream-reordered','artifact-substitution'].includes(fault) ? 1 : 0;
+}
 export function validateTopology(topology: Topology) {
   if (!/^[a-z0-9-]+$/.test(topology.id) || !['a2a','mcp-http','mcp-stdio','http','hermes-a2a'].includes(topology.protocol) || !['native','L0','L1','mutual','L2'].includes(topology.level) || !['native','embedded','sidecar','gateway','skill','tools'].includes(topology.path)) throw new Error('invalid_topology');
+  if (topology.suites && (!Array.isArray(topology.suites) || topology.level !== 'L2' || topology.suites.some(suite => !['lifecycle','isolation','stream'].includes(suite)))) throw new Error('invalid_acceptance_suite');
+  if (topology.suites?.includes('stream') && !['a2a','hermes-a2a'].includes(topology.protocol)) throw new Error('a2a_stream_suite_required');
   if (topology.level !== 'native' && topology.actors) {
     const { caller, resource } = topology.actors;
     if ([caller,resource].some(actor => !/^did:oan:[A-Za-z0-9]+:[A-Za-z0-9]+$/.test(actor.did) || !actor.identityRef || actor.role !== 'resource') || caller.did === resource.did || caller.identityRef === resource.identityRef) throw new Error('distinct_resource_identities_required');
@@ -23,7 +45,7 @@ async function count(ledger: string, value: string) {
 }
 export async function runTopology(topology: Topology, output = '.state/integration') {
   validateTopology(topology);
-  const report = { schemaVersion: 1, topology: topology.id, level: topology.level, status: 'blocked', reason: '', cases: [] as Array<{fault: Fault; status: string}>, components: [] as Array<{name:string; version:string}> };
+  const report = { schemaVersion: 2, acceptanceRevision: 2, scope: ['synchronous',...(topology.suites ?? [])], topology: topology.id, level: topology.level, status: 'blocked', reason: '', cases: [] as Array<{fault: Fault; status: string}>, components: [] as Array<{name:string; version:string}> };
   const runId = randomUUID(); const directory = resolve(output, runId);
   await mkdir(directory, { recursive: true, mode: 0o700 });
   const context: Context = { protocol: topology.protocol, runId, directory, ledger: join(directory,'ledger.jsonl'), topology };
@@ -41,7 +63,7 @@ export async function runTopology(topology: Topology, output = '.state/integrati
       assert.ok(capabilities.components.length > 0 && capabilities.components.every(c => c.name && c.version));
       report.components = capabilities.components.map(c => ({name:c.name,version:c.version}));
       if (!capabilities.levels.includes(topology.level)) { report.reason = 'component_capability_unavailable'; return report; }
-      if (topology.level === 'L2' && requiredFaults.some(fault => !capabilities.faults.includes(fault))) { report.reason = 'required_negative_cases_unavailable'; return report; }
+      if (faultsForTopology(topology).some(fault => !capabilities.faults.includes(fault))) { report.reason = 'required_negative_cases_unavailable'; return report; }
     }
     if (topology.protocol === 'hermes-a2a' && !adapter) { report.reason = 'hermes_requires_execution_adapter'; return report; }
     if (topology.protocol !== 'hermes-a2a') closeFixture = await openFixture(context);
@@ -51,6 +73,7 @@ export async function runTopology(topology: Topology, output = '.state/integrati
     else {
       const result = await adapter.exercise({level:topology.level,fault:'none',value,requestId:randomUUID()});
       assert.equal(result.outcome,'accepted');
+      assert.ok(result.evidenceRefs?.length && result.evidenceRefs.every(ref => typeof ref === 'string' && ref.length > 0),'redacted_component_evidence_references_required');
       if (topology.level === 'L0') {
         assert.ok(result.publication);
         assert.equal(result.publication.resourceDid,topology.actors!.resource.did);
@@ -62,24 +85,28 @@ export async function runTopology(topology: Topology, output = '.state/integrati
         const v = result.verification; assert.ok(v);
         assert.equal(v.localDid,topology.actors!.caller.did); assert.equal(v.peerDid,topology.actors!.resource.did);
         assert.equal(v.registrationTrust,'verified');
-        if (topology.level === 'mutual' || topology.level === 'L2') assert.equal(v.mutual,true);
+        if (topology.level === 'mutual' || topology.level === 'L2') {
+          assert.equal(v.mutual,true);
+          assert.equal(v.confirmations?.caller,'confirmed');
+          assert.equal(v.confirmations?.resource,'confirmed');
+        }
         if (topology.level === 'L2') for (const flag of ['requestBound','responseBound','authorized','replayChecked'] as const) assert.equal(v[flag],true);
       }
       if (topology.level === 'L2') assert.equal(result.trustedResult,true);
     }
     // In-process protocol fixtures always use the lab-owned ledger. Only externally hosted
     // Hermes can supply a separately reviewed observer; an adapter cannot replace native evidence.
-    if (topology.protocol === 'hermes-a2a' && topology.level === 'L2') assert.ok(context.observation,'external_hermes_execution_observer_required');
+    if (topology.protocol === 'hermes-a2a') assert.ok(context.observation,'external_hermes_execution_observer_required');
     const executions = (token: string) => topology.protocol === 'hermes-a2a' && context.observation ? context.observation.count(token) : count(context.ledger,token);
     if (topology.level === 'native' || topology.level === 'L2') assert.equal(await executions(value),1,'business execution must be independently observed exactly once');
-    else assert.equal(await count(context.ledger,value),0,'registration/verification must not execute business operations');
+    else assert.equal(await executions(value),0,'registration/verification must not execute business operations');
     report.cases.push({fault:'none',status:'passed'});
-    if (topology.level === 'L2') for (const fault of requiredFaults) {
+    for (const fault of faultsForTopology(topology)) {
       const token = `${runId}:${fault}`;
-      const result = await adapter!.exercise({level:'L2',fault,value:token,requestId:randomUUID()});
+      const result = await adapter!.exercise({level:topology.level,fault,value:token,requestId:randomUUID()});
       assert.equal(result.outcome,'rejected'); assert.equal(result.trustedResult,false); assert.ok(result.errorCode);
       // Response tampering follows one legitimate execution; replay attempts must not duplicate it.
-      assert.equal(await executions(token), ['tampered-response','replay'].includes(fault) ? 1 : 0,`${fault}: unexpected backend execution count`);
+      assert.equal(await executions(token), expectedExecutions(topology.level,fault),`${fault}: unexpected backend execution count`);
       report.cases.push({fault,status:'passed'});
     }
     report.status='passed'; report.reason='';

@@ -75,7 +75,27 @@
     ],
     "limitations": [
       "adapter is trusted test code, not independent cryptographic attestation",
-      "stream/callback/restart/multi-tenant/Skill execution acceptance requires additional drivers and cases"
-    ]
+      "suite drivers must use real components; inventory validation alone does not validate cryptography",
+      "stream suite uses A2A Task semantics; MCP streaming needs separate protocol-specific acceptance",
+      "registration/publication recovery, provider portability, OAuth coexistence and autonomous Skill host behavior require additional drivers"
+    ],
+    "acceptanceRevision": 2,
+    "extendedSuites": {
+      "lifecycle": [
+        "restart-replay",
+        "concurrent-replay",
+        "vault-locked"
+      ],
+      "isolation": [
+        "wrong-tenant",
+        "ipc-impersonation"
+      ],
+      "stream": [
+        "stream-gap",
+        "stream-reordered",
+        "callback-substitution",
+        "artifact-substitution"
+      ]
+    }
   }
 }

@@ -223,8 +223,8 @@
       "adapterModule": "./adapters/hermes-mcp-l2.mjs",
       "actors": {
         "caller": {
-          "did": "did:oan:HmxwA:SXWsx7mmn6Wj29XudWTaZWhMaKRQ78Bu",
-          "identityRef": ".state/identities/resources/a2a-a/identity.json",
+          "did": "did:oan:HmxwA:AojPGpyuiq96TxDKQ2AutMLzcZXvvT1T",
+          "identityRef": ".state/identities/resources/hermes-a/identity.json",
           "role": "resource"
         },
         "resource": {
@@ -268,6 +268,176 @@
         "resource": {
           "did": "did:oan:HmxwA:gLBBNzUhuNPC1hP3gTM22rEE1eDy5bPy",
           "identityRef": ".state/identities/resources/a2a-b/identity.json",
+          "role": "resource"
+        }
+      }
+    },
+    {
+      "id": "runtime-a2a-l2-complete",
+      "level": "L2",
+      "protocol": "a2a",
+      "path": "embedded",
+      "adapterModule": "./adapters/runtime-a2a-l2.mjs",
+      "actors": {
+        "caller": {
+          "did": "did:oan:HmxwA:SXWsx7mmn6Wj29XudWTaZWhMaKRQ78Bu",
+          "identityRef": ".state/identities/resources/a2a-a/identity.json",
+          "role": "resource"
+        },
+        "resource": {
+          "did": "did:oan:HmxwA:gLBBNzUhuNPC1hP3gTM22rEE1eDy5bPy",
+          "identityRef": ".state/identities/resources/a2a-b/identity.json",
+          "role": "resource"
+        }
+      },
+      "suites": [
+        "lifecycle",
+        "isolation",
+        "stream"
+      ]
+    },
+    {
+      "id": "sidecar-a2a-l2-complete",
+      "level": "L2",
+      "protocol": "a2a",
+      "path": "sidecar",
+      "adapterModule": "./adapters/sidecar-a2a.mjs",
+      "actors": {
+        "caller": {
+          "did": "did:oan:HmxwA:SXWsx7mmn6Wj29XudWTaZWhMaKRQ78Bu",
+          "identityRef": ".state/identities/resources/a2a-a/identity.json",
+          "role": "resource"
+        },
+        "resource": {
+          "did": "did:oan:HmxwA:gLBBNzUhuNPC1hP3gTM22rEE1eDy5bPy",
+          "identityRef": ".state/identities/resources/a2a-b/identity.json",
+          "role": "resource"
+        }
+      },
+      "suites": [
+        "lifecycle",
+        "isolation",
+        "stream"
+      ]
+    },
+    {
+      "id": "gateway-http-l2-complete",
+      "level": "L2",
+      "protocol": "http",
+      "path": "gateway",
+      "adapterModule": "./adapters/gateway-http.mjs",
+      "actors": {
+        "caller": {
+          "did": "did:oan:HmxwA:SXWsx7mmn6Wj29XudWTaZWhMaKRQ78Bu",
+          "identityRef": ".state/identities/resources/a2a-a/identity.json",
+          "role": "resource"
+        },
+        "resource": {
+          "did": "did:oan:HmxwA:gLBBNzUhuNPC1hP3gTM22rEE1eDy5bPy",
+          "identityRef": ".state/identities/resources/a2a-b/identity.json",
+          "role": "resource"
+        }
+      },
+      "suites": [
+        "lifecycle",
+        "isolation"
+      ]
+    },
+    {
+      "id": "runtime-mcp-stdio-l2-complete",
+      "level": "L2",
+      "protocol": "mcp-stdio",
+      "path": "embedded",
+      "adapterModule": "./adapters/runtime-mcp-stdio-l2.mjs",
+      "actors": {
+        "caller": {
+          "did": "did:oan:HmxwA:SXWsx7mmn6Wj29XudWTaZWhMaKRQ78Bu",
+          "identityRef": ".state/identities/resources/a2a-a/identity.json",
+          "role": "resource"
+        },
+        "resource": {
+          "did": "did:oan:HmxwA:VpDHtorB7AnX1eec6tDu5Y6oDyhsDRbP",
+          "identityRef": ".state/identities/resources/mcp/identity.json",
+          "role": "resource"
+        }
+      },
+      "suites": [
+        "lifecycle",
+        "isolation"
+      ]
+    },
+    {
+      "id": "runtime-mcp-http-l2",
+      "level": "L2",
+      "protocol": "mcp-http",
+      "path": "embedded",
+      "adapterModule": "./adapters/runtime-mcp-http-l2.mjs",
+      "actors": {
+        "caller": {
+          "did": "did:oan:HmxwA:SXWsx7mmn6Wj29XudWTaZWhMaKRQ78Bu",
+          "identityRef": ".state/identities/resources/a2a-a/identity.json",
+          "role": "resource"
+        },
+        "resource": {
+          "did": "did:oan:HmxwA:VpDHtorB7AnX1eec6tDu5Y6oDyhsDRbP",
+          "identityRef": ".state/identities/resources/mcp/identity.json",
+          "role": "resource"
+        }
+      }
+    },
+    {
+      "id": "runtime-a2a-l1",
+      "level": "L1",
+      "protocol": "a2a",
+      "path": "embedded",
+      "adapterModule": "./adapters/runtime-a2a-l1.mjs",
+      "actors": {
+        "caller": {
+          "did": "did:oan:HmxwA:SXWsx7mmn6Wj29XudWTaZWhMaKRQ78Bu",
+          "identityRef": ".state/identities/resources/a2a-a/identity.json",
+          "role": "resource"
+        },
+        "resource": {
+          "did": "did:oan:HmxwA:gLBBNzUhuNPC1hP3gTM22rEE1eDy5bPy",
+          "identityRef": ".state/identities/resources/a2a-b/identity.json",
+          "role": "resource"
+        }
+      }
+    },
+    {
+      "id": "skill-register-discover",
+      "level": "L0",
+      "protocol": "http",
+      "path": "skill",
+      "adapterModule": "./adapters/skill-register-discover.mjs",
+      "actors": {
+        "caller": {
+          "did": "did:oan:HmxwA:SXWsx7mmn6Wj29XudWTaZWhMaKRQ78Bu",
+          "identityRef": ".state/identities/resources/a2a-a/identity.json",
+          "role": "resource"
+        },
+        "resource": {
+          "did": "did:oan:HmxwA:gLBBNzUhuNPC1hP3gTM22rEE1eDy5bPy",
+          "identityRef": ".state/identities/resources/a2a-b/identity.json",
+          "role": "resource"
+        }
+      }
+    },
+    {
+      "id": "tools-mutual",
+      "level": "mutual",
+      "protocol": "mcp-stdio",
+      "path": "tools",
+      "adapterModule": "./adapters/tools-mutual.mjs",
+      "actors": {
+        "caller": {
+          "did": "did:oan:HmxwA:SXWsx7mmn6Wj29XudWTaZWhMaKRQ78Bu",
+          "identityRef": ".state/identities/resources/a2a-a/identity.json",
+          "role": "resource"
+        },
+        "resource": {
+          "did": "did:oan:HmxwA:VpDHtorB7AnX1eec6tDu5Y6oDyhsDRbP",
+          "identityRef": ".state/identities/resources/mcp/identity.json",
           "role": "resource"
         }
       }
