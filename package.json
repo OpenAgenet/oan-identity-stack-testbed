@@ -19,7 +19,8 @@
     "server": "node scripts/server.mjs",
     "integration": "npm run build && node scripts/run-integration.mjs",
     "integration:native": "npm run build && node scripts/run-integration.mjs --native",
-    "integration:validate": "node scripts/validate-integration-coverage.mjs"
+    "integration:validate": "node scripts/validate-integration-coverage.mjs",
+    "feasibility": "npm --prefix ../oan-sdk-ts run build && npm --prefix ../oan-identity-runtime run build && npm run build && node --test test-cases/feasibility/*.test.mjs"
   },
   "dependencies": {
     "@a2a-js/sdk": "1.3.0",

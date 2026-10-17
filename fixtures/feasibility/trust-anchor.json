@@ -1,0 +1,12 @@
+{
+  "mode": "pinned-root",
+  "rootDid": "did:oan:RtAAn:2Xr85ZCniRMWQ1FzsB752VU5L38WcBic",
+  "verificationMethod": "did:oan:RtAAn:2Xr85ZCniRMWQ1FzsB752VU5L38WcBic#key-1",
+  "publicKeyJwk": {
+    "kty": "OKP",
+    "crv": "Ed25519",
+    "x": "wP-zyusEaHphqRYIwTqjnhtLYEr2gCn9CySPsoPzXqQ"
+  },
+  "source": "oan-design-docs/genesis/nodes/genesis-root/did-document.json",
+  "note": "Explicit test trust configuration; no independent latest on-chain governance verification."
+}

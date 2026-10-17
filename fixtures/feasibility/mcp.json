@@ -1,0 +1,311 @@
+{
+  "schemaVersion": 1,
+  "source": "https://www.openagenet.xyz/discovery/index/resources/did%3Aoan%3AHmxwA%3AVpDHtorB7AnX1eec6tDu5Y6oDyhsDRbP",
+  "observedAt": "2026-10-17T11:38:07.313Z",
+  "trustAnchorMode": "pinned-root",
+  "package": {
+    "createdAt": "2026-10-17T09:11:34.691648268Z",
+    "didDocument": {
+      "@context": [
+        "https://www.w3.org/ns/did/v1",
+        "https://openagenet.xyz/did-oan-specs/v1",
+        "https://w3id.org/security/suites/ed25519-2020/v1"
+      ],
+      "assertionMethod": [
+        "did:oan:HmxwA:VpDHtorB7AnX1eec6tDu5Y6oDyhsDRbP#key-1"
+      ],
+      "authentication": [
+        "did:oan:HmxwA:VpDHtorB7AnX1eec6tDu5Y6oDyhsDRbP#key-1"
+      ],
+      "capabilityInvocation": [
+        "did:oan:HmxwA:VpDHtorB7AnX1eec6tDu5Y6oDyhsDRbP#key-1"
+      ],
+      "controller": "did:oan:HmxwA:hLfo6gsG2a4objjuq29R9UVS151iAtyF",
+      "id": "did:oan:HmxwA:VpDHtorB7AnX1eec6tDu5Y6oDyhsDRbP",
+      "oanMetadata": {
+        "authorizedDomains": [
+          "technology.communication_systems",
+          "technology.software_engineering"
+        ],
+        "capabilityTags": [
+          "mcp_server",
+          "mcp",
+          "local-testing",
+          "test-lab"
+        ],
+        "controllerDid": "did:oan:HmxwA:hLfo6gsG2a4objjuq29R9UVS151iAtyF",
+        "implementationLinks": [
+          {
+            "relation": "source",
+            "targetDid": "did:oan:HmxwA:VpDHtorB7AnX1eec6tDu5Y6oDyhsDRbP",
+            "targetService": "https://github.com/OpenAgenet/oan-agent-integration-lab",
+            "targetType": "mcp_server"
+          },
+          {
+            "relation": "repository",
+            "targetDid": "did:oan:HmxwA:VpDHtorB7AnX1eec6tDu5Y6oDyhsDRbP",
+            "targetService": "https://github.com/OpenAgenet/oan-agent-integration-lab",
+            "targetType": "mcp_server"
+          }
+        ],
+        "packageInfo": {
+          "version": "0.1.0.2",
+          "versionScheme": "upstream"
+        },
+        "protocolBindings": [
+          {
+            "id": "did:oan:HmxwA:VpDHtorB7AnX1eec6tDu5Y6oDyhsDRbP#binding-primary",
+            "protocol": "mcp",
+            "serviceRef": "#mcp",
+            "sourceFormat": "OpenAgenet OAN Agent Integration Lab resource description"
+          }
+        ],
+        "publisherDid": "did:oan:HmxwA:hLfo6gsG2a4objjuq29R9UVS151iAtyF",
+        "resourceDescription": {
+          "capabilityDescription": "The official MCP SDK 1.32.1 implements Streamable HTTP, initialize-time version negotiation, tool listing, an echo tool and an isolated ledger tool. Protocol version is negotiated by the SDK rather than inferred from the lab package version. OAN identity integration is planned; native requests are not yet authenticated using OAN.",
+          "capabilityTags": [
+            "mcp_server",
+            "mcp",
+            "local-testing",
+            "test-lab"
+          ],
+          "description": "OAN Integration Lab MCP Server is a same-host integration-test resource in the private OAN Agent Integration Lab. Its callable service endpoint is http://127.0.0.1:4201/mcp. The address 127.0.0.1 refers to the caller's own machine; a matching lab instance must run on that machine before calls can succeed. The official MCP SDK 1.32.1 implements Streamable HTTP, initialize-time version negotiation, tool listing, an echo tool and an isolated ledger tool. Protocol version is negotiated by the SDK rather than inferred from the lab package version. The lab implementation version remains 0.1.0; OAN package version 0.1.0.2 identifies only a registration-metadata revision. This resource has its own DID and signing key. Its separate controller authorizes registration and DID document updates, and does not replace the resource key for peer communication. Registration and Discovery provide reusable identity records. The native protocol service does not yet enforce OAN mutual authentication or signed business requests. Runtime, Sidecar, Gateway and Skill integrations require additional implementation and tests before any L1 or L2 claim. The private repository is a source reference, not an interface schema, downloadable package or public remote service. Availability of this identity record does not establish that the local process is currently running. Standard protocol messages are the current service inputs and deterministic protocol responses are its outputs.",
+          "inputSchema": {
+            "description": "MCP initialize/listTools/callTool requests; echo accepts text and record accepts value."
+          },
+          "name": "OAN Integration Lab MCP Server",
+          "outputSchema": {
+            "description": "MCP tool results and protocol errors."
+          },
+          "useCaseExamples": [
+            "Same-host native protocol interoperability testing",
+            "Reusing registered identities during OAN component development",
+            "Future OAN mutual-authentication and request-binding integration tests"
+          ],
+          "version": "0.1.0"
+        },
+        "resourceType": "mcp_server",
+        "subjectType": "mcp_server"
+      },
+      "proof": {
+        "created": "2026-10-17T09:11:34Z",
+        "proofPurpose": "assertionMethod",
+        "proofValue": "z3dwVwUZe5nFXXSDxCWohAqTvQJAxzXD4eouiTkkDyBuJFQ4aBvdS1zvRLrMwGbGmygh8zCBfSfXUKFtrnTuxva68",
+        "type": "Ed25519Signature2020",
+        "verificationMethod": "did:oan:HmxwA:VpDHtorB7AnX1eec6tDu5Y6oDyhsDRbP#key-1"
+      },
+      "service": [
+        {
+          "id": "did:oan:HmxwA:VpDHtorB7AnX1eec6tDu5Y6oDyhsDRbP#mcp",
+          "protocol": "mcp",
+          "serviceEndpoint": "http://127.0.0.1:4201/mcp",
+          "type": "OANMCPServer",
+          "version": "0.1.0"
+        }
+      ],
+      "verificationMethod": [
+        {
+          "controller": "did:oan:HmxwA:VpDHtorB7AnX1eec6tDu5Y6oDyhsDRbP",
+          "id": "did:oan:HmxwA:VpDHtorB7AnX1eec6tDu5Y6oDyhsDRbP#key-1",
+          "publicKeyJwk": {
+            "crv": "Ed25519",
+            "kty": "OKP",
+            "x": "K_fbfHllf3v5KudpQEBTSrg7z7JpsO6bRebzb0gXo1c"
+          },
+          "type": "Ed25519VerificationKey2020"
+        }
+      ]
+    },
+    "didDocumentHash": "sha256:f88ca41dd2ac74ba33c007684c4557576329f441d22dbb538881d3081724b9fa",
+    "didDocumentRaw": {
+      "@context": [
+        "https://www.w3.org/ns/did/v1",
+        "https://openagenet.xyz/did-oan-specs/v1",
+        "https://w3id.org/security/suites/ed25519-2020/v1"
+      ],
+      "assertionMethod": [
+        "did:oan:HmxwA:VpDHtorB7AnX1eec6tDu5Y6oDyhsDRbP#key-1"
+      ],
+      "authentication": [
+        "did:oan:HmxwA:VpDHtorB7AnX1eec6tDu5Y6oDyhsDRbP#key-1"
+      ],
+      "capabilityInvocation": [
+        "did:oan:HmxwA:VpDHtorB7AnX1eec6tDu5Y6oDyhsDRbP#key-1"
+      ],
+      "controller": "did:oan:HmxwA:hLfo6gsG2a4objjuq29R9UVS151iAtyF",
+      "id": "did:oan:HmxwA:VpDHtorB7AnX1eec6tDu5Y6oDyhsDRbP",
+      "oanMetadata": {
+        "authorizedDomains": [
+          "technology.communication_systems",
+          "technology.software_engineering"
+        ],
+        "capabilityTags": [
+          "mcp_server",
+          "mcp",
+          "local-testing",
+          "test-lab"
+        ],
+        "controllerDid": "did:oan:HmxwA:hLfo6gsG2a4objjuq29R9UVS151iAtyF",
+        "implementationLinks": [
+          {
+            "relation": "source",
+            "targetDid": "did:oan:HmxwA:VpDHtorB7AnX1eec6tDu5Y6oDyhsDRbP",
+            "targetService": "https://github.com/OpenAgenet/oan-agent-integration-lab",
+            "targetType": "mcp_server"
+          },
+          {
+            "relation": "repository",
+            "targetDid": "did:oan:HmxwA:VpDHtorB7AnX1eec6tDu5Y6oDyhsDRbP",
+            "targetService": "https://github.com/OpenAgenet/oan-agent-integration-lab",
+            "targetType": "mcp_server"
+          }
+        ],
+        "packageInfo": {
+          "version": "0.1.0.2",
+          "versionScheme": "upstream"
+        },
+        "protocolBindings": [
+          {
+            "id": "did:oan:HmxwA:VpDHtorB7AnX1eec6tDu5Y6oDyhsDRbP#binding-primary",
+            "protocol": "mcp",
+            "serviceRef": "#mcp",
+            "sourceFormat": "OpenAgenet OAN Agent Integration Lab resource description"
+          }
+        ],
+        "publisherDid": "did:oan:HmxwA:hLfo6gsG2a4objjuq29R9UVS151iAtyF",
+        "resourceDescription": {
+          "capabilityDescription": "The official MCP SDK 1.32.1 implements Streamable HTTP, initialize-time version negotiation, tool listing, an echo tool and an isolated ledger tool. Protocol version is negotiated by the SDK rather than inferred from the lab package version. OAN identity integration is planned; native requests are not yet authenticated using OAN.",
+          "capabilityTags": [
+            "mcp_server",
+            "mcp",
+            "local-testing",
+            "test-lab"
+          ],
+          "description": "OAN Integration Lab MCP Server is a same-host integration-test resource in the private OAN Agent Integration Lab. Its callable service endpoint is http://127.0.0.1:4201/mcp. The address 127.0.0.1 refers to the caller's own machine; a matching lab instance must run on that machine before calls can succeed. The official MCP SDK 1.32.1 implements Streamable HTTP, initialize-time version negotiation, tool listing, an echo tool and an isolated ledger tool. Protocol version is negotiated by the SDK rather than inferred from the lab package version. The lab implementation version remains 0.1.0; OAN package version 0.1.0.2 identifies only a registration-metadata revision. This resource has its own DID and signing key. Its separate controller authorizes registration and DID document updates, and does not replace the resource key for peer communication. Registration and Discovery provide reusable identity records. The native protocol service does not yet enforce OAN mutual authentication or signed business requests. Runtime, Sidecar, Gateway and Skill integrations require additional implementation and tests before any L1 or L2 claim. The private repository is a source reference, not an interface schema, downloadable package or public remote service. Availability of this identity record does not establish that the local process is currently running. Standard protocol messages are the current service inputs and deterministic protocol responses are its outputs.",
+          "inputSchema": {
+            "description": "MCP initialize/listTools/callTool requests; echo accepts text and record accepts value."
+          },
+          "name": "OAN Integration Lab MCP Server",
+          "outputSchema": {
+            "description": "MCP tool results and protocol errors."
+          },
+          "useCaseExamples": [
+            "Same-host native protocol interoperability testing",
+            "Reusing registered identities during OAN component development",
+            "Future OAN mutual-authentication and request-binding integration tests"
+          ],
+          "version": "0.1.0"
+        },
+        "resourceType": "mcp_server",
+        "subjectType": "mcp_server"
+      },
+      "proof": {
+        "created": "2026-10-17T09:11:34Z",
+        "proofPurpose": "assertionMethod",
+        "proofValue": "z3dwVwUZe5nFXXSDxCWohAqTvQJAxzXD4eouiTkkDyBuJFQ4aBvdS1zvRLrMwGbGmygh8zCBfSfXUKFtrnTuxva68",
+        "type": "Ed25519Signature2020",
+        "verificationMethod": "did:oan:HmxwA:VpDHtorB7AnX1eec6tDu5Y6oDyhsDRbP#key-1"
+      },
+      "service": [
+        {
+          "id": "did:oan:HmxwA:VpDHtorB7AnX1eec6tDu5Y6oDyhsDRbP#mcp",
+          "protocol": "mcp",
+          "serviceEndpoint": "http://127.0.0.1:4201/mcp",
+          "type": "OANMCPServer",
+          "version": "0.1.0"
+        }
+      ],
+      "verificationMethod": [
+        {
+          "controller": "did:oan:HmxwA:VpDHtorB7AnX1eec6tDu5Y6oDyhsDRbP",
+          "id": "did:oan:HmxwA:VpDHtorB7AnX1eec6tDu5Y6oDyhsDRbP#key-1",
+          "publicKeyJwk": {
+            "crv": "Ed25519",
+            "kty": "OKP",
+            "x": "K_fbfHllf3v5KudpQEBTSrg7z7JpsO6bRebzb0gXo1c"
+          },
+          "type": "Ed25519VerificationKey2020"
+        }
+      ]
+    },
+    "hashAlgorithm": "sha256",
+    "metadata": {
+      "authorizedDomains": [
+        "technology.communication_systems",
+        "technology.software_engineering"
+      ],
+      "capabilityTags": [
+        "mcp_server",
+        "mcp",
+        "local-testing",
+        "test-lab"
+      ],
+      "description": "OAN Integration Lab MCP Server is a same-host integration-test resource in the private OAN Agent Integration Lab. Its callable service endpoint is http://127.0.0.1:4201/mcp. The address 127.0.0.1 refers to the caller's own machine; a matching lab instance must run on that machine before calls can succeed. The official MCP SDK 1.32.1 implements Streamable HTTP, initialize-time version negotiation, tool listing, an echo tool and an isolated ledger tool. Protocol version is negotiated by the SDK rather than inferred from the lab package version. The lab implementation version remains 0.1.0; OAN package version 0.1.0.2 identifies only a registration-metadata revision. This resource has its own DID and signing key. Its separate controller authorizes registration and DID document updates, and does not replace the resource key for peer communication. Registration and Discovery provide reusable identity records. The native protocol service does not yet enforce OAN mutual authentication or signed business requests. Runtime, Sidecar, Gateway and Skill integrations require additional implementation and tests before any L1 or L2 claim. The private repository is a source reference, not an interface schema, downloadable package or public remote service. Availability of this identity record does not establish that the local process is currently running. Standard protocol messages are the current service inputs and deterministic protocol responses are its outputs.",
+      "hashAlgorithm": "sha256",
+      "lifecycleState": "active",
+      "metadataHash": "sha256:51cc784ef611da3d06ba6d248de6adba54d5e9e15a970f08e8b8d3d00f564388",
+      "name": "OAN Integration Lab MCP Server",
+      "packageHash": "sha256:545296ce19c56fc5c5249d4e907e160f194c1f8b02b573fa1616ebe008d526d3",
+      "packageVersion": "0.1.0.2",
+      "protocolBindings": [
+        {
+          "id": "did:oan:HmxwA:VpDHtorB7AnX1eec6tDu5Y6oDyhsDRbP#binding-primary",
+          "protocol": "mcp",
+          "serviceRef": "#mcp",
+          "sourceFormat": "OpenAgenet OAN Agent Integration Lab resource description"
+        }
+      ],
+      "publisherDid": "did:oan:HmxwA:hLfo6gsG2a4objjuq29R9UVS151iAtyF",
+      "resourceDid": "did:oan:HmxwA:VpDHtorB7AnX1eec6tDu5Y6oDyhsDRbP",
+      "resourceType": "mcp_server",
+      "services": [
+        {
+          "id": "did:oan:HmxwA:VpDHtorB7AnX1eec6tDu5Y6oDyhsDRbP#mcp",
+          "protocol": "mcp",
+          "serviceEndpoint": "http://127.0.0.1:4201/mcp",
+          "type": "OANMCPServer",
+          "version": "0.1.0"
+        }
+      ],
+      "subjectDid": "did:oan:HmxwA:VpDHtorB7AnX1eec6tDu5Y6oDyhsDRbP",
+      "subjectType": "mcp_server",
+      "updatedAt": "2026-10-17T09:11:34.060Z"
+    },
+    "metadataHash": "sha256:51cc784ef611da3d06ba6d248de6adba54d5e9e15a970f08e8b8d3d00f564388",
+    "packageHash": "sha256:545296ce19c56fc5c5249d4e907e160f194c1f8b02b573fa1616ebe008d526d3",
+    "packageVersion": "0.1.0.2",
+    "resourceDid": "did:oan:HmxwA:VpDHtorB7AnX1eec6tDu5Y6oDyhsDRbP",
+    "resourceType": "mcp_server",
+    "rootProof": {
+      "bulletinEventHash": null,
+      "cryptoSuite": "ed25519-sha256",
+      "hashAlgorithm": "SHA-256",
+      "packageClaims": {
+        "authorizedDomains": [
+          "technology.communication_systems",
+          "technology.software_engineering"
+        ],
+        "didDocumentHash": "sha256:f88ca41dd2ac74ba33c007684c4557576329f441d22dbb538881d3081724b9fa",
+        "hashAlgorithm": "sha256",
+        "lifecycleState": "active",
+        "metadataHash": "sha256:51cc784ef611da3d06ba6d248de6adba54d5e9e15a970f08e8b8d3d00f564388",
+        "packageHash": "sha256:545296ce19c56fc5c5249d4e907e160f194c1f8b02b573fa1616ebe008d526d3",
+        "resourceDid": "did:oan:HmxwA:VpDHtorB7AnX1eec6tDu5Y6oDyhsDRbP",
+        "resourceType": "mcp_server",
+        "version": "0.1.0.2"
+      },
+      "proof": {
+        "created": "2026-10-17T09:11:34.691607136Z",
+        "creator": "did:oan:RtAAn:2Xr85ZCniRMWQ1FzsB752VU5L38WcBic#key-1",
+        "cryptoSuite": "ed25519-sha256",
+        "hashAlgorithm": "sha256",
+        "proofPurpose": "assertionMethod",
+        "proofValue": "z62XxFuvW3kDVEreneCH1X6NY7Twr5PbUMYnAd1euNovVYx7XBqYXVxqdfuhDz87pqAYPuAPHekZXhbt5sxpfbVUm",
+        "type": "Ed25519Signature2020",
+        "verificationMethod": "did:oan:RtAAn:2Xr85ZCniRMWQ1FzsB752VU5L38WcBic#key-1"
+      },
+      "rootDid": "did:oan:RtAAn:2Xr85ZCniRMWQ1FzsB752VU5L38WcBic",
+      "signature": null
+    }
+  }
+}
