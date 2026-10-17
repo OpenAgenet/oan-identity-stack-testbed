@@ -45,6 +45,19 @@ test('G5 lab: Runtime binds artifact digest and caller tenant', async () => {
   } finally { f.close(); }
 });
 
+test('G5 lab: Runtime rejects callback substitution and terminal stream re-entry', async () => {
+  const f = await fixture();
+  try {
+    const first = event(0, STREAM_GENESIS_DIGEST, 'partial');
+    first.callbackDid = first.peerDid;
+    await f.verifier.accept(caller, first);
+    await assert.rejects(f.verifier.accept(caller, { ...event(1, first.messageDigest, 'complete'), callbackDid: 'did:oan:forged' }), /invalid_stream_event/);
+    await f.verifier.accept(caller, event(1, first.messageDigest, 'complete'));
+    await assert.rejects(f.verifier.accept(caller, event(2, hash('1'), 'cancelled')), /stream_terminal/);
+    assert.equal(await f.verifier.inspect(caller, 'lab-task-1'), 'complete');
+  } finally { f.close(); }
+});
+
 test('G5 lab: Runtime persists stream state across a closed file store and reopen', async () => {
   const directory = await mkdtemp(join(tmpdir(), 'oan-lab-g5-restart-')), database = join(directory, 'runtime.sqlite'), master = randomBytes(32);
   try {
