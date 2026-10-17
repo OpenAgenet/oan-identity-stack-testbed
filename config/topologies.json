@@ -52,13 +52,13 @@
       "adapterModule": "./adapters/sidecar-a2a.mjs",
       "actors": {
         "caller": {
-          "did": "did:oan:HmxwA:VpDHtorB7AnX1eec6tDu5Y6oDyhsDRbP",
-          "identityRef": ".state/identities/resources/mcp/identity.json",
+          "did": "did:oan:HmxwA:SXWsx7mmn6Wj29XudWTaZWhMaKRQ78Bu",
+          "identityRef": ".state/identities/resources/a2a-a/identity.json",
           "role": "resource"
         },
         "resource": {
-          "did": "did:oan:HmxwA:SXWsx7mmn6Wj29XudWTaZWhMaKRQ78Bu",
-          "identityRef": ".state/identities/resources/a2a-a/identity.json",
+          "did": "did:oan:HmxwA:gLBBNzUhuNPC1hP3gTM22rEE1eDy5bPy",
+          "identityRef": ".state/identities/resources/a2a-b/identity.json",
           "role": "resource"
         }
       }
@@ -71,13 +71,13 @@
       "adapterModule": "./adapters/gateway-http.mjs",
       "actors": {
         "caller": {
-          "did": "did:oan:HmxwA:VpDHtorB7AnX1eec6tDu5Y6oDyhsDRbP",
-          "identityRef": ".state/identities/resources/mcp/identity.json",
+          "did": "did:oan:HmxwA:SXWsx7mmn6Wj29XudWTaZWhMaKRQ78Bu",
+          "identityRef": ".state/identities/resources/a2a-a/identity.json",
           "role": "resource"
         },
         "resource": {
-          "did": "did:oan:HmxwA:SXWsx7mmn6Wj29XudWTaZWhMaKRQ78Bu",
-          "identityRef": ".state/identities/resources/a2a-a/identity.json",
+          "did": "did:oan:HmxwA:gLBBNzUhuNPC1hP3gTM22rEE1eDy5bPy",
+          "identityRef": ".state/identities/resources/a2a-b/identity.json",
           "role": "resource"
         }
       }

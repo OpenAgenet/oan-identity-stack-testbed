@@ -18,6 +18,14 @@ export async function loadCommunity() {
   return import(communityUrl);
 }
 
+export async function loadRuntime() {
+  return import(pathToFileURL(resolve(labRoot, '..', 'oan-identity-runtime', 'dist', 'index.js')).href);
+}
+
+export async function loadClient() {
+  return import(pathToFileURL(resolve(labRoot, '..', 'oan-sdk-ts', 'dist', 'packages', 'client-ts', 'src', 'index.js')).href);
+}
+
 export async function loadFixture(name) {
   const value = JSON.parse(await readFile(resolve(labRoot, 'fixtures', 'feasibility', `${name}.json`), 'utf8'));
   if (!value.package || !value.package.resourceDid || !value.package.didDocument) throw new Error('invalid_feasibility_fixture');
@@ -38,12 +46,12 @@ function reportRefs(report, prefix) {
   return checks.map((check) => `${prefix}:${check.name}:${check.status}${check.code ? `:${check.code}` : ''}`);
 }
 
-export function acceptedL0(fixture, refs) {
-  const resourceDid = fixture.package.resourceDid;
-  const endpointMatched = fixture.package.didDocument.service?.some((service) => typeof service.serviceEndpoint === 'string') === true;
+export function acceptedL0(submission, resolved, refs) {
+  const resourceDid = submission.resourceDid;
+  const endpointMatched = JSON.stringify(submission.didDocument.service) === JSON.stringify(resolved.package?.didDocument.service);
   return {
     outcome: 'accepted', trustedResult: false, evidenceRefs: refs,
-    publication: { resourceDid, resolvedDid: resourceDid, endpointMatched, state: 'discovered' },
+    publication: { resourceDid, resolvedDid: resolved.package?.resourceDid, endpointMatched, state: 'discovered' },
   };
 }
 
@@ -86,17 +94,18 @@ export async function verifyPackage(fixture, expectedDid, mutate) {
 }
 
 export async function verifyPackageWithCommunity(fixture, expectedDid, mutate) {
-  const sdkResult = await verifyPackage(fixture, expectedDid, mutate);
+  const sdk = await loadSdk(), anchor = await loadAnchor();
+  const candidate = copyFixture(fixture); mutate?.(candidate);
   const community = await loadCommunity();
-  const backend = { verify: async (input) => sdkResult.report };
+  const backend = { verify: input => sdk.verifyIdentityEvidence(input, {anchor, observedAt:fixture.observedAt, maxAgeMs:86400000, now:Date.parse(fixture.observedAt)+1000}) };
   const skill = new community.OanSkill({}, { evidenceBackend: backend });
   const result = await skill.verifyEvidence({
     expectedDid,
-    didDocument: fixture.package.didDocument,
-    resourcePackage: fixture.package,
+    didDocument: candidate.package.didDocument,
+    resourcePackage: candidate.package,
   });
-  const refs = [...sdkResult.refs, `oan-community-skill:verifyEvidence:${result.ok ? 'passed' : result.errorCode}`];
-  return { report: sdkResult.report, result, refs };
+  const refs = [...reportRefs(result.data, 'oan-community-skill'), `oan-community-skill:verifyEvidence:${result.ok ? 'passed' : result.errorCode}`];
+  return { report: result.data, result, refs };
 }
 
 export function faultMutation(fault) {

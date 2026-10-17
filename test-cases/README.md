@@ -18,6 +18,18 @@ npm run g0:validate
 
 The validator checks requirement references, distinct actor bindings against the checked-in public identity manifest, acceptance suites and protocol mappings. It does not verify remote trust or cryptographic correctness.
 
+## G0–G2 executable review (2026-10-17)
+
+Build the sibling SDK, community Skill and Runtime before running `npm run test:gates`.
+For development against the sibling SDK, run `npm install --no-save --package-lock=false ../oan-sdk-ts` in the community Skill; this does not change its published dependency declaration. Use Node 22. Gate commands require sibling build output and fail when it is missing.
+
+- `npm run g0:validate`: a real Runtime-generated compact JWS, exact prepared bytes, canonical payload, independent Rust and Runtime positive/negative verification.
+- `npm run test:gates`: actual loopback HTTP registration for controller, self-held and externally controlled resources; DID/Identity/VC material consistency; Root/Registrar verification and encrypted Runtime import; SQLite restart after an accepted-but-disconnected submission; read-only recovery with no second registration POST; approved same-DID revisions and explicit version-conflict recovery; expired proof preflight; official MCP client and CLI policy/argument isolation.
+- Run each of `sdk-register-discover`, `skill-register-discover`, `tools-register-discover`, `runtime-mcp`, `runtime-a2a-l1` separately with `node scripts/run-integration.mjs <id> --require-ready`. The CLI selects one topology per invocation.
+- Runtime `npm test` covers LOC-01/02, EVD-03, concurrent import, key/lease locking, policy and approval mutation, and publication state transitions. SDK `npm test` covers EVD-01/02 and bounded public evidence, unsupported contexts without remote fetch, private VC binding, and policy/input snapshots. Community tests retain old L0/default-node/third-party/version-conflict workflows without a Runtime dependency.
+
+The local contract server independently verifies wire hashes, resource/controller signatures and signed credential queries, then issues local Root/Registrar fixtures. It is **not the deployed Rust Registrar** and cannot prove production deployment or replace core protocol regression tests. Run-local copies preserve source lab identities; no production writes occur. L1 protocol drivers use native MCP/A2A discovery and Runtime inspection of signed public snapshots at an explicit fixture clock; they do not bind a business request to the ephemeral protocol endpoint or prove live governance/mutual authentication. Full G3–G7, streaming, remote deployment and broader SEC-01 network-fetch policy remain separately gated.
+
 ## Evidence levels
 
 | Level | What the lab must prove | What does not count |
@@ -100,18 +112,18 @@ The following scenarios supplement the runner's synchronous and extended negativ
 
 | Case | Prerequisite and action | Required oracle | Owner / current execution |
 |---|---|---|---|
-| PUB-01 | Isolated registrar; run self-held, controller and externally-controlled resource registration | Same three artifacts and DID bindings as current web flow; no key in server request | SDK, Skill / design-only |
-| PUB-02 | Reuse DID; update tags/use-cases without implementation version change, reconcile packageVersion | Stable DID/key, correct new package digest/proof, consistent discovery | Skill, SDK / design-only |
-| PUB-03 | Drop registration response after commit, restart workflow then reconcile | Same candidate/DID; no blind new registration, remote uncertainty explicit | Runtime, Skill / design-only |
-| PUB-04 | Resolve all five fixed DIDs read-only via official defaults and configured isolated service | Correct published DID/endpoint; caller-selected arbitrary URLs rejected by host policy | SDK, tools / design-only in this repo |
+| PUB-01 | Isolated registrar; run self-held, controller and externally-controlled resource registration | Same three artifacts and DID bindings as current web flow; no key in server request | SDK, Skill / executable `test-cases/gates/publication.test.mjs` |
+| PUB-02 | Reuse DID; update tags/use-cases without implementation version change, reconcile packageVersion | Stable DID/key, correct new package digest/proof, consistent discovery | Skill, SDK / executable same-DID revision and conflict; automatic suffix regression in Skill tests |
+| PUB-03 | Drop registration response after commit, restart workflow then reconcile | Same candidate/DID; no blind new registration, remote uncertainty explicit | Runtime, Skill / executable SQLite restart, read-only credential recovery, expired-proof preflight |
+| PUB-04 | Resolve all five fixed DIDs read-only via official defaults and configured isolated service | Correct published DID/endpoint; caller-selected arbitrary URLs rejected by host policy | SDK/tools / executable default/configured directory policy; optional five-DID live check in Runtime lab tests (not run by default) |
 | EVD-01 | Substitute public key or package/VC/hash/Root claim in evidence cache | Precise invalid binding/signature verdict before business | Runtime, SDK / runner fault injection contract |
 | EVD-02 | Trust status unavailable, expired or stale under strict policy | Unknown/rejected rather than verified; include source/version/observation time | Runtime / runner fault injection contract |
 | EVD-03 | Request resource signature with controller key; separately test controller signing as its own DID | First denied; second only where explicitly authorized as its own principal | Runtime, Skill / negative contract; positive controller driver pending |
 | SES-01 | Begin/accept/advance/final confirm on two independent resource hosts | Both local results confirmed, peer/audience/transcript/time/nonce bound | Runtime, Skill / runner confirmation gate |
 | SES-02 | Omit confirm; reflect own challenge; change purpose/profile or downgrade negotiation | No mutual success, no business effect, recoverable failure state | Runtime / fault contract; profile downgrade driver pending |
 | SES-03 | Duplicate/reorder handshake messages; concurrent sessions; restart mid-confirmation | Idempotent recovery or explicit fresh handshake; never cross-session completion | Runtime / design-only |
-| LOC-01 | Agent A selects B keyRef; forge approval; mutate arguments after approval; expire lease | No signature, separate policy/lease reason and redacted audit | Runtime, Key Provider / design-only |
-| LOC-02 | Corrupt encrypted vault/backup; wrong password; unsupported Ed25519 provider | No plaintext/algorithm fallback; recovery leaves stable DID and quarantines invalid state | Runtime / design-only |
+| LOC-01 | Agent A selects B keyRef; forge approval; mutate arguments after approval; expire lease | No signature, separate policy/lease reason and redacted audit | Runtime / executable `tests/runtime.test.ts`, `tests/host-gates.test.ts` |
+| LOC-02 | Corrupt encrypted vault/backup; wrong password; unsupported Ed25519 provider | No plaintext/algorithm fallback; recovery leaves stable DID and quarantines invalid state | Runtime / executable authenticated encryption, wrong-master, CAS/restart tests |
 | L2-01 | Standard MCP call / A2A message through real OAN client and server | Handler sees verified own-resource subjects; request/result digests correlated; ledger 1 | Runtime / synchronous gate |
 | L2-02 | Alter method/raw path/query/body or duplicate signed header/JSON key | Native protocol boundary rejects before effect, no reserialization mismatch | Runtime, common / generic tamper gate; byte-edge driver pending |
 | L2-03 | Tool-name/schema/version or A2A taskId/contextId substituted under valid signature | Context binding rejects, response cannot attach to another call/task | Runtime profiles / design-only |
@@ -125,11 +137,11 @@ The following scenarios supplement the runner's synchronous and extended negativ
 | PRO-03 | A2A signed stream gaps/reorder, artifact/callback substitution | Stream suite effect counts and complete/incomplete verdicts, task/source binding | Runtime/Sidecar / extended suite contract |
 | HERM-01 | Pinned Hermes A/B use only Skill and local Runtime backend, exchange public messages | Actual tool workflow recorded; no dedicated protocol plugin required; mutual not L2 | Skill, Runtime / topology pending |
 | HERM-02 | Hermes native outbound A2A and MCP tool invocation via protected entry | Real pinned outbound path and independent observer, correct Hermes-A caller DID | Runtime/tools / topology pending |
-| TOOL-01 | Standard MCP client/CLI without SKILL.md performs discover/query and verification | Same backend policy/evidence; structured errors; private material never tool output | Runtime tool host / L0 topology pending; verification driver pending |
-| INT-01 | Freeze exact canonical bytes/digest/signature for each supported profile; verify in TS and independent Rust/library | Independent agreement on valid and mutated vectors; shared helper alone insufficient | SDK, common, Runtime / design-only |
+| TOOL-01 | Standard MCP client/CLI without SKILL.md performs discover/query and verification | Same backend policy/evidence; structured errors; private material never tool output | Runtime tool host / executable `tools-register-discover` and `test-cases/gates/tools.test.mjs` |
+| INT-01 | Freeze exact canonical bytes/digest/signature for each supported profile; verify in TS and independent Rust/library | Independent agreement on valid and mutated vectors; shared helper alone insufficient | SDK/Runtime and independent Rust / executable `g0:validate` |
 | OPS-01 | Run on Ubuntu Node 22, resource limits and isolated users; abort during setup | Only run-owned processes/files cleaned; production PIDs/config unchanged | Lab/each adapter / native lifecycle executable, identity lifecycle pending |
-| SEC-01 | Malicious DID/VC/Artifact URL, redirects/oversized docs/remote JSON-LD context | SSRF/timeout/size/depth bounds; explicit lab allowlist only, no arbitrary fetch | SDK/Runtime/Gateway / design-only |
-| SEC-02 | Fail at every boundary, inspect tool output/reports/stdout and stderr | No private key/token/raw credential in any exported evidence | All components / report-redaction helper exists; full output scan pending |
+| SEC-01 | Malicious DID/VC/Artifact URL, redirects/oversized docs/remote JSON-LD context | SSRF/timeout/size/depth bounds; explicit lab allowlist only, no arbitrary fetch | SDK/Runtime / executable depth/size/context rejection; Gateway outbound policy deferred to G7 |
+| SEC-02 | Fail at every boundary, inspect tool output/reports/stdout and stderr | No private key/token/raw credential in any exported evidence | SDK/Skill/Runtime / executable report/output allowlisting; other component paths deferred |
 
 ## Cross-path interoperability and low-cost adoption
 

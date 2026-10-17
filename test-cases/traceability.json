@@ -9,6 +9,9 @@
     { "requirement": "REPLAY-DURABILITY", "owner": ["oan-identity-runtime"], "artifacts": ["config/identity-profiles.json"], "tests": ["F4"] },
     { "requirement": "EVIDENCE-REPORTING", "owner": ["oan-sdk-ts", "oan-identity-runtime", "oan-agent-integration-lab"], "artifacts": ["test-cases/error-codes.json"], "tests": ["F1", "F4", "F5"] },
     { "requirement": "SIDECAR-ENVELOPE", "owner": ["oan-identity-sidecar"], "artifacts": ["config/identity-profiles.json"], "tests": ["F5-preparatory"] }
+,
+    {"requirement": "L0-PUBLICATION", "owner": ["oan-sdk-ts", "oan-community-skill", "oan-identity-runtime"], "artifacts": ["test-cases/gates/publication.test.mjs", "adapters/tools-register-discover.mjs"], "tests": ["PUB-01", "PUB-02", "PUB-03", "PUB-04", "TOOL-01"]},
+    {"requirement": "STORAGE-RECOVERY", "owner": ["oan-identity-runtime"], "artifacts": ["test-cases/gates/publication.test.mjs"], "tests": ["LOC-01", "LOC-02", "PUB-03"]}
   ],
   "notCoveredByG0": ["A2A-PROFILES", "HERMES-ADAPTER", "SKILL-PATH", "GATEWAY-ISOLATION", "streaming", "multi-tenant-production-deployment"]
 }
