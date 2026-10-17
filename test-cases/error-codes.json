@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "contractRevision": "oan-identity-g0-2026-10-17",
+  "codes": {
+    "evidence_unknown_or_expired": "Registration evidence is unavailable or outside its bounded observation window.",
+    "registration_evidence_invalid": "Resource package, Root proof, DID document, or resource-key binding failed.",
+    "handshake_binding_invalid": "Handshake role, scope, time, audience, or transcript binding failed.",
+    "handshake_signature_invalid": "Handshake signature or protected header failed.",
+    "handshake_transcript_invalid": "Handshake message does not extend the expected transcript.",
+    "session_not_authenticated": "No completed bilateral session is available for the requested scope.",
+    "session_scope_mismatch": "The authenticated session is bound to a different service, protocol, or version.",
+    "message_binding_mismatch": "Message sender, audience, purpose, operation, or request correlation differs from the pinned intent.",
+    "message_signature_invalid": "Business message compact JWS is invalid or has an unexpected protected header.",
+    "replay_detected": "The nonce was already consumed in its scope.",
+    "policy_denied": "The authenticated local caller is not authorized for the exact identity and operation.",
+    "invocation_binding_or_evidence_invalid": "The actual handler input or peer evidence does not match the verified message.",
+    "ipc_unauthorized": "The local IPC caller failed bearer authentication.",
+    "ipc_schema_invalid": "The IPC request version, operation, id, or shape is unsupported.",
+    "vault_locked": "The key provider is locked or its lease has expired."
+  },
+  "rules": {
+    "invalidSignatureConsumesNonce": false,
+    "authorizationRunsBeforeHandler": true,
+    "unknownEvidenceIsSuccess": false,
+    "productionStatus": "stable-candidate"
+  }
+}

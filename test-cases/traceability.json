@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "contractRevision": "oan-identity-g0-2026-10-17",
+  "entries": [
+    { "requirement": "L1-EVIDENCE", "owner": ["oan-sdk-ts", "oan-identity-runtime"], "artifacts": ["config/identity-profiles.json", "fixtures/feasibility/trust-anchor.json", "fixtures/feasibility/a2a-a.json", "fixtures/feasibility/mcp.json"], "tests": ["F1"] },
+    { "requirement": "MUTUAL-HANDSHAKE", "owner": ["oan-identity-runtime"], "artifacts": ["config/identity-profiles.json", "test-cases/error-codes.json"], "tests": ["F2"] },
+    { "requirement": "MCP-PROFILES", "owner": ["oan-identity-runtime", "oan-agent-integration-lab"], "artifacts": ["config/identity-profiles.json"], "tests": ["F3"] },
+    { "requirement": "L2-BINDING", "owner": ["oan-identity-runtime"], "artifacts": ["config/identity-profiles.json", "test-cases/error-codes.json"], "tests": ["F3", "F4"] },
+    { "requirement": "REPLAY-DURABILITY", "owner": ["oan-identity-runtime"], "artifacts": ["config/identity-profiles.json"], "tests": ["F4"] },
+    { "requirement": "EVIDENCE-REPORTING", "owner": ["oan-sdk-ts", "oan-identity-runtime", "oan-agent-integration-lab"], "artifacts": ["test-cases/error-codes.json"], "tests": ["F1", "F4", "F5"] },
+    { "requirement": "SIDECAR-ENVELOPE", "owner": ["oan-identity-sidecar"], "artifacts": ["config/identity-profiles.json"], "tests": ["F5-preparatory"] }
+  ],
+  "notCoveredByG0": ["A2A-PROFILES", "HERMES-ADAPTER", "SKILL-PATH", "GATEWAY-ISOLATION", "streaming", "multi-tenant-production-deployment"]
+}

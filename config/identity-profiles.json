@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "contractRevision": "oan-identity-g0-2026-10-17",
+  "status": "frozen-for-g0",
+  "algorithm": {
+    "signature": "EdDSA",
+    "keyType": "OKP",
+    "curve": "Ed25519",
+    "hash": "sha256",
+    "jws": "compact",
+    "canonicalJson": "oan-sdk-ts canonicalJson"
+  },
+  "profiles": {
+    "oan-session-v1": {
+      "purpose": ["challenge", "request", "response", "event"],
+      "handshake": ["client-hello", "server-proof", "client-proof", "session-confirmed"],
+      "maxLifetimeMs": 60000,
+      "finalConfirmationRequired": true
+    },
+    "oan-message-v1": {
+      "jwsType": "oan-message-v1+jws",
+      "requestDigest": "sha256:<64 lowercase hex>",
+      "responseRequiresRequestDigest": true,
+      "handlerVerificationOrder": ["caller-transport", "evidence", "signature", "binding", "authorization", "replay", "handler"]
+    }
+  },
+  "transports": {
+    "mcp-stdio": { "profile": "oan-message-v1", "carrier": "params._meta.openagenet.xyz/oan-message-v1", "scope": "local-process-ipc" },
+    "mcp-streamable-http": { "profile": "oan-message-v1", "carrier": "params._meta.openagenet.xyz/oan-message-v1", "sdkVersion": "1.32.1" },
+    "ipc-v1": { "version": 1, "operation": "verify", "authentication": "trusted-local-bearer", "maxRequestBytes": 131072 }
+  },
+  "evidence": {
+    "trustMode": "pinned-root",
+    "rootDid": "did:oan:RtAAn:2Xr85ZCniRMWQ1FzsB752VU5L38WcBic",
+    "maxSnapshotAgeMs": 86400000,
+    "unknownIsVerified": false,
+    "privateVcRequired": false
+  },
+  "scope": {
+    "productionWritesAllowed": false,
+    "fixtureSources": ["https://www.openagenet.xyz/discovery/index/resources/"],
+    "fixturePrivateMaterialAllowed": false
+  }
+}

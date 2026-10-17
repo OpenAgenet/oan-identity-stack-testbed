@@ -8,6 +8,14 @@ Run the inventory validator before adding or enabling an adapter:
 npm run integration:validate
 ```
 
+Run the G0 contract gate before starting a stage:
+
+```sh
+npm run g0:validate
+```
+
+`config/identity-profiles.json` freezes the tested algorithm, profile, transport, Root anchor, SDK version, and non-production fixture scope. `test-cases/error-codes.json` freezes security error semantics and nonce/handler ordering. `test-cases/traceability.json` maps requirements to owners, artifacts, and executable gates. The G0 validator checks these files, the two public evidence snapshots, and the absence of private material. It performs no network or production write.
+
 The validator checks requirement references, distinct actor bindings against the checked-in public identity manifest, acceptance suites and protocol mappings. It does not verify remote trust or cryptographic correctness.
 
 ## Evidence levels

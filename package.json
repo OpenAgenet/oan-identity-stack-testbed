@@ -20,6 +20,8 @@
     "integration": "npm run build && node scripts/run-integration.mjs",
     "integration:native": "npm run build && node scripts/run-integration.mjs --native",
     "integration:validate": "node scripts/validate-integration-coverage.mjs",
+    "g0:validate": "node scripts/validate-g0.mjs",
+    "integration:require-ready": "npm run build && node scripts/run-integration.mjs --require-ready",
     "feasibility": "npm --prefix ../oan-sdk-ts run build && npm --prefix ../oan-identity-runtime run build && npm run build && node --test test-cases/feasibility/*.test.mjs"
   },
   "dependencies": {
