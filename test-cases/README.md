@@ -157,7 +157,7 @@ ANP provides implementation ideas, not a current interoperability target. Intern
 
 1. Freeze SDK/common vectors and Runtime evidence/Signer/policy interfaces (INT-01, EVD, LOC).
 2. Implement the two-host handshake and Skill/public tools workflows (SES, HERM-01, TOOL-01). Existing L0 registration/discovery must remain usable without Runtime.
-3. Complete MCP stdio local profile, Streamable HTTP, then A2A synchronous request/result gates. Add stream/callback coverage separately; unsupported features remain explicit.
+3. Complete MCP stdio local profile, Streamable HTTP, then A2A synchronous request/result gates. A first G5 Runtime A2A event gate is executable with `npm run test:g5`: it verifies durable sequence/previousDigest/terminal/artifact binding over the encrypted Runtime store. It does not certify a network Sidecar, callback transport, or MCP streaming.
 4. Implement Sidecar ingress/IPC and Gateway route/tenant/delegation boundaries using the same Runtime; resolve the local HTTP/TLS test policy first.
 5. Enable complete suites, restart-safe duplicate handling, mixed paths, Ubuntu isolation and privacy/SSRF gates.
 
