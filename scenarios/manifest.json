@@ -1,0 +1,49 @@
+{
+  "native-baseline": {
+    "implemented": true,
+    "runner": "npm test",
+    "coverage": [
+      "MCP initialize/list/call/error",
+      "A2A Card/task/stream/artifact/get/cancel"
+    ]
+  },
+  "l0": {
+    "implemented": false,
+    "requires": [
+      "SDK/Skill",
+      "isolated registration identities"
+    ]
+  },
+  "mutual-verification": {
+    "implemented": false,
+    "requires": [
+      "real Runtime workflow",
+      "two independent resource keys"
+    ]
+  },
+  "l2": {
+    "implemented": false,
+    "requires": [
+      "authenticated IPC",
+      "native profiles",
+      "request/result binding",
+      "durable replay"
+    ]
+  },
+  "hermes": {
+    "implemented": false,
+    "requires": [
+      "pinned upstream runtime",
+      "model credentials",
+      "version-specific baseline tests"
+    ]
+  },
+  "l1": {
+    "implemented": false,
+    "requires": [
+      "real DID resolution and credential validation",
+      "trust/status/policy checks",
+      "negative fixtures and explicit verification verdicts"
+    ]
+  }
+}

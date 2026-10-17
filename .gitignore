@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.state/
+reports/
+.env
+.env.*
+!.env.example
+vendor/
+*.log

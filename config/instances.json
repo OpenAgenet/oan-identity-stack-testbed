@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "host": "127.0.0.1",
+  "nodeMajor": 22,
+  "serverUser": "oan-lab",
+  "protectedPorts": [
+    22,
+    80,
+    443,
+    2019,
+    3000,
+    4222,
+    5432,
+    6379,
+    6380,
+    8080,
+    8100,
+    8101,
+    8102,
+    8103,
+    8110,
+    8121,
+    8122,
+    8200,
+    8787,
+    18080,
+    18787
+  ],
+  "budget": {
+    "cpuQuota": "60%",
+    "memoryMax": "1536M",
+    "tasksMax": 256
+  },
+  "instances": [
+    {
+      "id": "a2a-a",
+      "kind": "a2a",
+      "port": 4101,
+      "cpuQuota": "15%",
+      "memoryMax": "192M"
+    },
+    {
+      "id": "a2a-b",
+      "kind": "a2a",
+      "port": 4102,
+      "cpuQuota": "15%",
+      "memoryMax": "192M"
+    },
+    {
+      "id": "mcp",
+      "kind": "mcp",
+      "port": 4201,
+      "cpuQuota": "15%",
+      "memoryMax": "192M"
+    },
+    {
+      "id": "hermes-a",
+      "kind": "hermes",
+      "port": 4301,
+      "cpuQuota": "20%",
+      "memoryMax": "384M"
+    },
+    {
+      "id": "hermes-b",
+      "kind": "hermes",
+      "port": 4302,
+      "cpuQuota": "20%",
+      "memoryMax": "384M"
+    }
+  ]
+}
