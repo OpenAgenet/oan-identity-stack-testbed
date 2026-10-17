@@ -23,3 +23,16 @@ export const instances = config.instances;
 export const baseline = instances.filter(row => row.kind !== 'hermes');
 export const hermes = instances.filter(row => row.kind === 'hermes');
 export const endpoint = row => `http://${config.host}:${row.port}`;
+/** Resolve the registered service, keeping test traffic inside the configured lab. */
+export function registeredEndpoint(row) {
+  const manifest = JSON.parse(readFileSync(new URL('../config/oan-identities.json', import.meta.url), 'utf8'));
+  const actor = manifest.resources[row.id];
+  if (!actor || actor.role !== 'resource') throw new Error('Missing registered lab resource');
+  if (actor.materials.didDocument !== `.state/identities/resources/${row.id}/did-document.json`) throw new Error('Invalid lab DID document path');
+  const document = JSON.parse(readFileSync(new URL('../' + actor.materials.didDocument, import.meta.url), 'utf8'));
+  if (document.id !== actor.did || document.controller !== actor.controllerDid) throw new Error('Lab DID binding mismatch');
+  const expected = `${endpoint(row)}${row.kind === 'mcp' ? '/mcp' : '/'}`;
+  const services = document.service.filter(service => service.serviceEndpoint === expected);
+  if (services.length !== 1 || actor.registeredAccess.url !== expected) throw new Error('Registered endpoint differs from isolated lab configuration');
+  return services[0].serviceEndpoint;
+}

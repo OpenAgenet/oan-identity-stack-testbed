@@ -6,6 +6,7 @@ import { access, readFile, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { resolve } from 'node:path';
 import { config, baseline, hermes, instances, endpoint } from './instances.mjs';
+import { identityEnvironment } from './identity-config.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url)).replace(/\/$/, '');
 const action = process.argv[2];
@@ -27,6 +28,8 @@ function owned(row) {
 function occupied(port) { return run('ss', ['-lntH', `sport = :${port}`], true).trim() !== ''; }
 async function preflight() {
   run('id', [config.serverUser], true);
+  // Check as the actual service user: missing/unreadable keys must fail before launch.
+  run('runuser', ['-u', config.serverUser, '--', process.execPath, resolve(root, 'scripts/check-identities.mjs')]);
   await access(resolve(root, 'dist/src/agents/a2a.js'));
   await access(resolve(root, 'dist/src/agents/mcp.js'));
   for (const row of selected) {
@@ -71,6 +74,7 @@ if (action === 'preflight') {
     for (const row of selected) {
       const state = resolve(root, '.state', row.id);
       const env = row.kind === 'hermes' ? [`HERMES_HOME=${state}`, `PYTHONPATH=${root}/vendor/hermes-agent`, 'PYTHONDONTWRITEBYTECODE=1', `A2A_HOST=${config.host}`, `A2A_PORT=${row.port}`, `A2A_AGENT_NAME=${row.id}`, `A2A_PUBLIC_URL=${endpoint(row)}/`] : [`BIND_HOST=${config.host}`, `PORT=${row.port}`, `INSTANCE_ID=${row.id}`, `PUBLIC_URL=${endpoint(row)}/`, `LEDGER_PATH=${state}/ledger.jsonl`];
+      env.push(...Object.entries(identityEnvironment(row.id)).map(([key,value]) => `${key}=${value}`));
       const command = row.kind !== 'hermes' ? [process.execPath, `${root}/dist/src/agents/${row.kind}.js`] : mode === 'transport' ? [`${root}/vendor/hermes-agent/.venv/bin/python`, `${root}/scripts/hermes-transport-fixture.py`] : ['/bin/bash', `${root}/scripts/hermes-run.sh`, row.id];
       const props = [`Description=${marker(row)}`, 'Slice=oan-integration-lab.slice', `WorkingDirectory=${root}`, `CPUQuota=${row.cpuQuota}`, `MemoryMax=${row.memoryMax}`, 'MemorySwapMax=0', 'TasksMax=64', 'Nice=15', 'UMask=0077', 'NoNewPrivileges=true', 'PrivateTmp=true', 'ProtectSystem=strict', `ReadWritePaths=${state}`, 'TimeoutStopSec=20'];
       if (row.kind === 'hermes' && mode === 'gateway') props.push(`EnvironmentFile=${state}/.env`);

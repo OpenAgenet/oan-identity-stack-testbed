@@ -1,0 +1,346 @@
+{
+  "ok": true,
+  "stage": "draft-prepared",
+  "data": {
+    "candidate": {
+      "sourceName": "OpenAgenet OAN Agent Integration Lab",
+      "sourceUrl": "https://github.com/OpenAgenet/oan-agent-integration-lab",
+      "resourceType": "agent_service",
+      "name": "OAN Integration Lab A2A Agent A",
+      "description": "It exposes a standards-based agent card, task lifecycle, streaming events, artifacts, query and cancellation behavior without requiring an LLM. The service runs locally in the private integration lab and its implementation and test materials are published in the lab repository. This is a same-host integration-test resource, not a public remote service. Its callable endpoint is http://127.0.0.1:4101/. The address 127.0.0.1 always refers to the caller's own host. Use it only when the matching lab instance is running on that same host at the configured port. OAN Integration Lab A2A Agent A is a public agent service. The declared protocol or access model is a2a. The repository link is https://github.com/OpenAgenet/oan-agent-integration-lab. Its capability tags are agent_service, a2a, identity-integration, test-lab. The documented use cases include OAN registration and discovery; DID and registration credential verification; signed protocol integration testing. Documented inputs include standards-compliant protocol requests; OAN identity or verification material. Documented outputs include deterministic protocol responses; identity verification results. The observed upstream version or revision is 0.1.0.2. OAN Integration Lab A2A Agent A is intended for users who need the capabilities described by its metadata, access model, input fields, output fields, and examples. The public access location is the starting point for evaluating availability, interface behavior, supported platforms, and compatibility with a user's workflow.",
+      "version": "0.1.0.2",
+      "endpoint": "http://127.0.0.1:4101/",
+      "protocol": "a2a",
+      "manifestUrl": "https://github.com/OpenAgenet/oan-agent-integration-lab",
+      "schemaUrl": "https://github.com/OpenAgenet/oan-agent-integration-lab",
+      "downloadUrl": "https://github.com/OpenAgenet/oan-agent-integration-lab",
+      "repositoryUrl": "https://github.com/OpenAgenet/oan-agent-integration-lab",
+      "authorizedDomains": [
+        "technology.communication_systems",
+        "technology.software_engineering"
+      ],
+      "capabilityTags": [
+        "agent_service",
+        "a2a",
+        "identity-integration",
+        "test-lab"
+      ],
+      "useCases": [
+        "OAN registration and discovery",
+        "DID and registration credential verification",
+        "signed protocol integration testing"
+      ],
+      "inputs": [
+        "standards-compliant protocol requests",
+        "OAN identity or verification material"
+      ],
+      "outputs": [
+        "deterministic protocol responses",
+        "identity verification results"
+      ],
+      "capabilityDescription": "OAN Integration Lab A2A Agent A exposes capabilities labeled agent_service, a2a, identity-integration, test-lab. It accepts standards-compliant protocol requests; OAN identity or verification material as typical inputs. It returns deterministic protocol responses; identity verification results as typical outputs. It is suitable for OAN registration and discovery; DID and registration credential verification; signed protocol integration testing."
+    },
+    "missingInputs": [],
+    "qualityIssues": [],
+    "submission": {
+      "resourceDid": "did:oan:HmxwA:SXWsx7mmn6Wj29XudWTaZWhMaKRQ78Bu",
+      "resourceType": "agent_service",
+      "didDocument": {
+        "@context": [
+          "https://www.w3.org/ns/did/v1",
+          "https://openagenet.xyz/did-oan-specs/v1",
+          "https://w3id.org/security/suites/ed25519-2020/v1"
+        ],
+        "id": "did:oan:HmxwA:SXWsx7mmn6Wj29XudWTaZWhMaKRQ78Bu",
+        "controller": "did:oan:HmxwA:hLfo6gsG2a4objjuq29R9UVS151iAtyF",
+        "verificationMethod": [
+          {
+            "id": "did:oan:HmxwA:SXWsx7mmn6Wj29XudWTaZWhMaKRQ78Bu#key-1",
+            "type": "Ed25519VerificationKey2020",
+            "controller": "did:oan:HmxwA:SXWsx7mmn6Wj29XudWTaZWhMaKRQ78Bu",
+            "publicKeyJwk": {
+              "crv": "Ed25519",
+              "x": "bplvpquqgLEHFrUWpDOah-e_H-qpRIKP7jOUInsoCxU",
+              "kty": "OKP"
+            }
+          }
+        ],
+        "authentication": [
+          "did:oan:HmxwA:SXWsx7mmn6Wj29XudWTaZWhMaKRQ78Bu#key-1"
+        ],
+        "assertionMethod": [
+          "did:oan:HmxwA:SXWsx7mmn6Wj29XudWTaZWhMaKRQ78Bu#key-1"
+        ],
+        "capabilityInvocation": [
+          "did:oan:HmxwA:SXWsx7mmn6Wj29XudWTaZWhMaKRQ78Bu#key-1"
+        ],
+        "service": [
+          {
+            "id": "did:oan:HmxwA:SXWsx7mmn6Wj29XudWTaZWhMaKRQ78Bu#service",
+            "type": "OANAgentService",
+            "serviceEndpoint": "http://127.0.0.1:4101/",
+            "protocol": "a2a",
+            "version": "0.1.0.2"
+          }
+        ],
+        "oanMetadata": {
+          "subjectType": "agent_service",
+          "resourceType": "agent_service",
+          "publisherDid": "did:oan:HmxwA:hLfo6gsG2a4objjuq29R9UVS151iAtyF",
+          "controllerDid": "did:oan:HmxwA:hLfo6gsG2a4objjuq29R9UVS151iAtyF",
+          "resourceDescription": {
+            "name": "OAN Integration Lab A2A Agent A",
+            "description": "It exposes a standards-based agent card, task lifecycle, streaming events, artifacts, query and cancellation behavior without requiring an LLM. The service runs locally in the private integration lab and its implementation and test materials are published in the lab repository. This is a same-host integration-test resource, not a public remote service. Its callable endpoint is http://127.0.0.1:4101/. The address 127.0.0.1 always refers to the caller's own host. Use it only when the matching lab instance is running on that same host at the configured port. OAN Integration Lab A2A Agent A is a public agent service. The declared protocol or access model is a2a. The repository link is https://github.com/OpenAgenet/oan-agent-integration-lab. Its capability tags are agent_service, a2a, identity-integration, test-lab. The documented use cases include OAN registration and discovery; DID and registration credential verification; signed protocol integration testing. Documented inputs include standards-compliant protocol requests; OAN identity or verification material. Documented outputs include deterministic protocol responses; identity verification results. The observed upstream version or revision is 0.1.0.2. OAN Integration Lab A2A Agent A is intended for users who need the capabilities described by its metadata, access model, input fields, output fields, and examples. The public access location is the starting point for evaluating availability, interface behavior, supported platforms, and compatibility with a user's workflow.",
+            "capabilityTags": [
+              "agent_service",
+              "a2a",
+              "identity-integration",
+              "test-lab"
+            ],
+            "version": "0.1.0.2",
+            "capabilityDescription": "OAN Integration Lab A2A Agent A exposes capabilities labeled agent_service, a2a, identity-integration, test-lab. It accepts standards-compliant protocol requests; OAN identity or verification material as typical inputs. It returns deterministic protocol responses; identity verification results as typical outputs. It is suitable for OAN registration and discovery; DID and registration credential verification; signed protocol integration testing.",
+            "useCaseExamples": [
+              "OAN registration and discovery",
+              "DID and registration credential verification",
+              "signed protocol integration testing"
+            ],
+            "inputSchema": {
+              "description": "standards-compliant protocol requests; OAN identity or verification material"
+            },
+            "outputSchema": {
+              "description": "deterministic protocol responses; identity verification results"
+            }
+          },
+          "capabilityTags": [
+            "agent_service",
+            "a2a",
+            "identity-integration",
+            "test-lab"
+          ],
+          "authorizedDomains": [
+            "technology.communication_systems",
+            "technology.software_engineering"
+          ],
+          "protocolBindings": [
+            {
+              "id": "did:oan:HmxwA:SXWsx7mmn6Wj29XudWTaZWhMaKRQ78Bu#binding-primary",
+              "protocol": "a2a",
+              "version": "0.1.0.2",
+              "serviceRef": "#service",
+              "schemaRef": "https://github.com/OpenAgenet/oan-agent-integration-lab",
+              "sourceFormat": "OpenAgenet OAN Agent Integration Lab resource description"
+            }
+          ],
+          "packageInfo": {
+            "manifestUrl": "https://github.com/OpenAgenet/oan-agent-integration-lab",
+            "downloadUrl": "https://github.com/OpenAgenet/oan-agent-integration-lab",
+            "version": "0.1.0.2",
+            "versionScheme": "semver"
+          },
+          "implementationLinks": [
+            {
+              "relation": "source",
+              "targetService": "https://github.com/OpenAgenet/oan-agent-integration-lab",
+              "targetDid": "did:oan:HmxwA:SXWsx7mmn6Wj29XudWTaZWhMaKRQ78Bu",
+              "targetType": "agent_service"
+            },
+            {
+              "relation": "repository",
+              "targetService": "https://github.com/OpenAgenet/oan-agent-integration-lab",
+              "targetDid": "did:oan:HmxwA:SXWsx7mmn6Wj29XudWTaZWhMaKRQ78Bu",
+              "targetType": "agent_service"
+            },
+            {
+              "relation": "manifest",
+              "targetService": "https://github.com/OpenAgenet/oan-agent-integration-lab",
+              "targetDid": "did:oan:HmxwA:SXWsx7mmn6Wj29XudWTaZWhMaKRQ78Bu",
+              "targetType": "agent_service"
+            },
+            {
+              "relation": "download",
+              "targetService": "https://github.com/OpenAgenet/oan-agent-integration-lab",
+              "targetDid": "did:oan:HmxwA:SXWsx7mmn6Wj29XudWTaZWhMaKRQ78Bu",
+              "targetType": "agent_service"
+            }
+          ]
+        },
+        "proof": {
+          "type": "Ed25519Signature2020",
+          "created": "2026-10-17T09:11:30Z",
+          "verificationMethod": "did:oan:HmxwA:SXWsx7mmn6Wj29XudWTaZWhMaKRQ78Bu#key-1",
+          "proofPurpose": "assertionMethod",
+          "proofValue": "zUcRCDwJtfYTqNMzxtvyQv1C75i5YaxykYPZNiAcsehuAPdHw7vXqmfqP2u2cScL3reHHrKYDfm9VJoFuRviaLeV"
+        }
+      },
+      "packageVersion": "0.1.0.2",
+      "metadataHash": "sha256:a50fa506404b82154698e9928c4eda25f5144505bf94507ddb2cfdc9a96558e5",
+      "packageHash": "sha256:bee8086d56dac3a2e3ed6a32784d5b0acc4526f4826892585b5624c365491ff4",
+      "hashAlgorithm": "sha256",
+      "didDocumentHash": "sha256:1b1960241f74b6734e531ec1ca502b2b7cbf1e34da01610f1f3c5e2c3ee64558",
+      "metadata": {
+        "name": "OAN Integration Lab A2A Agent A",
+        "description": "It exposes a standards-based agent card, task lifecycle, streaming events, artifacts, query and cancellation behavior without requiring an LLM. The service runs locally in the private integration lab and its implementation and test materials are published in the lab repository. This is a same-host integration-test resource, not a public remote service. Its callable endpoint is http://127.0.0.1:4101/. The address 127.0.0.1 always refers to the caller's own host. Use it only when the matching lab instance is running on that same host at the configured port. OAN Integration Lab A2A Agent A is a public agent service. The declared protocol or access model is a2a. The repository link is https://github.com/OpenAgenet/oan-agent-integration-lab. Its capability tags are agent_service, a2a, identity-integration, test-lab. The documented use cases include OAN registration and discovery; DID and registration credential verification; signed protocol integration testing. Documented inputs include standards-compliant protocol requests; OAN identity or verification material. Documented outputs include deterministic protocol responses; identity verification results. The observed upstream version or revision is 0.1.0.2. OAN Integration Lab A2A Agent A is intended for users who need the capabilities described by its metadata, access model, input fields, output fields, and examples. The public access location is the starting point for evaluating availability, interface behavior, supported platforms, and compatibility with a user's workflow.",
+        "capabilityTags": [
+          "agent_service",
+          "a2a",
+          "identity-integration",
+          "test-lab"
+        ],
+        "authorizedDomains": [
+          "technology.communication_systems",
+          "technology.software_engineering"
+        ],
+        "lifecycleState": "active"
+      },
+      "subjectControlProof": {
+        "challenge": {
+          "challengeId": "subject-control-mvc6g7an-R8mSHkiQ",
+          "draftId": "resource-draft-mvc6g7an-Bx4o4D75",
+          "subjectDid": "did:oan:HmxwA:SXWsx7mmn6Wj29XudWTaZWhMaKRQ78Bu",
+          "didDocumentHash": "sha256:1b1960241f74b6734e531ec1ca502b2b7cbf1e34da01610f1f3c5e2c3ee64558",
+          "registrarDid": "did:oan:2Xr85:HmxwAudrBEA87hc6tv9JQx91cNfLqHwv",
+          "purpose": "resource-registration",
+          "verificationMethod": "did:oan:HmxwA:SXWsx7mmn6Wj29XudWTaZWhMaKRQ78Bu#key-1",
+          "nonce": "BXsdAhFrBp1tG76MvzPPBuPW",
+          "issuedAt": "2026-10-17T09:11:30.287Z",
+          "expiresAt": "2026-10-17T09:16:30.287Z"
+        },
+        "proof": {
+          "type": "Ed25519Signature2020",
+          "created": "2026-10-17T09:11:30.299Z",
+          "proofPurpose": "assertionMethod",
+          "proofValue": "z2LHb16mPgoQHeSbnbk4uBckH8TzowbCapawk1AFEVkqYA49E7k3aDoQa4yCoGy2Ab4xNPL3GZuqP2WikWk7WqyHv",
+          "verificationMethod": "did:oan:HmxwA:SXWsx7mmn6Wj29XudWTaZWhMaKRQ78Bu#key-1"
+        },
+        "verifiedAt": "2026-10-17T09:11:30.287Z",
+        "verifiedVerificationMethod": "did:oan:HmxwA:SXWsx7mmn6Wj29XudWTaZWhMaKRQ78Bu#key-1"
+      },
+      "controllerAuthorizationProof": {
+        "challenge": {
+          "challengeId": "controller-auth-mvc6g7an-m8de1Eve",
+          "resourceDid": "did:oan:HmxwA:SXWsx7mmn6Wj29XudWTaZWhMaKRQ78Bu",
+          "controllerDid": "did:oan:HmxwA:hLfo6gsG2a4objjuq29R9UVS151iAtyF",
+          "publisherDid": "did:oan:HmxwA:hLfo6gsG2a4objjuq29R9UVS151iAtyF",
+          "didDocumentHash": "sha256:1b1960241f74b6734e531ec1ca502b2b7cbf1e34da01610f1f3c5e2c3ee64558",
+          "metadataHash": "sha256:a50fa506404b82154698e9928c4eda25f5144505bf94507ddb2cfdc9a96558e5",
+          "registrarDid": "did:oan:2Xr85:HmxwAudrBEA87hc6tv9JQx91cNfLqHwv",
+          "purpose": "resource-registration-controller-authorization",
+          "verificationMethod": "did:oan:HmxwA:hLfo6gsG2a4objjuq29R9UVS151iAtyF#key-1",
+          "nonce": "8gbrKu5xRwGRMCLd56BqChQT",
+          "issuedAt": "2026-10-17T09:11:30.287Z",
+          "expiresAt": "2026-10-17T09:16:30.287Z"
+        },
+        "controllerDidDocument": {
+          "@context": [
+            "https://www.w3.org/ns/did/v1",
+            "https://openagenet.xyz/did-oan-specs/v1",
+            "https://w3id.org/security/suites/ed25519-2020/v1"
+          ],
+          "id": "did:oan:HmxwA:hLfo6gsG2a4objjuq29R9UVS151iAtyF",
+          "controller": "did:oan:HmxwA:hLfo6gsG2a4objjuq29R9UVS151iAtyF",
+          "verificationMethod": [
+            {
+              "id": "did:oan:HmxwA:hLfo6gsG2a4objjuq29R9UVS151iAtyF#key-1",
+              "type": "Ed25519VerificationKey2020",
+              "controller": "did:oan:HmxwA:hLfo6gsG2a4objjuq29R9UVS151iAtyF",
+              "publicKeyJwk": {
+                "crv": "Ed25519",
+                "x": "-d1Fzkv-W9FvWvCHUJlhwy3l4YJ4CmsCTmeaDmtUHxI",
+                "kty": "OKP"
+              }
+            }
+          ],
+          "authentication": [
+            "did:oan:HmxwA:hLfo6gsG2a4objjuq29R9UVS151iAtyF#key-1"
+          ],
+          "assertionMethod": [
+            "did:oan:HmxwA:hLfo6gsG2a4objjuq29R9UVS151iAtyF#key-1"
+          ],
+          "capabilityInvocation": [
+            "did:oan:HmxwA:hLfo6gsG2a4objjuq29R9UVS151iAtyF#key-1"
+          ],
+          "service": [],
+          "oanMetadata": {
+            "subjectType": "controller",
+            "resourceType": "controller",
+            "publisherDid": "did:oan:HmxwA:hLfo6gsG2a4objjuq29R9UVS151iAtyF",
+            "controllerDid": "did:oan:HmxwA:hLfo6gsG2a4objjuq29R9UVS151iAtyF",
+            "resourceDescription": {
+              "name": "OAN Integration Lab Controller A",
+              "description": "Dedicated controller for the A2A and MCP integration lab resources. It authorizes registration and DID document updates for lab test resources while each resource retains its own signing identity.",
+              "capabilityTags": [
+                "identity-management",
+                "agent-integration",
+                "test-lab"
+              ],
+              "version": "1.0.0",
+              "useCaseExamples": []
+            },
+            "capabilityTags": [
+              "identity-management",
+              "agent-integration",
+              "test-lab"
+            ],
+            "authorizedDomains": [
+              "technology.communication_systems",
+              "technology.software_engineering"
+            ],
+            "packageInfo": {
+              "version": "1.0.0",
+              "versionScheme": "semver"
+            }
+          },
+          "proof": {
+            "type": "Ed25519Signature2020",
+            "created": "2026-10-17T09:00:31Z",
+            "verificationMethod": "did:oan:HmxwA:hLfo6gsG2a4objjuq29R9UVS151iAtyF#key-1",
+            "proofPurpose": "assertionMethod",
+            "proofValue": "z3PCwdAYCwa8aseqJRnJCEB7EWG3jeFANCbEfGEuud7Rw949sGUtGEfXevq7iHH5qs6S4fHJkxfK8yaJTqSi6Tb5H"
+          }
+        },
+        "proof": {
+          "type": "Ed25519Signature2020",
+          "created": "2026-10-17T09:11:30.299Z",
+          "proofPurpose": "capabilityInvocation",
+          "proofValue": "zJvULiNzrMQ6h2U1hR5WqKhBZQUvnFTVXyJDf2mtdZSGVK7UTGMMVMWJppVojDnU9HZTxeu327FsiMnuvqWApTkX",
+          "verificationMethod": "did:oan:HmxwA:hLfo6gsG2a4objjuq29R9UVS151iAtyF#key-1",
+          "creator": "did:oan:HmxwA:hLfo6gsG2a4objjuq29R9UVS151iAtyF"
+        }
+      }
+    },
+    "identityDir": "D:\\Works\\VscodeProject\\OAN\\oan-agent-integration-lab\\.state\\identities",
+    "agentIdentity": {
+      "id": "agent-agent_service-mvc63pfn-jqh1fz",
+      "did": "did:oan:HmxwA:SXWsx7mmn6Wj29XudWTaZWhMaKRQ78Bu",
+      "profile": {
+        "label": "OAN Integration Lab A2A Agent A",
+        "resourceType": "agent_service",
+        "ownerSubjectDid": "did:oan:HmxwA:hLfo6gsG2a4objjuq29R9UVS151iAtyF",
+        "capabilityTags": [
+          "agent_service",
+          "a2a",
+          "identity-integration",
+          "test-lab"
+        ],
+        "authorizedDomains": [
+          "technology.communication_systems",
+          "technology.software_engineering"
+        ],
+        "metadata": {
+          "registrarDid": "did:oan:2Xr85:HmxwAudrBEA87hc6tv9JQx91cNfLqHwv",
+          "registrationState": "registered",
+          "registrationStateUpdatedAt": "2026-10-17T09:09:01.669Z"
+        }
+      }
+    }
+  },
+  "missingInputs": [],
+  "verificationFindings": [
+    "Resource description was parsed into editable OAN registration metadata.",
+    "A did:oan registration submission draft was generated."
+  ],
+  "suggestedNextActions": [
+    "Review the candidate metadata, especially authorizedDomains and capabilityTags, before registration.",
+    "Submit the generated registration draft through registerFromResourceDescription() or register()."
+  ]
+}

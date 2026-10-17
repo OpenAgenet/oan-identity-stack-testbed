@@ -11,32 +11,32 @@
     "status": "active",
     "subjectDid": "did:oan:HmxwA:jQqt4SN7P9uvqeDfnyWaj3ubVk3K8YHx",
     "type": "OANResourceRegistrationStatus2026",
-    "updatedAt": "2026-10-17T09:01:56.733089978Z"
+    "updatedAt": "2026-10-17T09:11:39.284301589Z"
   },
   "credentialSubject": {
     "authorizedDomains": [
       "technology.communication_systems",
       "technology.software_engineering"
     ],
-    "didDocumentHash": "c42370aaf4952638fbb7eb527759a0b1f0f4eab121fe142230e65bfc9fc0b2bc",
+    "didDocumentHash": "707cbbd09b3c0991a9a7248ea6e677650d5de6f50080bb7fe84d70cca5339b97",
     "externalIdentifiers": [],
     "hashAlgorithm": "sha256",
     "id": "did:oan:HmxwA:jQqt4SN7P9uvqeDfnyWaj3ubVk3K8YHx",
     "lifecycleState": "active",
-    "metadataHash": "sha256:2609df71df7d3eb74547b65c347c89975820ca16af7c85cd971f8609a1e49e6e",
-    "packageHash": "sha256:d1f6b429dd8856daa42028b9629685f1677da291b65a7897c57f0fef0020cff6",
-    "packageVersion": "0.1.0",
+    "metadataHash": "sha256:5c426b73e814f1c0aced593103e55bf6c39e2020438f68c20ac01107646dac7a",
+    "packageHash": "sha256:4a1321cc179eef56a82412048628fa230d9e52ab0f6d06835d2286946486117e",
+    "packageVersion": "0.1.0.2",
     "registrarDid": "did:oan:2Xr85:HmxwAudrBEA87hc6tv9JQx91cNfLqHwv",
     "resourceType": "agent_service",
     "subjectType": "agent_service"
   },
   "id": "urn:oan:credential:resource-registration:did_oan_HmxwA_jQqt4SN7P9uvqeDfnyWaj3ubVk3K8YHx",
-  "issuanceDate": "2026-10-17T09:01:56.733089978Z",
+  "issuanceDate": "2026-10-17T09:11:39.284301589Z",
   "issuer": "did:oan:2Xr85:HmxwAudrBEA87hc6tv9JQx91cNfLqHwv",
   "proof": {
-    "created": "2026-10-17T09:01:56.733201903Z",
+    "created": "2026-10-17T09:11:39.284414944Z",
     "proofPurpose": "assertionMethod",
-    "proofValue": "z5yhd3M2wiGuRG2X7RA2aXbCTkovXRYbTqokn55niyFBgpJham9D1vsGjbeoeCkqr4ha788331pGGuZpuxKxWNQFi",
+    "proofValue": "z3kARC5ZGjoYvPsfSeA3BJPeczFLmSQWNjx3AxjcqngQfzmYutP325pz8AgzbW63og6RWSMevVeFkd6TSfoHCLXWQ",
     "type": "Ed25519Signature2020",
     "verificationMethod": "did:oan:2Xr85:HmxwAudrBEA87hc6tv9JQx91cNfLqHwv#key-1"
   },

@@ -41,7 +41,7 @@
       "identityId": "agent-agent_service-mvc63pfn-jqh1fz",
       "role": "resource",
       "resourceType": "agent_service",
-      "packageVersion": "0.1.0",
+      "packageVersion": "0.1.0.2",
       "identityRef": ".state/identities/resources/a2a-a/identity.json",
       "materials": {
         "didDocument": ".state/identities/resources/a2a-a/did-document.json",
@@ -51,10 +51,14 @@
       },
       "localEndpoint": "http://127.0.0.1:4101/",
       "registeredAccess": {
-        "url": "https://github.com/OpenAgenet/oan-agent-integration-lab",
-        "kind": "private-source-repository",
-        "executableEndpoint": false
-      }
+        "url": "http://127.0.0.1:4101/",
+        "kind": "same-host-loopback-service",
+        "executableEndpoint": true,
+        "scope": "same-host-only"
+      },
+      "sourceRepository": "https://github.com/OpenAgenet/oan-agent-integration-lab",
+      "implementationVersion": "0.1.0",
+      "protocol": "a2a"
     },
     "a2a-b": {
       "did": "did:oan:HmxwA:gLBBNzUhuNPC1hP3gTM22rEE1eDy5bPy",
@@ -62,7 +66,7 @@
       "identityId": "agent-agent_service-mvc63qtr-hgikxa",
       "role": "resource",
       "resourceType": "agent_service",
-      "packageVersion": "0.1.0",
+      "packageVersion": "0.1.0.2",
       "identityRef": ".state/identities/resources/a2a-b/identity.json",
       "materials": {
         "didDocument": ".state/identities/resources/a2a-b/did-document.json",
@@ -72,10 +76,14 @@
       },
       "localEndpoint": "http://127.0.0.1:4102/",
       "registeredAccess": {
-        "url": "https://github.com/OpenAgenet/oan-agent-integration-lab",
-        "kind": "private-source-repository",
-        "executableEndpoint": false
-      }
+        "url": "http://127.0.0.1:4102/",
+        "kind": "same-host-loopback-service",
+        "executableEndpoint": true,
+        "scope": "same-host-only"
+      },
+      "sourceRepository": "https://github.com/OpenAgenet/oan-agent-integration-lab",
+      "implementationVersion": "0.1.0",
+      "protocol": "a2a"
     },
     "mcp": {
       "did": "did:oan:HmxwA:VpDHtorB7AnX1eec6tDu5Y6oDyhsDRbP",
@@ -83,7 +91,7 @@
       "identityId": "agent-mcp_server-mvc63sg7-zuczfk",
       "role": "resource",
       "resourceType": "mcp_server",
-      "packageVersion": "0.1.0",
+      "packageVersion": "0.1.0.2",
       "identityRef": ".state/identities/resources/mcp/identity.json",
       "materials": {
         "didDocument": ".state/identities/resources/mcp/did-document.json",
@@ -93,10 +101,14 @@
       },
       "localEndpoint": "http://127.0.0.1:4201/mcp",
       "registeredAccess": {
-        "url": "https://github.com/OpenAgenet/oan-agent-integration-lab",
-        "kind": "private-source-repository",
-        "executableEndpoint": false
-      }
+        "url": "http://127.0.0.1:4201/mcp",
+        "kind": "same-host-loopback-service",
+        "executableEndpoint": true,
+        "scope": "same-host-only"
+      },
+      "sourceRepository": "https://github.com/OpenAgenet/oan-agent-integration-lab",
+      "implementationVersion": "0.1.0",
+      "protocol": "mcp"
     },
     "hermes-a": {
       "did": "did:oan:HmxwA:AojPGpyuiq96TxDKQ2AutMLzcZXvvT1T",
@@ -104,7 +116,7 @@
       "identityId": "agent-agent_service-mvc63tws-sxovku",
       "role": "resource",
       "resourceType": "agent_service",
-      "packageVersion": "0.1.0",
+      "packageVersion": "0.1.0.2",
       "identityRef": ".state/identities/resources/hermes-a/identity.json",
       "materials": {
         "didDocument": ".state/identities/resources/hermes-a/did-document.json",
@@ -114,10 +126,14 @@
       },
       "localEndpoint": "http://127.0.0.1:4301/",
       "registeredAccess": {
-        "url": "https://github.com/OpenAgenet/oan-agent-integration-lab",
-        "kind": "private-source-repository",
-        "executableEndpoint": false
-      }
+        "url": "http://127.0.0.1:4301/",
+        "kind": "same-host-loopback-service",
+        "executableEndpoint": true,
+        "scope": "same-host-only"
+      },
+      "sourceRepository": "https://github.com/OpenAgenet/oan-agent-integration-lab",
+      "implementationVersion": "0.1.0",
+      "protocol": "a2a"
     },
     "hermes-b": {
       "did": "did:oan:HmxwA:jQqt4SN7P9uvqeDfnyWaj3ubVk3K8YHx",
@@ -125,7 +141,7 @@
       "identityId": "agent-agent_service-mvc63w5v-m2civa",
       "role": "resource",
       "resourceType": "agent_service",
-      "packageVersion": "0.1.0",
+      "packageVersion": "0.1.0.2",
       "identityRef": ".state/identities/resources/hermes-b/identity.json",
       "materials": {
         "didDocument": ".state/identities/resources/hermes-b/did-document.json",
@@ -135,10 +151,15 @@
       },
       "localEndpoint": "http://127.0.0.1:4302/",
       "registeredAccess": {
-        "url": "https://github.com/OpenAgenet/oan-agent-integration-lab",
-        "kind": "private-source-repository",
-        "executableEndpoint": false
-      }
+        "url": "http://127.0.0.1:4302/",
+        "kind": "same-host-loopback-service",
+        "executableEndpoint": true,
+        "scope": "same-host-only"
+      },
+      "sourceRepository": "https://github.com/OpenAgenet/oan-agent-integration-lab",
+      "implementationVersion": "0.1.0",
+      "protocol": "a2a"
     }
-  }
+  },
+  "updatedAt": "2026-10-17T09:11:39.888Z"
 }

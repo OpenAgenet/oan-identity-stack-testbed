@@ -4,6 +4,7 @@
 // Email: jlxufly@gmail.com
 
 import { baseline, hermes, endpoint } from './instances.mjs';
+import { identityEnvironment } from './identity-config.mjs';
 import { spawn } from 'node:child_process';
 import { mkdir, open, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
@@ -12,7 +13,9 @@ const root = fileURLToPath(new URL('../', import.meta.url));
 const action = process.argv[2] ?? 'help';
 const instances = baseline.map(({id, port, kind}) => [id, port, kind]);
 if (action === 'start') {
-  const children = instances.map(([id, port, kind]) => spawn(process.execPath, [resolve(root, `dist/src/agents/${kind}.js`)], { cwd: root, stdio: 'inherit', env: { ...process.env, BIND_HOST: '127.0.0.1', INSTANCE_ID: id, PORT: String(port), PUBLIC_URL: `http://127.0.0.1:${port}/`, LEDGER_PATH: resolve(root, `.state/${id}/ledger.jsonl`) } }));
+  // Resolve every identity before starting any child; never generate replacement keys.
+  const identities = Object.fromEntries(instances.map(([id]) => [id, identityEnvironment(id)]));
+  const children = instances.map(([id, port, kind]) => spawn(process.execPath, [resolve(root, `dist/src/agents/${kind}.js`)], { cwd: root, stdio: 'inherit', env: { ...process.env, ...identities[id], BIND_HOST: '127.0.0.1', INSTANCE_ID: id, PORT: String(port), PUBLIC_URL: `http://127.0.0.1:${port}/`, LEDGER_PATH: resolve(root, `.state/${id}/ledger.jsonl`) } }));
   let stopping = false;
   const stop = () => { if (stopping) return; stopping = true; for (const child of children) child.kill(); };
   for (const signal of ['SIGINT', 'SIGTERM']) process.on(signal, stop);

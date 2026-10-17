@@ -1,0 +1,345 @@
+{
+  "ok": true,
+  "stage": "draft-prepared",
+  "data": {
+    "candidate": {
+      "sourceName": "OpenAgenet OAN Agent Integration Lab",
+      "sourceUrl": "https://github.com/OpenAgenet/oan-agent-integration-lab",
+      "resourceType": "agent_service",
+      "name": "OAN Integration Lab Hermes Agent B",
+      "description": "It uses the pinned native adapter and an independent resource signing identity. This is a same-host integration-test resource, not a public remote service. Its callable endpoint is http://127.0.0.1:4302/. The address 127.0.0.1 always refers to the caller's own host. Use it only when the matching lab instance is running on that same host at the configured port. OAN Integration Lab Hermes Agent B is a public agent service. The declared protocol or access model is hermes-a2a. The repository link is https://github.com/OpenAgenet/oan-agent-integration-lab. Its capability tags are agent_service, hermes-a2a, identity-integration, test-lab. The documented use cases include OAN registration and discovery; DID and registration credential verification; signed protocol integration testing. Documented inputs include standards-compliant protocol requests; OAN identity or verification material. Documented outputs include deterministic protocol responses; identity verification results. The observed upstream version or revision is 0.1.0.1. OAN Integration Lab Hermes Agent B is intended for users who need the capabilities described by its metadata, access model, input fields, output fields, and examples. The public access location is the starting point for evaluating availability, interface behavior, supported platforms, and compatibility with a user's workflow. The named input fields describe the information a user or automation is expected to provide before invoking or evaluating the service.",
+      "version": "0.1.0.1",
+      "endpoint": "http://127.0.0.1:4302/",
+      "protocol": "hermes-a2a",
+      "manifestUrl": "https://github.com/OpenAgenet/oan-agent-integration-lab",
+      "schemaUrl": "https://github.com/OpenAgenet/oan-agent-integration-lab",
+      "downloadUrl": "https://github.com/OpenAgenet/oan-agent-integration-lab",
+      "repositoryUrl": "https://github.com/OpenAgenet/oan-agent-integration-lab",
+      "authorizedDomains": [
+        "technology.communication_systems",
+        "technology.software_engineering"
+      ],
+      "capabilityTags": [
+        "agent_service",
+        "hermes-a2a",
+        "identity-integration",
+        "test-lab"
+      ],
+      "useCases": [
+        "OAN registration and discovery",
+        "DID and registration credential verification",
+        "signed protocol integration testing"
+      ],
+      "inputs": [
+        "standards-compliant protocol requests",
+        "OAN identity or verification material"
+      ],
+      "outputs": [
+        "deterministic protocol responses",
+        "identity verification results"
+      ],
+      "capabilityDescription": "OAN Integration Lab Hermes Agent B exposes capabilities labeled agent_service, hermes-a2a, identity-integration, test-lab. It accepts standards-compliant protocol requests; OAN identity or verification material as typical inputs. It returns deterministic protocol responses; identity verification results as typical outputs. It is suitable for OAN registration and discovery; DID and registration credential verification; signed protocol integration testing."
+    },
+    "missingInputs": [],
+    "qualityIssues": [],
+    "submission": {
+      "resourceDid": "did:oan:HmxwA:jQqt4SN7P9uvqeDfnyWaj3ubVk3K8YHx",
+      "resourceType": "agent_service",
+      "didDocument": {
+        "@context": [
+          "https://www.w3.org/ns/did/v1",
+          "https://openagenet.xyz/did-oan-specs/v1",
+          "https://w3id.org/security/suites/ed25519-2020/v1"
+        ],
+        "id": "did:oan:HmxwA:jQqt4SN7P9uvqeDfnyWaj3ubVk3K8YHx",
+        "controller": "did:oan:HmxwA:vckcig8Ns2ePMZYFFSSnhPLXhK2DYxK1",
+        "verificationMethod": [
+          {
+            "id": "did:oan:HmxwA:jQqt4SN7P9uvqeDfnyWaj3ubVk3K8YHx#key-1",
+            "type": "Ed25519VerificationKey2020",
+            "controller": "did:oan:HmxwA:jQqt4SN7P9uvqeDfnyWaj3ubVk3K8YHx",
+            "publicKeyJwk": {
+              "crv": "Ed25519",
+              "x": "g0DjqrkpqvBXoTSAiIOij6yiz-5CO5oNKNNRLB7wICQ",
+              "kty": "OKP"
+            }
+          }
+        ],
+        "authentication": [
+          "did:oan:HmxwA:jQqt4SN7P9uvqeDfnyWaj3ubVk3K8YHx#key-1"
+        ],
+        "assertionMethod": [
+          "did:oan:HmxwA:jQqt4SN7P9uvqeDfnyWaj3ubVk3K8YHx#key-1"
+        ],
+        "capabilityInvocation": [
+          "did:oan:HmxwA:jQqt4SN7P9uvqeDfnyWaj3ubVk3K8YHx#key-1"
+        ],
+        "service": [
+          {
+            "id": "did:oan:HmxwA:jQqt4SN7P9uvqeDfnyWaj3ubVk3K8YHx#service",
+            "type": "OANAgentService",
+            "serviceEndpoint": "http://127.0.0.1:4302/",
+            "protocol": "hermes-a2a",
+            "version": "0.1.0.1"
+          }
+        ],
+        "oanMetadata": {
+          "subjectType": "agent_service",
+          "resourceType": "agent_service",
+          "publisherDid": "did:oan:HmxwA:vckcig8Ns2ePMZYFFSSnhPLXhK2DYxK1",
+          "controllerDid": "did:oan:HmxwA:vckcig8Ns2ePMZYFFSSnhPLXhK2DYxK1",
+          "resourceDescription": {
+            "name": "OAN Integration Lab Hermes Agent B",
+            "description": "It uses the pinned native adapter and an independent resource signing identity. This is a same-host integration-test resource, not a public remote service. Its callable endpoint is http://127.0.0.1:4302/. The address 127.0.0.1 always refers to the caller's own host. Use it only when the matching lab instance is running on that same host at the configured port. OAN Integration Lab Hermes Agent B is a public agent service. The declared protocol or access model is hermes-a2a. The repository link is https://github.com/OpenAgenet/oan-agent-integration-lab. Its capability tags are agent_service, hermes-a2a, identity-integration, test-lab. The documented use cases include OAN registration and discovery; DID and registration credential verification; signed protocol integration testing. Documented inputs include standards-compliant protocol requests; OAN identity or verification material. Documented outputs include deterministic protocol responses; identity verification results. The observed upstream version or revision is 0.1.0.1. OAN Integration Lab Hermes Agent B is intended for users who need the capabilities described by its metadata, access model, input fields, output fields, and examples. The public access location is the starting point for evaluating availability, interface behavior, supported platforms, and compatibility with a user's workflow. The named input fields describe the information a user or automation is expected to provide before invoking or evaluating the service.",
+            "capabilityTags": [
+              "agent_service",
+              "hermes-a2a",
+              "identity-integration",
+              "test-lab"
+            ],
+            "version": "0.1.0.1",
+            "capabilityDescription": "OAN Integration Lab Hermes Agent B exposes capabilities labeled agent_service, hermes-a2a, identity-integration, test-lab. It accepts standards-compliant protocol requests; OAN identity or verification material as typical inputs. It returns deterministic protocol responses; identity verification results as typical outputs. It is suitable for OAN registration and discovery; DID and registration credential verification; signed protocol integration testing.",
+            "useCaseExamples": [
+              "OAN registration and discovery",
+              "DID and registration credential verification",
+              "signed protocol integration testing"
+            ],
+            "inputSchema": {
+              "description": "standards-compliant protocol requests; OAN identity or verification material"
+            },
+            "outputSchema": {
+              "description": "deterministic protocol responses; identity verification results"
+            }
+          },
+          "capabilityTags": [
+            "agent_service",
+            "hermes-a2a",
+            "identity-integration",
+            "test-lab"
+          ],
+          "authorizedDomains": [
+            "technology.communication_systems",
+            "technology.software_engineering"
+          ],
+          "protocolBindings": [
+            {
+              "id": "did:oan:HmxwA:jQqt4SN7P9uvqeDfnyWaj3ubVk3K8YHx#binding-primary",
+              "protocol": "hermes-a2a",
+              "version": "0.1.0.1",
+              "serviceRef": "#service",
+              "schemaRef": "https://github.com/OpenAgenet/oan-agent-integration-lab",
+              "sourceFormat": "OpenAgenet OAN Agent Integration Lab resource description"
+            }
+          ],
+          "packageInfo": {
+            "manifestUrl": "https://github.com/OpenAgenet/oan-agent-integration-lab",
+            "downloadUrl": "https://github.com/OpenAgenet/oan-agent-integration-lab",
+            "version": "0.1.0.1",
+            "versionScheme": "semver"
+          },
+          "implementationLinks": [
+            {
+              "relation": "source",
+              "targetService": "https://github.com/OpenAgenet/oan-agent-integration-lab",
+              "targetDid": "did:oan:HmxwA:jQqt4SN7P9uvqeDfnyWaj3ubVk3K8YHx",
+              "targetType": "agent_service"
+            },
+            {
+              "relation": "repository",
+              "targetService": "https://github.com/OpenAgenet/oan-agent-integration-lab",
+              "targetDid": "did:oan:HmxwA:jQqt4SN7P9uvqeDfnyWaj3ubVk3K8YHx",
+              "targetType": "agent_service"
+            },
+            {
+              "relation": "manifest",
+              "targetService": "https://github.com/OpenAgenet/oan-agent-integration-lab",
+              "targetDid": "did:oan:HmxwA:jQqt4SN7P9uvqeDfnyWaj3ubVk3K8YHx",
+              "targetType": "agent_service"
+            },
+            {
+              "relation": "download",
+              "targetService": "https://github.com/OpenAgenet/oan-agent-integration-lab",
+              "targetDid": "did:oan:HmxwA:jQqt4SN7P9uvqeDfnyWaj3ubVk3K8YHx",
+              "targetType": "agent_service"
+            }
+          ]
+        },
+        "proof": {
+          "type": "Ed25519Signature2020",
+          "created": "2026-10-17T09:09:11Z",
+          "verificationMethod": "did:oan:HmxwA:jQqt4SN7P9uvqeDfnyWaj3ubVk3K8YHx#key-1",
+          "proofPurpose": "assertionMethod",
+          "proofValue": "zdGnKXPfFoZBo9mH3VA5NpaQ4nFd7724AuH8BLczRtqrTaSqU5bkrEuhFtFb7uwEANhrPZjVBqKQMM4wuL9A9KJH"
+        }
+      },
+      "packageVersion": "0.1.0.1",
+      "metadataHash": "sha256:eba040bc6399e6244a9dee04036933f9975f1f8fdf6a7562de910927f2dd53f4",
+      "packageHash": "sha256:1ffd34d4c4cb428cf356cfb1ea7e7873dfefb833edbf873a4e9e0313e2c09a65",
+      "hashAlgorithm": "sha256",
+      "didDocumentHash": "sha256:1fbdae1784b6bf3551ce3515077e40523021d4b10fdd1decc07c72b3cf848233",
+      "metadata": {
+        "name": "OAN Integration Lab Hermes Agent B",
+        "description": "It uses the pinned native adapter and an independent resource signing identity. This is a same-host integration-test resource, not a public remote service. Its callable endpoint is http://127.0.0.1:4302/. The address 127.0.0.1 always refers to the caller's own host. Use it only when the matching lab instance is running on that same host at the configured port. OAN Integration Lab Hermes Agent B is a public agent service. The declared protocol or access model is hermes-a2a. The repository link is https://github.com/OpenAgenet/oan-agent-integration-lab. Its capability tags are agent_service, hermes-a2a, identity-integration, test-lab. The documented use cases include OAN registration and discovery; DID and registration credential verification; signed protocol integration testing. Documented inputs include standards-compliant protocol requests; OAN identity or verification material. Documented outputs include deterministic protocol responses; identity verification results. The observed upstream version or revision is 0.1.0.1. OAN Integration Lab Hermes Agent B is intended for users who need the capabilities described by its metadata, access model, input fields, output fields, and examples. The public access location is the starting point for evaluating availability, interface behavior, supported platforms, and compatibility with a user's workflow. The named input fields describe the information a user or automation is expected to provide before invoking or evaluating the service.",
+        "capabilityTags": [
+          "agent_service",
+          "hermes-a2a",
+          "identity-integration",
+          "test-lab"
+        ],
+        "authorizedDomains": [
+          "technology.communication_systems",
+          "technology.software_engineering"
+        ],
+        "lifecycleState": "active"
+      },
+      "subjectControlProof": {
+        "challenge": {
+          "challengeId": "subject-control-mvc6d8kg-im9KTLxv",
+          "draftId": "resource-draft-mvc6d8kg-dGQQ36U7",
+          "subjectDid": "did:oan:HmxwA:jQqt4SN7P9uvqeDfnyWaj3ubVk3K8YHx",
+          "didDocumentHash": "sha256:1fbdae1784b6bf3551ce3515077e40523021d4b10fdd1decc07c72b3cf848233",
+          "registrarDid": "did:oan:2Xr85:HmxwAudrBEA87hc6tv9JQx91cNfLqHwv",
+          "purpose": "resource-registration",
+          "verificationMethod": "did:oan:HmxwA:jQqt4SN7P9uvqeDfnyWaj3ubVk3K8YHx#key-1",
+          "nonce": "HLSWC1G71H698qHGfL8qWLRq",
+          "issuedAt": "2026-10-17T09:09:11.968Z",
+          "expiresAt": "2026-10-17T09:14:11.968Z"
+        },
+        "proof": {
+          "type": "Ed25519Signature2020",
+          "created": "2026-10-17T09:09:11.971Z",
+          "proofPurpose": "assertionMethod",
+          "proofValue": "z3QtYVSuL8P2A4UbzShXq3LmGwoAtn4eUwoBZKnRyuafTr4nXKqWpzv21kFzmMPkQpZFcKkPbBUTstbEDRvvua7id",
+          "verificationMethod": "did:oan:HmxwA:jQqt4SN7P9uvqeDfnyWaj3ubVk3K8YHx#key-1"
+        },
+        "verifiedAt": "2026-10-17T09:09:11.968Z",
+        "verifiedVerificationMethod": "did:oan:HmxwA:jQqt4SN7P9uvqeDfnyWaj3ubVk3K8YHx#key-1"
+      },
+      "controllerAuthorizationProof": {
+        "challenge": {
+          "challengeId": "controller-auth-mvc6d8kg-1BDss7Z3",
+          "resourceDid": "did:oan:HmxwA:jQqt4SN7P9uvqeDfnyWaj3ubVk3K8YHx",
+          "controllerDid": "did:oan:HmxwA:vckcig8Ns2ePMZYFFSSnhPLXhK2DYxK1",
+          "publisherDid": "did:oan:HmxwA:vckcig8Ns2ePMZYFFSSnhPLXhK2DYxK1",
+          "didDocumentHash": "sha256:1fbdae1784b6bf3551ce3515077e40523021d4b10fdd1decc07c72b3cf848233",
+          "metadataHash": "sha256:eba040bc6399e6244a9dee04036933f9975f1f8fdf6a7562de910927f2dd53f4",
+          "registrarDid": "did:oan:2Xr85:HmxwAudrBEA87hc6tv9JQx91cNfLqHwv",
+          "purpose": "resource-registration-controller-authorization",
+          "verificationMethod": "did:oan:HmxwA:vckcig8Ns2ePMZYFFSSnhPLXhK2DYxK1#key-1",
+          "nonce": "ERGi761B1RQWNKucGSjhvU46",
+          "issuedAt": "2026-10-17T09:09:11.968Z",
+          "expiresAt": "2026-10-17T09:14:11.968Z"
+        },
+        "controllerDidDocument": {
+          "@context": [
+            "https://www.w3.org/ns/did/v1",
+            "https://openagenet.xyz/did-oan-specs/v1",
+            "https://w3id.org/security/suites/ed25519-2020/v1"
+          ],
+          "id": "did:oan:HmxwA:vckcig8Ns2ePMZYFFSSnhPLXhK2DYxK1",
+          "controller": "did:oan:HmxwA:vckcig8Ns2ePMZYFFSSnhPLXhK2DYxK1",
+          "verificationMethod": [
+            {
+              "id": "did:oan:HmxwA:vckcig8Ns2ePMZYFFSSnhPLXhK2DYxK1#key-1",
+              "type": "Ed25519VerificationKey2020",
+              "controller": "did:oan:HmxwA:vckcig8Ns2ePMZYFFSSnhPLXhK2DYxK1",
+              "publicKeyJwk": {
+                "crv": "Ed25519",
+                "x": "_uHvoQuH4cQ-B2YN_0iD2E-nmLqZI8a92uiru3PT6cA",
+                "kty": "OKP"
+              }
+            }
+          ],
+          "authentication": [
+            "did:oan:HmxwA:vckcig8Ns2ePMZYFFSSnhPLXhK2DYxK1#key-1"
+          ],
+          "assertionMethod": [
+            "did:oan:HmxwA:vckcig8Ns2ePMZYFFSSnhPLXhK2DYxK1#key-1"
+          ],
+          "capabilityInvocation": [
+            "did:oan:HmxwA:vckcig8Ns2ePMZYFFSSnhPLXhK2DYxK1#key-1"
+          ],
+          "service": [],
+          "oanMetadata": {
+            "subjectType": "controller",
+            "resourceType": "controller",
+            "controllerDid": "did:oan:HmxwA:vckcig8Ns2ePMZYFFSSnhPLXhK2DYxK1",
+            "resourceDescription": {
+              "name": "OAN Integration Lab Controller B",
+              "description": "Dedicated controller for the Hermes integration lab resources. It authorizes registration and DID document updates for lab test resources while each resource retains its own signing identity.",
+              "capabilityTags": [
+                "identity-management",
+                "agent-integration",
+                "test-lab"
+              ],
+              "version": "1.0.0",
+              "useCaseExamples": []
+            },
+            "capabilityTags": [
+              "identity-management",
+              "agent-integration",
+              "test-lab"
+            ],
+            "authorizedDomains": [
+              "technology.communication_systems",
+              "technology.software_engineering"
+            ],
+            "packageInfo": {
+              "version": "1.0.0",
+              "versionScheme": "semver"
+            }
+          },
+          "proof": {
+            "type": "Ed25519Signature2020",
+            "created": "2026-10-17T09:00:52Z",
+            "verificationMethod": "did:oan:HmxwA:vckcig8Ns2ePMZYFFSSnhPLXhK2DYxK1#key-1",
+            "proofPurpose": "assertionMethod",
+            "proofValue": "z5mGegdszTXMa7LTsWW52BrFUDF3NPmLDrAE35vjcjgjV5u4FX6udx1YL87p2FHwhCuHpr7dZBrzNtwPjKgES9Kfo"
+          }
+        },
+        "proof": {
+          "type": "Ed25519Signature2020",
+          "created": "2026-10-17T09:09:11.971Z",
+          "proofPurpose": "capabilityInvocation",
+          "proofValue": "z2ioA71uu7bXNQBajBWXFcNafJnafzNACjNyJvT1gu7zRWH5Yca6KGd9sQwNPoGuSq7GnT1wmq3pC2XMkJ1aZq26Z",
+          "verificationMethod": "did:oan:HmxwA:vckcig8Ns2ePMZYFFSSnhPLXhK2DYxK1#key-1",
+          "creator": "did:oan:HmxwA:vckcig8Ns2ePMZYFFSSnhPLXhK2DYxK1"
+        }
+      }
+    },
+    "identityDir": "D:\\Works\\VscodeProject\\OAN\\oan-agent-integration-lab\\.state\\identities",
+    "agentIdentity": {
+      "id": "agent-agent_service-mvc63w5v-m2civa",
+      "did": "did:oan:HmxwA:jQqt4SN7P9uvqeDfnyWaj3ubVk3K8YHx",
+      "profile": {
+        "label": "OAN Integration Lab Hermes Agent B",
+        "resourceType": "agent_service",
+        "ownerSubjectDid": "did:oan:HmxwA:vckcig8Ns2ePMZYFFSSnhPLXhK2DYxK1",
+        "capabilityTags": [
+          "agent_service",
+          "hermes-a2a",
+          "identity-integration",
+          "test-lab"
+        ],
+        "authorizedDomains": [
+          "technology.communication_systems",
+          "technology.software_engineering"
+        ],
+        "metadata": {
+          "registrarDid": "did:oan:2Xr85:HmxwAudrBEA87hc6tv9JQx91cNfLqHwv",
+          "registrationState": "registered",
+          "registrationStateUpdatedAt": "2026-10-17T09:01:56.225Z"
+        }
+      }
+    }
+  },
+  "missingInputs": [],
+  "verificationFindings": [
+    "Resource description was parsed into editable OAN registration metadata.",
+    "A did:oan registration submission draft was generated."
+  ],
+  "suggestedNextActions": [
+    "Review the candidate metadata, especially authorizedDomains and capabilityTags, before registration.",
+    "Submit the generated registration draft through registerFromResourceDescription() or register()."
+  ]
+}

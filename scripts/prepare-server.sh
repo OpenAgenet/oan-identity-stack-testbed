@@ -24,6 +24,10 @@ if ! id oan-lab >/dev/null 2>&1; then useradd --system --no-create-home --home-d
 install -d -m 700 -o oan-lab -g oan-lab .state .state/build-home .state/cache
 for instance in a2a-a a2a-b mcp hermes-a hermes-b; do install -d -m 700 -o oan-lab -g oan-lab ".state/$instance"; done
 chown -R oan-lab:oan-lab "$repo_dir"
+# Git preserves contents, not private file modes. Restrict the restored lab identities.
+find .state/identities -type d -exec chmod 700 {} +
+find .state/identities -type f -exec chmod 600 {} +
+runuser -u oan-lab -- node scripts/check-identities.mjs
 # Entire native install/test/build stays inside a bounded, low-priority cgroup.
 systemd-run --quiet --wait --pipe --collect --unit="oan-lab-prepare-$$" --uid=oan-lab --gid=oan-lab \
   -p "WorkingDirectory=$repo_dir" -p CPUQuota=50% -p MemoryMax=1200M -p MemorySwapMax=128M -p TasksMax=128 -p Nice=15 \

@@ -2,14 +2,14 @@
 // Initial author: JINLIANG XU
 // Email: jlxufly@gmail.com
 // @ts-expect-error Shared deployment configuration is a JavaScript module.
-import { hermes, endpoint } from './instances.mjs';
+import { hermes, registeredEndpoint } from './instances.mjs';
 import assert from 'node:assert/strict';
 import { randomUUID } from 'node:crypto';
 import { ClientFactory } from '@a2a-js/sdk/client';
 import { Role, TaskState } from '@a2a-js/sdk';
 for (const row of hermes) {
   const name = row.id;
-  const client = await new ClientFactory().createFromUrl(endpoint(row));
+  const client = await new ClientFactory().createFromUrl(registeredEndpoint(row));
   const request = () => ({ tenant: '', metadata: {}, configuration: undefined,
     message: { role: Role.ROLE_USER, messageId: randomUUID(), contextId: '', taskId: '', extensions: [], metadata: {}, referenceTaskIds: [],
       parts: [{ content: { $case: 'text' as const, value: 'hello' }, mediaType: 'text/plain', filename: '', metadata: undefined }] } });

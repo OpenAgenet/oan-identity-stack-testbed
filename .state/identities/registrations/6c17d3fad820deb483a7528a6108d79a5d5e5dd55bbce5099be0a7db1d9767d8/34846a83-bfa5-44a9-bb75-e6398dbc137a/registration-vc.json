@@ -1,0 +1,47 @@
+{
+  "@context": [
+    "https://www.w3.org/2018/credentials/v1",
+    "https://openagenet.xyz/did-oan-specs/v1",
+    "https://w3id.org/security/suites/ed25519-2020/v1"
+  ],
+  "credentialStatus": {
+    "credentialId": "urn:oan:credential:resource-registration:did_oan_HmxwA_VpDHtorB7AnX1eec6tDu5Y6oDyhsDRbP",
+    "id": "https://www.openagenet.xyz/resources/did_oan_HmxwA_VpDHtorB7AnX1eec6tDu5Y6oDyhsDRbP.json/status",
+    "issuerDid": "did:oan:2Xr85:HmxwAudrBEA87hc6tv9JQx91cNfLqHwv",
+    "status": "active",
+    "subjectDid": "did:oan:HmxwA:VpDHtorB7AnX1eec6tDu5Y6oDyhsDRbP",
+    "type": "OANResourceRegistrationStatus2026",
+    "updatedAt": "2026-10-17T09:11:34.702617761Z"
+  },
+  "credentialSubject": {
+    "authorizedDomains": [
+      "technology.communication_systems",
+      "technology.software_engineering"
+    ],
+    "didDocumentHash": "f88ca41dd2ac74ba33c007684c4557576329f441d22dbb538881d3081724b9fa",
+    "externalIdentifiers": [],
+    "hashAlgorithm": "sha256",
+    "id": "did:oan:HmxwA:VpDHtorB7AnX1eec6tDu5Y6oDyhsDRbP",
+    "lifecycleState": "active",
+    "metadataHash": "sha256:51cc784ef611da3d06ba6d248de6adba54d5e9e15a970f08e8b8d3d00f564388",
+    "packageHash": "sha256:545296ce19c56fc5c5249d4e907e160f194c1f8b02b573fa1616ebe008d526d3",
+    "packageVersion": "0.1.0.2",
+    "registrarDid": "did:oan:2Xr85:HmxwAudrBEA87hc6tv9JQx91cNfLqHwv",
+    "resourceType": "mcp_server",
+    "subjectType": "mcp_server"
+  },
+  "id": "urn:oan:credential:resource-registration:did_oan_HmxwA_VpDHtorB7AnX1eec6tDu5Y6oDyhsDRbP",
+  "issuanceDate": "2026-10-17T09:11:34.702617761Z",
+  "issuer": "did:oan:2Xr85:HmxwAudrBEA87hc6tv9JQx91cNfLqHwv",
+  "proof": {
+    "created": "2026-10-17T09:11:34.702740896Z",
+    "proofPurpose": "assertionMethod",
+    "proofValue": "z2RQQDRF1YB7j7faR2hW3o4KrGHGoaZtYD2Xq4SuSSk63zK5FWCkRRHjWKCBh6phEKMrSa1HB1HZfy8vGGoSHVEra",
+    "type": "Ed25519Signature2020",
+    "verificationMethod": "did:oan:2Xr85:HmxwAudrBEA87hc6tv9JQx91cNfLqHwv#key-1"
+  },
+  "type": [
+    "VerifiableCredential",
+    "OANResourceRegistrationCredential"
+  ]
+}

@@ -3,6 +3,7 @@ dist/
 .state/*
 !.state/identities/
 .state/identities/assemble.mjs
+.state/identities/update-loopback.mjs
 .state/identities/location.json
 reports/
 .env
@@ -10,3 +11,5 @@ reports/
 !.env.example
 vendor/
 *.log
+
+.state/identities/refine-metadata.mjs

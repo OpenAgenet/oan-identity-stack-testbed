@@ -1,0 +1,41 @@
+{
+  "sourceUrl": "https://github.com/OpenAgenet/oan-agent-integration-lab",
+  "identityDir": "D:\\Works\\VscodeProject\\OAN\\oan-agent-integration-lab\\.state\\identities",
+  "sourceName": "OpenAgenet OAN Agent Integration Lab",
+  "controllerIdentityId": "subject-controller-mvc61smd-zbcajy",
+  "overrides": {
+    "endpoint": "http://127.0.0.1:4102/",
+    "authorizedDomains": [
+      "technology.communication_systems",
+      "technology.software_engineering"
+    ],
+    "resourceType": "agent_service",
+    "manifestUrl": "https://github.com/OpenAgenet/oan-agent-integration-lab",
+    "capabilityTags": [
+      "agent_service",
+      "a2a",
+      "identity-integration",
+      "test-lab"
+    ],
+    "name": "OAN Integration Lab A2A Agent B",
+    "version": "0.1.0.1",
+    "useCases": [
+      "OAN registration and discovery",
+      "DID and registration credential verification",
+      "signed protocol integration testing"
+    ],
+    "protocol": "a2a",
+    "outputs": [
+      "deterministic protocol responses",
+      "identity verification results"
+    ],
+    "downloadUrl": "https://github.com/OpenAgenet/oan-agent-integration-lab",
+    "description": "Second deterministic A2A 1.0 JSON-RPC agent service used as an independent peer for OAN mutual identity verification and request binding tests. It implements the same standards-based task and event surface with an independent resource identity and local signing key. This is a same-host integration-test resource, not a public remote service. Its callable endpoint is http://127.0.0.1:4102/. The address 127.0.0.1 always refers to the caller's own host. Use it only when the matching lab instance is running on that same host at the configured port. Public OAN registration and discovery expose its identity and local-test purpose; they do not make the service remotely reachable. Each instance has its own resource key, while its controller signs registration authorization and DID document updates. The upstream implementation remains version 0.1.0; the OAN package version 0.1.0.1 denotes a metadata-only revision. This registration does not claim that OAN protocol authentication has already been implemented.",
+    "repositoryUrl": "https://github.com/OpenAgenet/oan-agent-integration-lab",
+    "inputs": [
+      "standards-compliant protocol requests",
+      "OAN identity or verification material"
+    ]
+  },
+  "agentIdentityId": "agent-agent_service-mvc63qtr-hgikxa"
+}

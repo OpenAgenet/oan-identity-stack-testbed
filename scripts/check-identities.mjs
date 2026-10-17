@@ -41,6 +41,11 @@ for (const [name, entry] of [...Object.entries(manifest.controllers), ...Object.
   if (entry.role === 'resource') {
     assert.ok(Object.values(manifest.controllers).some(c => c.did === entry.controllerDid));
     assert.notEqual(entry.did, entry.controllerDid);
+    const instance = instances.instances.find(row => row.id === name);
+    const expectedEndpoint = `http://${instances.host}:${instance.port}${instance.kind === 'mcp' ? '/mcp' : '/'}`;
+    assert.equal(entry.localEndpoint, expectedEndpoint);
+    assert.equal(entry.registeredAccess.url, expectedEndpoint);
+    assert.ok(doc.service.some(service => service.serviceEndpoint === expectedEndpoint));
   } else assert.equal(entry.did, entry.controllerDid);
   console.log(`${name}: local identity, key and material bindings OK`);
 }

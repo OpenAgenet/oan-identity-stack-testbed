@@ -12,32 +12,32 @@
       "status": "active",
       "subjectDid": "did:oan:HmxwA:AojPGpyuiq96TxDKQ2AutMLzcZXvvT1T",
       "type": "OANResourceRegistrationStatus2026",
-      "updatedAt": "2026-10-17T09:01:54.100604968Z"
+      "updatedAt": "2026-10-17T09:11:36.416486521Z"
     },
     "credentialSubject": {
       "authorizedDomains": [
         "technology.communication_systems",
         "technology.software_engineering"
       ],
-      "didDocumentHash": "579ba2b3bf6887b360e89c03f8fad220573ebb21f31286aaf87b6226bfd401be",
+      "didDocumentHash": "1161a116b50b29701619f1a1cb6236d6580a5a29d67863eae4a0c9736348c3d0",
       "externalIdentifiers": [],
       "hashAlgorithm": "sha256",
       "id": "did:oan:HmxwA:AojPGpyuiq96TxDKQ2AutMLzcZXvvT1T",
       "lifecycleState": "active",
-      "metadataHash": "sha256:ca9c8081da1cf55c0c3bf6e359f5203d0b11625b1a32ddaf48018c2c50e5908a",
-      "packageHash": "sha256:94e2abca5f2889a7787ec70718d020a32f0650a30e92cb90b6b56b6d7b193c01",
-      "packageVersion": "0.1.0",
+      "metadataHash": "sha256:6873d380cb729447cce996f8af83c0f69c64ae61095cc0eb4e932f2fc809aadd",
+      "packageHash": "sha256:fb2e42080ee58137d65dcae93921f2ec4f61ee1469e4c55d75c8e2396c40fd23",
+      "packageVersion": "0.1.0.2",
       "registrarDid": "did:oan:2Xr85:HmxwAudrBEA87hc6tv9JQx91cNfLqHwv",
       "resourceType": "agent_service",
       "subjectType": "agent_service"
     },
     "id": "urn:oan:credential:resource-registration:did_oan_HmxwA_AojPGpyuiq96TxDKQ2AutMLzcZXvvT1T",
-    "issuanceDate": "2026-10-17T09:01:54.100604968Z",
+    "issuanceDate": "2026-10-17T09:11:36.416486521Z",
     "issuer": "did:oan:2Xr85:HmxwAudrBEA87hc6tv9JQx91cNfLqHwv",
     "proof": {
-      "created": "2026-10-17T09:01:54.100743413Z",
+      "created": "2026-10-17T09:11:36.416582554Z",
       "proofPurpose": "assertionMethod",
-      "proofValue": "z2K9waJxzMp4tb1HQT5u4FJS9URiwuhddkjgJUuwmhStqAkquxAsxSBj6qcMknai6NZk6VoPsgvTkqtFL5gCbdcD8",
+      "proofValue": "z54WwZqEsPCbjMeVT8MnwpqrbUVYkTH2jJQMRGWxR8q5GQhMJyoMuz8gHFbys8ZWrfFd37JKiESppoLk9Mk93mRJ9",
       "type": "Ed25519Signature2020",
       "verificationMethod": "did:oan:2Xr85:HmxwAudrBEA87hc6tv9JQx91cNfLqHwv#key-1"
     },
@@ -50,11 +50,11 @@
   "resourceType": "agent_service",
   "rootResponse": {
     "cdnDispatchStatus": "queued",
-    "didDocumentHash": "sha256:579ba2b3bf6887b360e89c03f8fad220573ebb21f31286aaf87b6226bfd401be",
+    "didDocumentHash": "sha256:1161a116b50b29701619f1a1cb6236d6580a5a29d67863eae4a0c9736348c3d0",
     "lifecycleState": "active",
-    "metadataHash": "sha256:ca9c8081da1cf55c0c3bf6e359f5203d0b11625b1a32ddaf48018c2c50e5908a",
-    "packageHash": "sha256:94e2abca5f2889a7787ec70718d020a32f0650a30e92cb90b6b56b6d7b193c01",
-    "packageVersion": "0.1.0",
+    "metadataHash": "sha256:6873d380cb729447cce996f8af83c0f69c64ae61095cc0eb4e932f2fc809aadd",
+    "packageHash": "sha256:fb2e42080ee58137d65dcae93921f2ec4f61ee1469e4c55d75c8e2396c40fd23",
+    "packageVersion": "0.1.0.2",
     "resourceDid": "did:oan:HmxwA:AojPGpyuiq96TxDKQ2AutMLzcZXvvT1T",
     "resourceType": "agent_service",
     "status": "resource-verified-and-queued"
