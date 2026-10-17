@@ -1,6 +1,9 @@
 node_modules/
 dist/
-.state/
+.state/*
+!.state/identities/
+.state/identities/assemble.mjs
+.state/identities/location.json
 reports/
 .env
 .env.*

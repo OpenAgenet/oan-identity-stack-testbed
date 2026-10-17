@@ -1,0 +1,391 @@
+{
+  "checkedAt": "2026-10-17T09:04:22.433Z",
+  "hash": "c4c9a4dd9406b77b7579c1b1a1dc5d0675d5bc15da2d8fef395f067e7beab9cc",
+  "record": {
+    "ok": true,
+    "data": {
+      "resourceDid": "did:oan:HmxwA:VpDHtorB7AnX1eec6tDu5Y6oDyhsDRbP",
+      "source": "registrar",
+      "record": {
+        "authorizedDomains": [
+          "technology.communication_systems",
+          "technology.software_engineering"
+        ],
+        "didDocumentHash": "c4c9a4dd9406b77b7579c1b1a1dc5d0675d5bc15da2d8fef395f067e7beab9cc",
+        "metadataHash": "sha256:3a6a66c7a2464907f89534887108f6b289b5ecc2dac36a9b7c58b5cf995f193a",
+        "packageHash": "sha256:40b088da0e14178ed71b843a0cc810557196910363f64e9478204e7523e2211a",
+        "packageVersion": "0.1.0",
+        "resourceDid": "did:oan:HmxwA:VpDHtorB7AnX1eec6tDu5Y6oDyhsDRbP",
+        "resourceType": "mcp_server",
+        "rootStatus": "resource-verified-and-queued",
+        "submittedAt": "2026-10-17T09:01:51.929854331Z"
+      }
+    }
+  },
+  "discovery": {
+    "ok": true,
+    "data": {
+      "source": "discovery",
+      "package": {
+        "createdAt": "2026-10-17T09:01:51.913990755Z",
+        "didDocument": {
+          "@context": [
+            "https://www.w3.org/ns/did/v1",
+            "https://openagenet.xyz/did-oan-specs/v1",
+            "https://w3id.org/security/suites/ed25519-2020/v1"
+          ],
+          "assertionMethod": [
+            "did:oan:HmxwA:VpDHtorB7AnX1eec6tDu5Y6oDyhsDRbP#key-1"
+          ],
+          "authentication": [
+            "did:oan:HmxwA:VpDHtorB7AnX1eec6tDu5Y6oDyhsDRbP#key-1"
+          ],
+          "capabilityInvocation": [
+            "did:oan:HmxwA:VpDHtorB7AnX1eec6tDu5Y6oDyhsDRbP#key-1"
+          ],
+          "controller": "did:oan:HmxwA:hLfo6gsG2a4objjuq29R9UVS151iAtyF",
+          "id": "did:oan:HmxwA:VpDHtorB7AnX1eec6tDu5Y6oDyhsDRbP",
+          "oanMetadata": {
+            "authorizedDomains": [
+              "technology.communication_systems",
+              "technology.software_engineering"
+            ],
+            "capabilityTags": [
+              "mcp_server",
+              "mcp",
+              "identity-integration",
+              "test-lab"
+            ],
+            "controllerDid": "did:oan:HmxwA:hLfo6gsG2a4objjuq29R9UVS151iAtyF",
+            "implementationLinks": [
+              {
+                "relation": "source",
+                "targetDid": "did:oan:HmxwA:VpDHtorB7AnX1eec6tDu5Y6oDyhsDRbP",
+                "targetService": "https://github.com/OpenAgenet/oan-agent-integration-lab",
+                "targetType": "mcp_server"
+              },
+              {
+                "relation": "repository",
+                "targetDid": "did:oan:HmxwA:VpDHtorB7AnX1eec6tDu5Y6oDyhsDRbP",
+                "targetService": "https://github.com/OpenAgenet/oan-agent-integration-lab",
+                "targetType": "mcp_server"
+              },
+              {
+                "relation": "manifest",
+                "targetDid": "did:oan:HmxwA:VpDHtorB7AnX1eec6tDu5Y6oDyhsDRbP",
+                "targetService": "https://github.com/OpenAgenet/oan-agent-integration-lab",
+                "targetType": "mcp_server"
+              },
+              {
+                "relation": "download",
+                "targetDid": "did:oan:HmxwA:VpDHtorB7AnX1eec6tDu5Y6oDyhsDRbP",
+                "targetService": "https://github.com/OpenAgenet/oan-agent-integration-lab",
+                "targetType": "mcp_server"
+              }
+            ],
+            "packageInfo": {
+              "downloadUrl": "https://github.com/OpenAgenet/oan-agent-integration-lab",
+              "manifestUrl": "https://github.com/OpenAgenet/oan-agent-integration-lab",
+              "version": "0.1.0",
+              "versionScheme": "semver"
+            },
+            "protocolBindings": [
+              {
+                "id": "did:oan:HmxwA:VpDHtorB7AnX1eec6tDu5Y6oDyhsDRbP#binding-primary",
+                "protocol": "mcp",
+                "schemaRef": "https://github.com/OpenAgenet/oan-agent-integration-lab",
+                "serviceRef": "#mcp",
+                "sourceFormat": "OpenAgenet OAN Agent Integration Lab resource description",
+                "version": "0.1.0"
+              }
+            ],
+            "publisherDid": "did:oan:HmxwA:hLfo6gsG2a4objjuq29R9UVS151iAtyF",
+            "resourceDescription": {
+              "capabilityDescription": "OAN Integration Lab MCP Server exposes capabilities labeled mcp_server, mcp, identity-integration, test-lab. It accepts standards-compliant protocol requests; OAN identity or verification material as typical inputs. It returns deterministic protocol responses; identity verification results as typical outputs. It is suitable for OAN registration and discovery; DID and registration credential verification; signed protocol integration testing.",
+              "capabilityTags": [
+                "mcp_server",
+                "mcp",
+                "identity-integration",
+                "test-lab"
+              ],
+              "description": "Deterministic Model Context Protocol server using the official MCP SDK and Streamable HTTP transport. OAN Integration Lab MCP Server is a MCP server. The primary public access endpoint is https://github.com/OpenAgenet/oan-agent-integration-lab. The declared protocol or access model is mcp. Its capability tags are mcp_server, mcp, identity-integration, test-lab. The documented use cases include OAN registration and discovery; DID and registration credential verification; signed protocol integration testing. Documented inputs include standards-compliant protocol requests; OAN identity or verification material. Documented outputs include deterministic protocol responses; identity verification results. The observed upstream version or revision is 0.1.0. OAN Integration Lab MCP Server is intended for users who need the capabilities described by its metadata, access model, input fields, output fields, and examples. The public access location is the starting point for evaluating availability, interface behavior, supported platforms, and compatibility with a user's workflow. The named input fields describe the information a user or automation is expected to provide before invoking or evaluating the service. The named output fields describe the response a user should expect after the service, skill, server, or API completes its documented action. The use cases explain when the service is likely to be useful and what tasks it can support. The capability tags provide compact labels, while this description expands those labels into readable context for review and selection.",
+              "inputSchema": {
+                "description": "standards-compliant protocol requests; OAN identity or verification material"
+              },
+              "name": "OAN Integration Lab MCP Server",
+              "outputSchema": {
+                "description": "deterministic protocol responses; identity verification results"
+              },
+              "useCaseExamples": [
+                "OAN registration and discovery",
+                "DID and registration credential verification",
+                "signed protocol integration testing"
+              ],
+              "version": "0.1.0"
+            },
+            "resourceType": "mcp_server",
+            "subjectType": "mcp_server"
+          },
+          "proof": {
+            "created": "2026-10-17T09:01:51Z",
+            "proofPurpose": "assertionMethod",
+            "proofValue": "z5XmcLJDAai27fzcULPpqJwSoBWQ6cDqt7vUuQxW5TvxwWtc8Bj5H6WbhcpTw28GvDMkN4pC5qF5hqyYRweMBwwW9",
+            "type": "Ed25519Signature2020",
+            "verificationMethod": "did:oan:HmxwA:VpDHtorB7AnX1eec6tDu5Y6oDyhsDRbP#key-1"
+          },
+          "service": [
+            {
+              "id": "did:oan:HmxwA:VpDHtorB7AnX1eec6tDu5Y6oDyhsDRbP#mcp",
+              "protocol": "mcp",
+              "serviceEndpoint": "https://github.com/OpenAgenet/oan-agent-integration-lab",
+              "type": "OANMCPServer",
+              "version": "0.1.0"
+            }
+          ],
+          "verificationMethod": [
+            {
+              "controller": "did:oan:HmxwA:VpDHtorB7AnX1eec6tDu5Y6oDyhsDRbP",
+              "id": "did:oan:HmxwA:VpDHtorB7AnX1eec6tDu5Y6oDyhsDRbP#key-1",
+              "publicKeyJwk": {
+                "crv": "Ed25519",
+                "kty": "OKP",
+                "x": "K_fbfHllf3v5KudpQEBTSrg7z7JpsO6bRebzb0gXo1c"
+              },
+              "type": "Ed25519VerificationKey2020"
+            }
+          ]
+        },
+        "didDocumentHash": "sha256:c4c9a4dd9406b77b7579c1b1a1dc5d0675d5bc15da2d8fef395f067e7beab9cc",
+        "didDocumentRaw": {
+          "@context": [
+            "https://www.w3.org/ns/did/v1",
+            "https://openagenet.xyz/did-oan-specs/v1",
+            "https://w3id.org/security/suites/ed25519-2020/v1"
+          ],
+          "assertionMethod": [
+            "did:oan:HmxwA:VpDHtorB7AnX1eec6tDu5Y6oDyhsDRbP#key-1"
+          ],
+          "authentication": [
+            "did:oan:HmxwA:VpDHtorB7AnX1eec6tDu5Y6oDyhsDRbP#key-1"
+          ],
+          "capabilityInvocation": [
+            "did:oan:HmxwA:VpDHtorB7AnX1eec6tDu5Y6oDyhsDRbP#key-1"
+          ],
+          "controller": "did:oan:HmxwA:hLfo6gsG2a4objjuq29R9UVS151iAtyF",
+          "id": "did:oan:HmxwA:VpDHtorB7AnX1eec6tDu5Y6oDyhsDRbP",
+          "oanMetadata": {
+            "authorizedDomains": [
+              "technology.communication_systems",
+              "technology.software_engineering"
+            ],
+            "capabilityTags": [
+              "mcp_server",
+              "mcp",
+              "identity-integration",
+              "test-lab"
+            ],
+            "controllerDid": "did:oan:HmxwA:hLfo6gsG2a4objjuq29R9UVS151iAtyF",
+            "implementationLinks": [
+              {
+                "relation": "source",
+                "targetDid": "did:oan:HmxwA:VpDHtorB7AnX1eec6tDu5Y6oDyhsDRbP",
+                "targetService": "https://github.com/OpenAgenet/oan-agent-integration-lab",
+                "targetType": "mcp_server"
+              },
+              {
+                "relation": "repository",
+                "targetDid": "did:oan:HmxwA:VpDHtorB7AnX1eec6tDu5Y6oDyhsDRbP",
+                "targetService": "https://github.com/OpenAgenet/oan-agent-integration-lab",
+                "targetType": "mcp_server"
+              },
+              {
+                "relation": "manifest",
+                "targetDid": "did:oan:HmxwA:VpDHtorB7AnX1eec6tDu5Y6oDyhsDRbP",
+                "targetService": "https://github.com/OpenAgenet/oan-agent-integration-lab",
+                "targetType": "mcp_server"
+              },
+              {
+                "relation": "download",
+                "targetDid": "did:oan:HmxwA:VpDHtorB7AnX1eec6tDu5Y6oDyhsDRbP",
+                "targetService": "https://github.com/OpenAgenet/oan-agent-integration-lab",
+                "targetType": "mcp_server"
+              }
+            ],
+            "packageInfo": {
+              "downloadUrl": "https://github.com/OpenAgenet/oan-agent-integration-lab",
+              "manifestUrl": "https://github.com/OpenAgenet/oan-agent-integration-lab",
+              "version": "0.1.0",
+              "versionScheme": "semver"
+            },
+            "protocolBindings": [
+              {
+                "id": "did:oan:HmxwA:VpDHtorB7AnX1eec6tDu5Y6oDyhsDRbP#binding-primary",
+                "protocol": "mcp",
+                "schemaRef": "https://github.com/OpenAgenet/oan-agent-integration-lab",
+                "serviceRef": "#mcp",
+                "sourceFormat": "OpenAgenet OAN Agent Integration Lab resource description",
+                "version": "0.1.0"
+              }
+            ],
+            "publisherDid": "did:oan:HmxwA:hLfo6gsG2a4objjuq29R9UVS151iAtyF",
+            "resourceDescription": {
+              "capabilityDescription": "OAN Integration Lab MCP Server exposes capabilities labeled mcp_server, mcp, identity-integration, test-lab. It accepts standards-compliant protocol requests; OAN identity or verification material as typical inputs. It returns deterministic protocol responses; identity verification results as typical outputs. It is suitable for OAN registration and discovery; DID and registration credential verification; signed protocol integration testing.",
+              "capabilityTags": [
+                "mcp_server",
+                "mcp",
+                "identity-integration",
+                "test-lab"
+              ],
+              "description": "Deterministic Model Context Protocol server using the official MCP SDK and Streamable HTTP transport. OAN Integration Lab MCP Server is a MCP server. The primary public access endpoint is https://github.com/OpenAgenet/oan-agent-integration-lab. The declared protocol or access model is mcp. Its capability tags are mcp_server, mcp, identity-integration, test-lab. The documented use cases include OAN registration and discovery; DID and registration credential verification; signed protocol integration testing. Documented inputs include standards-compliant protocol requests; OAN identity or verification material. Documented outputs include deterministic protocol responses; identity verification results. The observed upstream version or revision is 0.1.0. OAN Integration Lab MCP Server is intended for users who need the capabilities described by its metadata, access model, input fields, output fields, and examples. The public access location is the starting point for evaluating availability, interface behavior, supported platforms, and compatibility with a user's workflow. The named input fields describe the information a user or automation is expected to provide before invoking or evaluating the service. The named output fields describe the response a user should expect after the service, skill, server, or API completes its documented action. The use cases explain when the service is likely to be useful and what tasks it can support. The capability tags provide compact labels, while this description expands those labels into readable context for review and selection.",
+              "inputSchema": {
+                "description": "standards-compliant protocol requests; OAN identity or verification material"
+              },
+              "name": "OAN Integration Lab MCP Server",
+              "outputSchema": {
+                "description": "deterministic protocol responses; identity verification results"
+              },
+              "useCaseExamples": [
+                "OAN registration and discovery",
+                "DID and registration credential verification",
+                "signed protocol integration testing"
+              ],
+              "version": "0.1.0"
+            },
+            "resourceType": "mcp_server",
+            "subjectType": "mcp_server"
+          },
+          "proof": {
+            "created": "2026-10-17T09:01:51Z",
+            "proofPurpose": "assertionMethod",
+            "proofValue": "z5XmcLJDAai27fzcULPpqJwSoBWQ6cDqt7vUuQxW5TvxwWtc8Bj5H6WbhcpTw28GvDMkN4pC5qF5hqyYRweMBwwW9",
+            "type": "Ed25519Signature2020",
+            "verificationMethod": "did:oan:HmxwA:VpDHtorB7AnX1eec6tDu5Y6oDyhsDRbP#key-1"
+          },
+          "service": [
+            {
+              "id": "did:oan:HmxwA:VpDHtorB7AnX1eec6tDu5Y6oDyhsDRbP#mcp",
+              "protocol": "mcp",
+              "serviceEndpoint": "https://github.com/OpenAgenet/oan-agent-integration-lab",
+              "type": "OANMCPServer",
+              "version": "0.1.0"
+            }
+          ],
+          "verificationMethod": [
+            {
+              "controller": "did:oan:HmxwA:VpDHtorB7AnX1eec6tDu5Y6oDyhsDRbP",
+              "id": "did:oan:HmxwA:VpDHtorB7AnX1eec6tDu5Y6oDyhsDRbP#key-1",
+              "publicKeyJwk": {
+                "crv": "Ed25519",
+                "kty": "OKP",
+                "x": "K_fbfHllf3v5KudpQEBTSrg7z7JpsO6bRebzb0gXo1c"
+              },
+              "type": "Ed25519VerificationKey2020"
+            }
+          ]
+        },
+        "hashAlgorithm": "sha256",
+        "metadata": {
+          "authorizedDomains": [
+            "technology.communication_systems",
+            "technology.software_engineering"
+          ],
+          "capabilityTags": [
+            "mcp_server",
+            "mcp",
+            "identity-integration",
+            "test-lab"
+          ],
+          "description": "Deterministic Model Context Protocol server using the official MCP SDK and Streamable HTTP transport. OAN Integration Lab MCP Server is a MCP server. The primary public access endpoint is https://github.com/OpenAgenet/oan-agent-integration-lab. The declared protocol or access model is mcp. Its capability tags are mcp_server, mcp, identity-integration, test-lab. The documented use cases include OAN registration and discovery; DID and registration credential verification; signed protocol integration testing. Documented inputs include standards-compliant protocol requests; OAN identity or verification material. Documented outputs include deterministic protocol responses; identity verification results. The observed upstream version or revision is 0.1.0. OAN Integration Lab MCP Server is intended for users who need the capabilities described by its metadata, access model, input fields, output fields, and examples. The public access location is the starting point for evaluating availability, interface behavior, supported platforms, and compatibility with a user's workflow. The named input fields describe the information a user or automation is expected to provide before invoking or evaluating the service. The named output fields describe the response a user should expect after the service, skill, server, or API completes its documented action. The use cases explain when the service is likely to be useful and what tasks it can support. The capability tags provide compact labels, while this description expands those labels into readable context for review and selection.",
+          "hashAlgorithm": "sha256",
+          "lifecycleState": "active",
+          "metadataHash": "sha256:3a6a66c7a2464907f89534887108f6b289b5ecc2dac36a9b7c58b5cf995f193a",
+          "name": "OAN Integration Lab MCP Server",
+          "packageHash": "sha256:40b088da0e14178ed71b843a0cc810557196910363f64e9478204e7523e2211a",
+          "packageVersion": "0.1.0",
+          "protocolBindings": [
+            {
+              "id": "did:oan:HmxwA:VpDHtorB7AnX1eec6tDu5Y6oDyhsDRbP#binding-primary",
+              "protocol": "mcp",
+              "schemaRef": "https://github.com/OpenAgenet/oan-agent-integration-lab",
+              "serviceRef": "#mcp",
+              "sourceFormat": "OpenAgenet OAN Agent Integration Lab resource description",
+              "version": "0.1.0"
+            }
+          ],
+          "publisherDid": "did:oan:HmxwA:hLfo6gsG2a4objjuq29R9UVS151iAtyF",
+          "resourceDid": "did:oan:HmxwA:VpDHtorB7AnX1eec6tDu5Y6oDyhsDRbP",
+          "resourceType": "mcp_server",
+          "services": [
+            {
+              "id": "did:oan:HmxwA:VpDHtorB7AnX1eec6tDu5Y6oDyhsDRbP#mcp",
+              "protocol": "mcp",
+              "serviceEndpoint": "https://github.com/OpenAgenet/oan-agent-integration-lab",
+              "type": "OANMCPServer",
+              "version": "0.1.0"
+            }
+          ],
+          "subjectDid": "did:oan:HmxwA:VpDHtorB7AnX1eec6tDu5Y6oDyhsDRbP",
+          "subjectType": "mcp_server",
+          "updatedAt": "2026-10-17T09:01:51.180Z"
+        },
+        "metadataHash": "sha256:3a6a66c7a2464907f89534887108f6b289b5ecc2dac36a9b7c58b5cf995f193a",
+        "packageHash": "sha256:40b088da0e14178ed71b843a0cc810557196910363f64e9478204e7523e2211a",
+        "packageVersion": "0.1.0",
+        "resourceDid": "did:oan:HmxwA:VpDHtorB7AnX1eec6tDu5Y6oDyhsDRbP",
+        "resourceType": "mcp_server",
+        "rootProof": {
+          "bulletinEventHash": null,
+          "cryptoSuite": "ed25519-sha256",
+          "hashAlgorithm": "SHA-256",
+          "packageClaims": {
+            "authorizedDomains": [
+              "technology.communication_systems",
+              "technology.software_engineering"
+            ],
+            "didDocumentHash": "sha256:c4c9a4dd9406b77b7579c1b1a1dc5d0675d5bc15da2d8fef395f067e7beab9cc",
+            "hashAlgorithm": "sha256",
+            "lifecycleState": "active",
+            "metadataHash": "sha256:3a6a66c7a2464907f89534887108f6b289b5ecc2dac36a9b7c58b5cf995f193a",
+            "packageHash": "sha256:40b088da0e14178ed71b843a0cc810557196910363f64e9478204e7523e2211a",
+            "resourceDid": "did:oan:HmxwA:VpDHtorB7AnX1eec6tDu5Y6oDyhsDRbP",
+            "resourceType": "mcp_server",
+            "version": "0.1.0"
+          },
+          "proof": {
+            "created": "2026-10-17T09:01:51.913949504Z",
+            "creator": "did:oan:RtAAn:2Xr85ZCniRMWQ1FzsB752VU5L38WcBic#key-1",
+            "cryptoSuite": "ed25519-sha256",
+            "hashAlgorithm": "sha256",
+            "proofPurpose": "assertionMethod",
+            "proofValue": "z4z3CVdt1f9PtTd2U3ioFtcAfGsp552YjnuKy9fuH7qtgmkVZgATn3b2JdsrZago3Brb3sgoL42PA5fXNDM7HwzuB",
+            "type": "Ed25519Signature2020",
+            "verificationMethod": "did:oan:RtAAn:2Xr85ZCniRMWQ1FzsB752VU5L38WcBic#key-1"
+          },
+          "rootDid": "did:oan:RtAAn:2Xr85ZCniRMWQ1FzsB752VU5L38WcBic",
+          "signature": null
+        }
+      },
+      "resourceDid": "did:oan:HmxwA:VpDHtorB7AnX1eec6tDu5Y6oDyhsDRbP"
+    }
+  },
+  "status": {
+    "ok": true,
+    "data": {
+      "credentialId": "urn:oan:credential:resource-registration:did_oan_HmxwA_VpDHtorB7AnX1eec6tDu5Y6oDyhsDRbP",
+      "issuerDid": "did:oan:2Xr85:HmxwAudrBEA87hc6tv9JQx91cNfLqHwv",
+      "observedAt": "2026-10-17T09:01:51.929854331Z",
+      "status": "resource-verified-and-queued",
+      "subjectDid": "did:oan:HmxwA:VpDHtorB7AnX1eec6tDu5Y6oDyhsDRbP"
+    }
+  },
+  "checks": [
+    "local-key-pair",
+    "resource-key-signature",
+    "document-hash-binding",
+    "controller-binding",
+    "registrar-record",
+    "discovery-document",
+    "active-registration-status"
+  ],
+  "scope": "Binding and status checks; not an independent VC/governance trust-chain verifier or L1/L2 session test."
+}

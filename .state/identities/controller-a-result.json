@@ -1,0 +1,811 @@
+{
+  "ok": true,
+  "stage": "visible-in-discovery",
+  "localIdentity": {
+    "id": "subject-controller-mvc61smd-zbcajy",
+    "did": "did:oan:HmxwA:hLfo6gsG2a4objjuq29R9UVS151iAtyF"
+  },
+  "identityDir": "D:\\Works\\VscodeProject\\OAN\\oan-agent-integration-lab\\.state\\identities",
+  "data": {
+    "files": {
+      "directory": "D:\\Works\\VscodeProject\\OAN\\oan-agent-integration-lab\\.state\\identities\\registrations\\ffb27dfb18dc31e5cb4a15edca9197d687a96571f17946efd8c75fbbc4c37c07\\98627d71-229f-4c5b-97c9-92558aac2bca",
+      "didDocument": "D:\\Works\\VscodeProject\\OAN\\oan-agent-integration-lab\\.state\\identities\\registrations\\ffb27dfb18dc31e5cb4a15edca9197d687a96571f17946efd8c75fbbc4c37c07\\98627d71-229f-4c5b-97c9-92558aac2bca\\did-document.json",
+      "receipt": "D:\\Works\\VscodeProject\\OAN\\oan-agent-integration-lab\\.state\\identities\\registrations\\ffb27dfb18dc31e5cb4a15edca9197d687a96571f17946efd8c75fbbc4c37c07\\98627d71-229f-4c5b-97c9-92558aac2bca\\registration-response.json",
+      "registrationVc": "D:\\Works\\VscodeProject\\OAN\\oan-agent-integration-lab\\.state\\identities\\registrations\\ffb27dfb18dc31e5cb4a15edca9197d687a96571f17946efd8c75fbbc4c37c07\\98627d71-229f-4c5b-97c9-92558aac2bca\\registration-vc.json",
+      "oanIdentity": "D:\\Works\\VscodeProject\\OAN\\oan-agent-integration-lab\\.state\\identities\\subjects\\subject-controller-mvc61smd-zbcajy\\identity.json"
+    },
+    "runtimeHandoff": {
+      "version": 1,
+      "resourceDid": "did:oan:HmxwA:hLfo6gsG2a4objjuq29R9UVS151iAtyF",
+      "controllerDid": "did:oan:HmxwA:hLfo6gsG2a4objjuq29R9UVS151iAtyF",
+      "materials": [
+        {
+          "kind": "did-document",
+          "path": "D:\\Works\\VscodeProject\\OAN\\oan-agent-integration-lab\\.state\\identities\\registrations\\ffb27dfb18dc31e5cb4a15edca9197d687a96571f17946efd8c75fbbc4c37c07\\98627d71-229f-4c5b-97c9-92558aac2bca\\did-document.json",
+          "sensitivity": "public"
+        },
+        {
+          "kind": "registration-vc",
+          "path": "D:\\Works\\VscodeProject\\OAN\\oan-agent-integration-lab\\.state\\identities\\registrations\\ffb27dfb18dc31e5cb4a15edca9197d687a96571f17946efd8c75fbbc4c37c07\\98627d71-229f-4c5b-97c9-92558aac2bca\\registration-vc.json",
+          "sensitivity": "sensitive"
+        },
+        {
+          "kind": "oan-identity",
+          "path": "D:\\Works\\VscodeProject\\OAN\\oan-agent-integration-lab\\.state\\identities\\subjects\\subject-controller-mvc61smd-zbcajy\\identity.json",
+          "sensitivity": "secret"
+        }
+      ],
+      "trust": "requires-runtime-verification",
+      "instructions": [
+        "Import only through a trusted local Runtime host after checking DID, key and registration evidence bindings.",
+        "OAN Identity contains a private key. Keep the identity and registration VC secure; never upload identity files or this local-path manifest.",
+        "Registration acceptance does not establish a mutually authenticated session. Runtime import tooling is a separate capability."
+      ]
+    },
+    "registration": {
+      "registrationCredential": {
+        "@context": [
+          "https://www.w3.org/2018/credentials/v1",
+          "https://openagenet.xyz/did-oan-specs/v1",
+          "https://w3id.org/security/suites/ed25519-2020/v1"
+        ],
+        "credentialStatus": {
+          "credentialId": "urn:oan:credential:resource-registration:did_oan_HmxwA_hLfo6gsG2a4objjuq29R9UVS151iAtyF",
+          "id": "https://www.openagenet.xyz/resources/did_oan_HmxwA_hLfo6gsG2a4objjuq29R9UVS151iAtyF.json/status",
+          "issuerDid": "did:oan:2Xr85:HmxwAudrBEA87hc6tv9JQx91cNfLqHwv",
+          "status": "active",
+          "subjectDid": "did:oan:HmxwA:hLfo6gsG2a4objjuq29R9UVS151iAtyF",
+          "type": "OANResourceRegistrationStatus2026",
+          "updatedAt": "2026-10-17T09:00:32.623858658Z"
+        },
+        "credentialSubject": {
+          "authorizedDomains": [
+            "technology.communication_systems",
+            "technology.software_engineering"
+          ],
+          "didDocumentHash": "6f4d8104a928ff9c4041647ee47bd4edbdcf131d2bf8ef8cc2d6ffe7fb507934",
+          "externalIdentifiers": [],
+          "hashAlgorithm": "sha256",
+          "id": "did:oan:HmxwA:hLfo6gsG2a4objjuq29R9UVS151iAtyF",
+          "lifecycleState": "active",
+          "metadataHash": "sha256:cd0ba0017518fb345dbac907583a57259ba56d524f5eac148e757decec9ec13d",
+          "packageHash": "sha256:103c9e3d58650ad2b27aa2227dca7be96ea39b9ed0b5912a3aedf0cbc7ecec4d",
+          "packageVersion": "1.0.0",
+          "registrarDid": "did:oan:2Xr85:HmxwAudrBEA87hc6tv9JQx91cNfLqHwv",
+          "resourceType": "controller",
+          "subjectType": "controller"
+        },
+        "id": "urn:oan:credential:resource-registration:did_oan_HmxwA_hLfo6gsG2a4objjuq29R9UVS151iAtyF",
+        "issuanceDate": "2026-10-17T09:00:32.623858658Z",
+        "issuer": "did:oan:2Xr85:HmxwAudrBEA87hc6tv9JQx91cNfLqHwv",
+        "proof": {
+          "created": "2026-10-17T09:00:32.623947542Z",
+          "proofPurpose": "assertionMethod",
+          "proofValue": "z4wPPL8yKqP6SYd2p8fKoDympbNpQ7HnJUixKTpsm8V795pmSc56rRDjA3aUJRy3UpLHmzmiJKB9CuetU96SFjVSX",
+          "type": "Ed25519Signature2020",
+          "verificationMethod": "did:oan:2Xr85:HmxwAudrBEA87hc6tv9JQx91cNfLqHwv#key-1"
+        },
+        "type": [
+          "VerifiableCredential",
+          "OANResourceRegistrationCredential"
+        ]
+      },
+      "resourceDid": "did:oan:HmxwA:hLfo6gsG2a4objjuq29R9UVS151iAtyF",
+      "resourceType": "controller",
+      "rootResponse": {
+        "cdnDispatchStatus": "queued",
+        "didDocumentHash": "sha256:6f4d8104a928ff9c4041647ee47bd4edbdcf131d2bf8ef8cc2d6ffe7fb507934",
+        "lifecycleState": "active",
+        "metadataHash": "sha256:cd0ba0017518fb345dbac907583a57259ba56d524f5eac148e757decec9ec13d",
+        "packageHash": "sha256:103c9e3d58650ad2b27aa2227dca7be96ea39b9ed0b5912a3aedf0cbc7ecec4d",
+        "packageVersion": "1.0.0",
+        "resourceDid": "did:oan:HmxwA:hLfo6gsG2a4objjuq29R9UVS151iAtyF",
+        "resourceType": "controller",
+        "status": "resource-verified-and-queued"
+      },
+      "status": "submitted"
+    },
+    "lifecycle": {
+      "resourceDid": "did:oan:HmxwA:hLfo6gsG2a4objjuq29R9UVS151iAtyF",
+      "registrarAccepted": true,
+      "rootObserved": true,
+      "cdnObserved": true,
+      "discoveryVisible": true,
+      "stage": "visible-in-discovery",
+      "registrarRecord": {
+        "authorizedDomains": [
+          "technology.communication_systems",
+          "technology.software_engineering"
+        ],
+        "didDocumentHash": "6f4d8104a928ff9c4041647ee47bd4edbdcf131d2bf8ef8cc2d6ffe7fb507934",
+        "metadataHash": "sha256:cd0ba0017518fb345dbac907583a57259ba56d524f5eac148e757decec9ec13d",
+        "packageHash": "sha256:103c9e3d58650ad2b27aa2227dca7be96ea39b9ed0b5912a3aedf0cbc7ecec4d",
+        "packageVersion": "1.0.0",
+        "resourceDid": "did:oan:HmxwA:hLfo6gsG2a4objjuq29R9UVS151iAtyF",
+        "resourceType": "controller",
+        "rootStatus": "resource-verified-and-queued",
+        "submittedAt": "2026-10-17T09:00:32.623969563Z"
+      },
+      "rootResource": {
+        "createdAt": "2026-10-17T09:00:32.577514130Z",
+        "didDocument": {
+          "@context": [
+            "https://www.w3.org/ns/did/v1",
+            "https://openagenet.xyz/did-oan-specs/v1",
+            "https://w3id.org/security/suites/ed25519-2020/v1"
+          ],
+          "assertionMethod": [
+            "did:oan:HmxwA:hLfo6gsG2a4objjuq29R9UVS151iAtyF#key-1"
+          ],
+          "authentication": [
+            "did:oan:HmxwA:hLfo6gsG2a4objjuq29R9UVS151iAtyF#key-1"
+          ],
+          "capabilityInvocation": [
+            "did:oan:HmxwA:hLfo6gsG2a4objjuq29R9UVS151iAtyF#key-1"
+          ],
+          "controller": "did:oan:HmxwA:hLfo6gsG2a4objjuq29R9UVS151iAtyF",
+          "id": "did:oan:HmxwA:hLfo6gsG2a4objjuq29R9UVS151iAtyF",
+          "oanMetadata": {
+            "authorizedDomains": [
+              "technology.communication_systems",
+              "technology.software_engineering"
+            ],
+            "capabilityTags": [
+              "identity-management",
+              "agent-integration",
+              "test-lab"
+            ],
+            "controllerDid": "did:oan:HmxwA:hLfo6gsG2a4objjuq29R9UVS151iAtyF",
+            "packageInfo": {
+              "version": "1.0.0",
+              "versionScheme": "semver"
+            },
+            "publisherDid": "did:oan:HmxwA:hLfo6gsG2a4objjuq29R9UVS151iAtyF",
+            "resourceDescription": {
+              "capabilityTags": [
+                "identity-management",
+                "agent-integration",
+                "test-lab"
+              ],
+              "description": "Dedicated controller for the A2A and MCP integration lab resources. It authorizes registration and DID document updates for lab test resources while each resource retains its own signing identity.",
+              "name": "OAN Integration Lab Controller A",
+              "useCaseExamples": [],
+              "version": "1.0.0"
+            },
+            "resourceType": "controller",
+            "subjectType": "controller"
+          },
+          "proof": {
+            "created": "2026-10-17T09:00:31Z",
+            "proofPurpose": "assertionMethod",
+            "proofValue": "z3PCwdAYCwa8aseqJRnJCEB7EWG3jeFANCbEfGEuud7Rw949sGUtGEfXevq7iHH5qs6S4fHJkxfK8yaJTqSi6Tb5H",
+            "type": "Ed25519Signature2020",
+            "verificationMethod": "did:oan:HmxwA:hLfo6gsG2a4objjuq29R9UVS151iAtyF#key-1"
+          },
+          "service": [],
+          "verificationMethod": [
+            {
+              "controller": "did:oan:HmxwA:hLfo6gsG2a4objjuq29R9UVS151iAtyF",
+              "id": "did:oan:HmxwA:hLfo6gsG2a4objjuq29R9UVS151iAtyF#key-1",
+              "publicKeyJwk": {
+                "crv": "Ed25519",
+                "kty": "OKP",
+                "x": "-d1Fzkv-W9FvWvCHUJlhwy3l4YJ4CmsCTmeaDmtUHxI"
+              },
+              "type": "Ed25519VerificationKey2020"
+            }
+          ]
+        },
+        "didDocumentHash": "sha256:6f4d8104a928ff9c4041647ee47bd4edbdcf131d2bf8ef8cc2d6ffe7fb507934",
+        "didDocumentRaw": {
+          "@context": [
+            "https://www.w3.org/ns/did/v1",
+            "https://openagenet.xyz/did-oan-specs/v1",
+            "https://w3id.org/security/suites/ed25519-2020/v1"
+          ],
+          "assertionMethod": [
+            "did:oan:HmxwA:hLfo6gsG2a4objjuq29R9UVS151iAtyF#key-1"
+          ],
+          "authentication": [
+            "did:oan:HmxwA:hLfo6gsG2a4objjuq29R9UVS151iAtyF#key-1"
+          ],
+          "capabilityInvocation": [
+            "did:oan:HmxwA:hLfo6gsG2a4objjuq29R9UVS151iAtyF#key-1"
+          ],
+          "controller": "did:oan:HmxwA:hLfo6gsG2a4objjuq29R9UVS151iAtyF",
+          "id": "did:oan:HmxwA:hLfo6gsG2a4objjuq29R9UVS151iAtyF",
+          "oanMetadata": {
+            "authorizedDomains": [
+              "technology.communication_systems",
+              "technology.software_engineering"
+            ],
+            "capabilityTags": [
+              "identity-management",
+              "agent-integration",
+              "test-lab"
+            ],
+            "controllerDid": "did:oan:HmxwA:hLfo6gsG2a4objjuq29R9UVS151iAtyF",
+            "packageInfo": {
+              "version": "1.0.0",
+              "versionScheme": "semver"
+            },
+            "publisherDid": "did:oan:HmxwA:hLfo6gsG2a4objjuq29R9UVS151iAtyF",
+            "resourceDescription": {
+              "capabilityTags": [
+                "identity-management",
+                "agent-integration",
+                "test-lab"
+              ],
+              "description": "Dedicated controller for the A2A and MCP integration lab resources. It authorizes registration and DID document updates for lab test resources while each resource retains its own signing identity.",
+              "name": "OAN Integration Lab Controller A",
+              "useCaseExamples": [],
+              "version": "1.0.0"
+            },
+            "resourceType": "controller",
+            "subjectType": "controller"
+          },
+          "proof": {
+            "created": "2026-10-17T09:00:31Z",
+            "proofPurpose": "assertionMethod",
+            "proofValue": "z3PCwdAYCwa8aseqJRnJCEB7EWG3jeFANCbEfGEuud7Rw949sGUtGEfXevq7iHH5qs6S4fHJkxfK8yaJTqSi6Tb5H",
+            "type": "Ed25519Signature2020",
+            "verificationMethod": "did:oan:HmxwA:hLfo6gsG2a4objjuq29R9UVS151iAtyF#key-1"
+          },
+          "service": [],
+          "verificationMethod": [
+            {
+              "controller": "did:oan:HmxwA:hLfo6gsG2a4objjuq29R9UVS151iAtyF",
+              "id": "did:oan:HmxwA:hLfo6gsG2a4objjuq29R9UVS151iAtyF#key-1",
+              "publicKeyJwk": {
+                "crv": "Ed25519",
+                "kty": "OKP",
+                "x": "-d1Fzkv-W9FvWvCHUJlhwy3l4YJ4CmsCTmeaDmtUHxI"
+              },
+              "type": "Ed25519VerificationKey2020"
+            }
+          ]
+        },
+        "hashAlgorithm": "sha256",
+        "metadata": {
+          "authorizedDomains": [
+            "technology.communication_systems",
+            "technology.software_engineering"
+          ],
+          "capabilityTags": [
+            "identity-management",
+            "agent-integration",
+            "test-lab"
+          ],
+          "description": "Dedicated controller for the A2A and MCP integration lab resources. It authorizes registration and DID document updates for lab test resources while each resource retains its own signing identity.",
+          "hashAlgorithm": "sha256",
+          "lifecycleState": "active",
+          "metadataHash": "sha256:cd0ba0017518fb345dbac907583a57259ba56d524f5eac148e757decec9ec13d",
+          "name": "OAN Integration Lab Controller A",
+          "packageHash": "sha256:103c9e3d58650ad2b27aa2227dca7be96ea39b9ed0b5912a3aedf0cbc7ecec4d",
+          "packageVersion": "1.0.0",
+          "protocolBindings": [],
+          "publisherDid": "did:oan:HmxwA:hLfo6gsG2a4objjuq29R9UVS151iAtyF",
+          "resourceDid": "did:oan:HmxwA:hLfo6gsG2a4objjuq29R9UVS151iAtyF",
+          "resourceType": "controller",
+          "services": [],
+          "subjectDid": "did:oan:HmxwA:hLfo6gsG2a4objjuq29R9UVS151iAtyF",
+          "subjectType": "controller",
+          "updatedAt": "2026-10-17T09:00:31.951Z"
+        },
+        "metadataHash": "sha256:cd0ba0017518fb345dbac907583a57259ba56d524f5eac148e757decec9ec13d",
+        "packageHash": "sha256:103c9e3d58650ad2b27aa2227dca7be96ea39b9ed0b5912a3aedf0cbc7ecec4d",
+        "packageVersion": "1.0.0",
+        "resourceDid": "did:oan:HmxwA:hLfo6gsG2a4objjuq29R9UVS151iAtyF",
+        "resourceType": "controller",
+        "rootProof": {
+          "bulletinEventHash": null,
+          "cryptoSuite": "ed25519-sha256",
+          "hashAlgorithm": "SHA-256",
+          "packageClaims": {
+            "authorizedDomains": [
+              "technology.communication_systems",
+              "technology.software_engineering"
+            ],
+            "didDocumentHash": "sha256:6f4d8104a928ff9c4041647ee47bd4edbdcf131d2bf8ef8cc2d6ffe7fb507934",
+            "hashAlgorithm": "sha256",
+            "lifecycleState": "active",
+            "metadataHash": "sha256:cd0ba0017518fb345dbac907583a57259ba56d524f5eac148e757decec9ec13d",
+            "packageHash": "sha256:103c9e3d58650ad2b27aa2227dca7be96ea39b9ed0b5912a3aedf0cbc7ecec4d",
+            "resourceDid": "did:oan:HmxwA:hLfo6gsG2a4objjuq29R9UVS151iAtyF",
+            "resourceType": "controller",
+            "version": "1.0.0"
+          },
+          "proof": {
+            "created": "2026-10-17T09:00:32.577481638Z",
+            "creator": "did:oan:RtAAn:2Xr85ZCniRMWQ1FzsB752VU5L38WcBic#key-1",
+            "cryptoSuite": "ed25519-sha256",
+            "hashAlgorithm": "sha256",
+            "proofPurpose": "assertionMethod",
+            "proofValue": "z21pVzqdqtyU1xJAhaTDCDY2EiWk1fEY4peU5EV7vJiwkZUBdhivsnUmkzAjtciwMVQtrLpSBmjer9mgGdG2frnZA",
+            "type": "Ed25519Signature2020",
+            "verificationMethod": "did:oan:RtAAn:2Xr85ZCniRMWQ1FzsB752VU5L38WcBic#key-1"
+          },
+          "rootDid": "did:oan:RtAAn:2Xr85ZCniRMWQ1FzsB752VU5L38WcBic",
+          "signature": null
+        }
+      },
+      "rootVersions": {
+        "count": 1,
+        "did": "did:oan:HmxwA:hLfo6gsG2a4objjuq29R9UVS151iAtyF",
+        "hasMore": false,
+        "items": [
+          {
+            "acceptedAt": "2026-10-17T09:00:32.577523Z",
+            "didDocumentHash": "sha256:6f4d8104a928ff9c4041647ee47bd4edbdcf131d2bf8ef8cc2d6ffe7fb507934",
+            "metadataHash": "sha256:cd0ba0017518fb345dbac907583a57259ba56d524f5eac148e757decec9ec13d",
+            "packageVersion": "1.0.0"
+          }
+        ],
+        "nextVersion": null
+      },
+      "cdnPackage": {
+        "packageVersion": "1.0.0",
+        "resourceDid": "did:oan:HmxwA:hLfo6gsG2a4objjuq29R9UVS151iAtyF",
+        "resourceType": "controller",
+        "didDocument": {
+          "@context": [
+            "https://www.w3.org/ns/did/v1",
+            "https://openagenet.xyz/did-oan-specs/v1",
+            "https://w3id.org/security/suites/ed25519-2020/v1"
+          ],
+          "id": "did:oan:HmxwA:hLfo6gsG2a4objjuq29R9UVS151iAtyF",
+          "controller": "did:oan:HmxwA:hLfo6gsG2a4objjuq29R9UVS151iAtyF",
+          "verificationMethod": [
+            {
+              "id": "did:oan:HmxwA:hLfo6gsG2a4objjuq29R9UVS151iAtyF#key-1",
+              "type": "Ed25519VerificationKey2020",
+              "controller": "did:oan:HmxwA:hLfo6gsG2a4objjuq29R9UVS151iAtyF",
+              "publicKeyJwk": {
+                "crv": "Ed25519",
+                "kty": "OKP",
+                "x": "-d1Fzkv-W9FvWvCHUJlhwy3l4YJ4CmsCTmeaDmtUHxI"
+              }
+            }
+          ],
+          "authentication": [
+            "did:oan:HmxwA:hLfo6gsG2a4objjuq29R9UVS151iAtyF#key-1"
+          ],
+          "assertionMethod": [
+            "did:oan:HmxwA:hLfo6gsG2a4objjuq29R9UVS151iAtyF#key-1"
+          ],
+          "capabilityInvocation": [
+            "did:oan:HmxwA:hLfo6gsG2a4objjuq29R9UVS151iAtyF#key-1"
+          ],
+          "service": [],
+          "proof": {
+            "type": "Ed25519Signature2020",
+            "created": "2026-10-17T09:00:31Z",
+            "proofPurpose": "assertionMethod",
+            "proofValue": "z3PCwdAYCwa8aseqJRnJCEB7EWG3jeFANCbEfGEuud7Rw949sGUtGEfXevq7iHH5qs6S4fHJkxfK8yaJTqSi6Tb5H",
+            "verificationMethod": "did:oan:HmxwA:hLfo6gsG2a4objjuq29R9UVS151iAtyF#key-1"
+          },
+          "oanMetadata": {
+            "subjectType": "controller",
+            "resourceType": "controller",
+            "controllerDid": "did:oan:HmxwA:hLfo6gsG2a4objjuq29R9UVS151iAtyF",
+            "publisherDid": "did:oan:HmxwA:hLfo6gsG2a4objjuq29R9UVS151iAtyF",
+            "resourceDescription": {
+              "name": "OAN Integration Lab Controller A",
+              "description": "Dedicated controller for the A2A and MCP integration lab resources. It authorizes registration and DID document updates for lab test resources while each resource retains its own signing identity.",
+              "capabilityTags": [
+                "identity-management",
+                "agent-integration",
+                "test-lab"
+              ],
+              "useCaseExamples": [],
+              "version": "1.0.0"
+            },
+            "capabilityTags": [
+              "identity-management",
+              "agent-integration",
+              "test-lab"
+            ],
+            "authorizedDomains": [
+              "technology.communication_systems",
+              "technology.software_engineering"
+            ],
+            "packageInfo": {
+              "version": "1.0.0",
+              "versionScheme": "semver"
+            }
+          }
+        },
+        "didDocumentRaw": {
+          "@context": [
+            "https://www.w3.org/ns/did/v1",
+            "https://openagenet.xyz/did-oan-specs/v1",
+            "https://w3id.org/security/suites/ed25519-2020/v1"
+          ],
+          "assertionMethod": [
+            "did:oan:HmxwA:hLfo6gsG2a4objjuq29R9UVS151iAtyF#key-1"
+          ],
+          "authentication": [
+            "did:oan:HmxwA:hLfo6gsG2a4objjuq29R9UVS151iAtyF#key-1"
+          ],
+          "capabilityInvocation": [
+            "did:oan:HmxwA:hLfo6gsG2a4objjuq29R9UVS151iAtyF#key-1"
+          ],
+          "controller": "did:oan:HmxwA:hLfo6gsG2a4objjuq29R9UVS151iAtyF",
+          "id": "did:oan:HmxwA:hLfo6gsG2a4objjuq29R9UVS151iAtyF",
+          "oanMetadata": {
+            "authorizedDomains": [
+              "technology.communication_systems",
+              "technology.software_engineering"
+            ],
+            "capabilityTags": [
+              "identity-management",
+              "agent-integration",
+              "test-lab"
+            ],
+            "controllerDid": "did:oan:HmxwA:hLfo6gsG2a4objjuq29R9UVS151iAtyF",
+            "packageInfo": {
+              "version": "1.0.0",
+              "versionScheme": "semver"
+            },
+            "publisherDid": "did:oan:HmxwA:hLfo6gsG2a4objjuq29R9UVS151iAtyF",
+            "resourceDescription": {
+              "capabilityTags": [
+                "identity-management",
+                "agent-integration",
+                "test-lab"
+              ],
+              "description": "Dedicated controller for the A2A and MCP integration lab resources. It authorizes registration and DID document updates for lab test resources while each resource retains its own signing identity.",
+              "name": "OAN Integration Lab Controller A",
+              "useCaseExamples": [],
+              "version": "1.0.0"
+            },
+            "resourceType": "controller",
+            "subjectType": "controller"
+          },
+          "proof": {
+            "created": "2026-10-17T09:00:31Z",
+            "proofPurpose": "assertionMethod",
+            "proofValue": "z3PCwdAYCwa8aseqJRnJCEB7EWG3jeFANCbEfGEuud7Rw949sGUtGEfXevq7iHH5qs6S4fHJkxfK8yaJTqSi6Tb5H",
+            "type": "Ed25519Signature2020",
+            "verificationMethod": "did:oan:HmxwA:hLfo6gsG2a4objjuq29R9UVS151iAtyF#key-1"
+          },
+          "service": [],
+          "verificationMethod": [
+            {
+              "controller": "did:oan:HmxwA:hLfo6gsG2a4objjuq29R9UVS151iAtyF",
+              "id": "did:oan:HmxwA:hLfo6gsG2a4objjuq29R9UVS151iAtyF#key-1",
+              "publicKeyJwk": {
+                "crv": "Ed25519",
+                "kty": "OKP",
+                "x": "-d1Fzkv-W9FvWvCHUJlhwy3l4YJ4CmsCTmeaDmtUHxI"
+              },
+              "type": "Ed25519VerificationKey2020"
+            }
+          ]
+        },
+        "didDocumentHash": "sha256:6f4d8104a928ff9c4041647ee47bd4edbdcf131d2bf8ef8cc2d6ffe7fb507934",
+        "metadataHash": "sha256:cd0ba0017518fb345dbac907583a57259ba56d524f5eac148e757decec9ec13d",
+        "packageHash": "sha256:103c9e3d58650ad2b27aa2227dca7be96ea39b9ed0b5912a3aedf0cbc7ecec4d",
+        "hashAlgorithm": "sha256",
+        "metadata": {
+          "resourceDid": "did:oan:HmxwA:hLfo6gsG2a4objjuq29R9UVS151iAtyF",
+          "resourceType": "controller",
+          "subjectType": "controller",
+          "publisherDid": "did:oan:HmxwA:hLfo6gsG2a4objjuq29R9UVS151iAtyF",
+          "subjectDid": "did:oan:HmxwA:hLfo6gsG2a4objjuq29R9UVS151iAtyF",
+          "name": "OAN Integration Lab Controller A",
+          "description": "Dedicated controller for the A2A and MCP integration lab resources. It authorizes registration and DID document updates for lab test resources while each resource retains its own signing identity.",
+          "capabilityTags": [
+            "identity-management",
+            "agent-integration",
+            "test-lab"
+          ],
+          "authorizedDomains": [
+            "technology.communication_systems",
+            "technology.software_engineering"
+          ],
+          "protocolBindings": [],
+          "services": [],
+          "lifecycleState": "active",
+          "packageVersion": "1.0.0",
+          "packageHash": "sha256:103c9e3d58650ad2b27aa2227dca7be96ea39b9ed0b5912a3aedf0cbc7ecec4d",
+          "metadataHash": "sha256:cd0ba0017518fb345dbac907583a57259ba56d524f5eac148e757decec9ec13d",
+          "hashAlgorithm": "sha256",
+          "updatedAt": "2026-10-17T09:00:31.951Z"
+        },
+        "rootProof": {
+          "rootDid": "did:oan:RtAAn:2Xr85ZCniRMWQ1FzsB752VU5L38WcBic",
+          "bulletinEventHash": null,
+          "signature": null,
+          "packageClaims": {
+            "authorizedDomains": [
+              "technology.communication_systems",
+              "technology.software_engineering"
+            ],
+            "didDocumentHash": "sha256:6f4d8104a928ff9c4041647ee47bd4edbdcf131d2bf8ef8cc2d6ffe7fb507934",
+            "hashAlgorithm": "sha256",
+            "lifecycleState": "active",
+            "metadataHash": "sha256:cd0ba0017518fb345dbac907583a57259ba56d524f5eac148e757decec9ec13d",
+            "packageHash": "sha256:103c9e3d58650ad2b27aa2227dca7be96ea39b9ed0b5912a3aedf0cbc7ecec4d",
+            "resourceDid": "did:oan:HmxwA:hLfo6gsG2a4objjuq29R9UVS151iAtyF",
+            "resourceType": "controller",
+            "version": "1.0.0"
+          },
+          "proof": {
+            "type": "Ed25519Signature2020",
+            "creator": "did:oan:RtAAn:2Xr85ZCniRMWQ1FzsB752VU5L38WcBic#key-1",
+            "created": "2026-10-17T09:00:32.577481638Z",
+            "proofPurpose": "assertionMethod",
+            "proofValue": "z21pVzqdqtyU1xJAhaTDCDY2EiWk1fEY4peU5EV7vJiwkZUBdhivsnUmkzAjtciwMVQtrLpSBmjer9mgGdG2frnZA",
+            "cryptoSuite": "ed25519-sha256",
+            "hashAlgorithm": "sha256",
+            "verificationMethod": "did:oan:RtAAn:2Xr85ZCniRMWQ1FzsB752VU5L38WcBic#key-1"
+          },
+          "cryptoSuite": "ed25519-sha256",
+          "hashAlgorithm": "SHA-256"
+        },
+        "createdAt": "2026-10-17T09:00:32.577514130Z"
+      },
+      "discoveryVisibility": {
+        "resourceDids": [
+          "did:oan:HmxwA:hLfo6gsG2a4objjuq29R9UVS151iAtyF"
+        ],
+        "visible": [
+          "did:oan:HmxwA:hLfo6gsG2a4objjuq29R9UVS151iAtyF"
+        ],
+        "visibleCount": 1
+      },
+      "registrarStatus": {
+        "protocolVersion": "oan-resource-2026",
+        "registrarDid": "did:oan:2Xr85:HmxwAudrBEA87hc6tv9JQx91cNfLqHwv",
+        "resourceRecordCount": 18668,
+        "rootEndpoint": "http://127.0.0.1:8100"
+      },
+      "rootStatus": {
+        "admissionRuntime": {
+          "accepted_count": 1,
+          "busy_rejected_count": 0,
+          "last_error": null,
+          "last_wait_ms": 0,
+          "max_wait_ms": 0,
+          "updated_at": "2026-10-17T09:00:32.574691693Z"
+        },
+        "bulletinEventCount": 7,
+        "capabilityTreeVersion": 1,
+        "cdnActiveQueueCount": 0,
+        "cdnOutboxActiveCount": 0,
+        "cdnOutboxCount": 0,
+        "cdnOutboxReadyCount": 0,
+        "cdnQueueCount": 0,
+        "cdnReadyQueueCount": 0,
+        "discoveryAuthorizationCount": 2,
+        "discoveryItemPendingCount": 0,
+        "discoveryPendingQueueCount": 0,
+        "discoveryQueueCount": 0,
+        "discoveryReadyQueueCount": 0,
+        "eventRuntime": {
+          "backend": "nats-jetstream",
+          "cdn_publish_subject": "oan.resource.cdn.publish.requested",
+          "enabled": true,
+          "last_error": null,
+          "publish_failure_count": 0,
+          "publish_success_count": 1,
+          "stream": "OAN_RESOURCE_PUBLICATION",
+          "updated_at": "2026-10-17T09:00:32.650767642Z"
+        },
+        "latestVersionCount": 21819,
+        "registrarAuthorizationCount": 2,
+        "rootDid": "did:oan:RtAAn:2Xr85ZCniRMWQ1FzsB752VU5L38WcBic",
+        "statusBackend": "postgres",
+        "trustIndexer": {
+          "enabled": true,
+          "endpoint": "http://127.0.0.1:8200",
+          "failMode": "closed",
+          "pollIntervalMs": 5000,
+          "timeoutMs": 1500
+        },
+        "vcIssuerAuthorizationCount": 0,
+        "workerProfile": {
+          "admissionConcurrency": 16,
+          "cdnBatchSize": 100,
+          "cdnConcurrency": 4,
+          "cdnIntervalMs": 1000,
+          "discoveryBatchSize": 40,
+          "discoveryConcurrency": 4,
+          "discoveryIntervalMs": 1000,
+          "enabled": true,
+          "httpTimeoutSeconds": 600,
+          "leaseSeconds": 600,
+          "retryBackoffSeconds": 5
+        },
+        "workerRuntime": {
+          "cdn_effective_batch_size": 400,
+          "cdn_effective_concurrency": 4,
+          "cdn_event_trigger_count": 1,
+          "cdn_last_claim_elapsed_ms": 0,
+          "cdn_last_elapsed_ms": 1,
+          "cdn_last_event_to_cycle_start_ms": 0,
+          "cdn_last_failed_count": 0,
+          "cdn_last_mark_published_elapsed_ms": 0,
+          "cdn_last_mark_retry_elapsed_ms": 0,
+          "cdn_last_progress_elapsed_ms": 28,
+          "cdn_last_progress_failed_count": 0,
+          "cdn_last_progress_success_count": 1,
+          "cdn_last_progress_trigger_type": "event",
+          "cdn_last_publish_elapsed_ms": 0,
+          "cdn_last_success_count": 0,
+          "cdn_last_trigger_type": "timer",
+          "cdn_noop_cycle_count": 35800,
+          "cdn_oldest_pending_age_ms": 46,
+          "cdn_timer_trigger_count": 35798,
+          "discovery_effective_batch_size": 40,
+          "discovery_effective_concurrency": 4,
+          "discovery_effective_item_batch_size": 40,
+          "discovery_event_trigger_count": 1,
+          "discovery_last_carry_forward_count": 0,
+          "discovery_last_claim_elapsed_ms": 0,
+          "discovery_last_claimed_cursor_lag": 0,
+          "discovery_last_claimed_target_count": 0,
+          "discovery_last_elapsed_ms": 1,
+          "discovery_last_event_to_cycle_start_ms": 0,
+          "discovery_last_failed_count": 0,
+          "discovery_last_notify_elapsed_ms": 0,
+          "discovery_last_pending_queue_depth_after": 0,
+          "discovery_last_prepare_elapsed_ms": 1,
+          "discovery_last_progress_elapsed_ms": 36,
+          "discovery_last_progress_failed_count": 0,
+          "discovery_last_progress_success_count": 2,
+          "discovery_last_progress_trigger_type": "event",
+          "discovery_last_ready_queue_depth_after": 0,
+          "discovery_last_success_count": 0,
+          "discovery_last_trigger_type": "timer",
+          "discovery_noop_cycle_count": 35800,
+          "discovery_oldest_pending_age_ms": 7,
+          "discovery_timer_trigger_count": 35798,
+          "mark_published_last_delete_jobs_elapsed_ms": 1,
+          "mark_published_last_fetch_elapsed_ms": 2,
+          "mark_published_last_fetch_sql_elapsed_ms": 2,
+          "mark_published_last_job_count": 1,
+          "mark_published_last_store_items_elapsed_ms": 4,
+          "mark_published_last_total_elapsed_ms": 9,
+          "mark_published_last_update_elapsed_ms": 7,
+          "mark_published_last_upsert_targets_elapsed_ms": 1,
+          "mark_published_last_watermark_elapsed_ms": 0,
+          "mark_published_last_watermark_match_elapsed_ms": 0,
+          "mark_published_max_total_elapsed_ms": 9,
+          "mark_published_max_update_elapsed_ms": 7,
+          "mark_published_total_call_count": 1,
+          "updated_at": "2026-10-17T09:00:33.729066618Z"
+        }
+      },
+      "cdnStatus": {
+        "generatedAt": "2026-10-17T09:00:32.655651373+00:00",
+        "resourceCount": 21819,
+        "rootDid": "did:oan:RtAAn:2Xr85ZCniRMWQ1FzsB752VU5L38WcBic",
+        "status": "ok"
+      },
+      "discoveryStatus": {
+        "cdnEndpoint": "http://127.0.0.1:8103",
+        "discoveryDid": "did:oan:2Xr85:HFmAwgn99Lf6jDhHfzfainfDSMKbzigY",
+        "indexedResourceCount": 21707,
+        "lastSync": {
+          "backend": "postgres",
+          "blockedCursor": null,
+          "cursorLag": 0,
+          "deltaUpsert": true,
+          "elapsedMs": 23,
+          "fromCursor": 42194,
+          "itemsFetched": 1,
+          "pagesFetched": 0,
+          "rejectedCount": 0,
+          "status": "synced",
+          "syncMode": "authorized-summary",
+          "syncedAt": "2026-10-17T09:00:32.710892770Z",
+          "syncedResourceCount": 1,
+          "targetCursor": 42195,
+          "toCursor": 42195
+        },
+        "rootAuthorizationStatus": "active",
+        "rootEndpoint": "http://127.0.0.1:8100",
+        "semanticIndexing": {
+          "embeddingRequestBatchSize": 8,
+          "enabled": true,
+          "semanticFailedCount": 0,
+          "semanticIndexedResourceCount": 21704,
+          "semanticIntentIndexedRowCount": 286088,
+          "semanticLagMayExist": false,
+          "semanticPendingCount": 0,
+          "workerRunning": false
+        },
+        "semanticSearch": {
+          "backend": "pgvector",
+          "batchSize": 8,
+          "defaultMode": "hybrid",
+          "dimension": 768,
+          "embeddingDtype": "q8",
+          "embeddingModel": "gte-multilingual-base",
+          "embeddingProvider": "http-embedding",
+          "embeddingRequestBatchSize": 8,
+          "embeddingVersion": "gte-multilingual-base-q8-local",
+          "enabled": true,
+          "explainEnabled": true,
+          "fallback": "keyword",
+          "fallbackReason": null,
+          "fallbackUsed": false,
+          "filters": {
+            "capabilityTags": "soft",
+            "protocol": "soft",
+            "resourceType": "hard"
+          },
+          "healthy": true,
+          "modelPath": null,
+          "timeoutMs": 120000
+        }
+      },
+      "observations": [
+        "registrar record exists",
+        "root package exists",
+        "cdn package exists",
+        "discovery index visibility confirmed"
+      ]
+    },
+    "subjectIdentity": {
+      "id": "subject-controller-mvc61smd-zbcajy",
+      "did": "did:oan:HmxwA:hLfo6gsG2a4objjuq29R9UVS151iAtyF",
+      "profile": {
+        "label": "OAN Integration Lab Controller A",
+        "resourceType": "controller",
+        "ownerSubjectDid": "did:oan:HmxwA:hLfo6gsG2a4objjuq29R9UVS151iAtyF",
+        "capabilityTags": [
+          "identity-management",
+          "agent-integration",
+          "test-lab"
+        ],
+        "authorizedDomains": [
+          "technology.software_engineering",
+          "technology.communication_systems"
+        ],
+        "metadata": {
+          "registrationState": "pending",
+          "registrarDid": "did:oan:2Xr85:HmxwAudrBEA87hc6tv9JQx91cNfLqHwv"
+        }
+      }
+    },
+    "agentIdentity": {
+      "id": "subject-controller-mvc61smd-zbcajy",
+      "did": "did:oan:HmxwA:hLfo6gsG2a4objjuq29R9UVS151iAtyF",
+      "profile": {
+        "label": "OAN Integration Lab Controller A",
+        "resourceType": "controller",
+        "ownerSubjectDid": "did:oan:HmxwA:hLfo6gsG2a4objjuq29R9UVS151iAtyF",
+        "capabilityTags": [
+          "identity-management",
+          "agent-integration",
+          "test-lab"
+        ],
+        "authorizedDomains": [
+          "technology.software_engineering",
+          "technology.communication_systems"
+        ],
+        "metadata": {
+          "registrationState": "pending",
+          "registrarDid": "did:oan:2Xr85:HmxwAudrBEA87hc6tv9JQx91cNfLqHwv"
+        }
+      }
+    }
+  },
+  "verificationFindings": [
+    "resourceDid uses did:oan shape",
+    "resourceType is validated from metadata, not inferred from DID routing-code",
+    "protocolBindings reference declared DID services when present",
+    "authorizedDomains are explicit and well-formed",
+    "didDocument metadata matches submission resource type",
+    "package hash material is present",
+    "hash values use algorithm:value format",
+    "packageVersion is present"
+  ],
+  "suggestedNextActions": [
+    "The resource is now visible in Discovery and ready for query workflows.",
+    "Report the exact saved file paths and explain DID Document, registration VC and OAN Identity uses. Keep VC/receipts and private-key identity files in a secure location."
+  ]
+}

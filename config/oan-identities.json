@@ -1,0 +1,144 @@
+{
+  "schemaVersion": 1,
+  "baseUrl": "https://www.openagenet.xyz",
+  "registeredAt": "2026-10-17T09:04:18.870Z",
+  "controllers": {
+    "controller-a": {
+      "did": "did:oan:HmxwA:hLfo6gsG2a4objjuq29R9UVS151iAtyF",
+      "controllerDid": "did:oan:HmxwA:hLfo6gsG2a4objjuq29R9UVS151iAtyF",
+      "identityId": "subject-controller-mvc61smd-zbcajy",
+      "role": "controller",
+      "resourceType": "controller",
+      "packageVersion": "1.0.0",
+      "identityRef": ".state/identities/controllers/controller-a/identity.json",
+      "materials": {
+        "didDocument": ".state/identities/controllers/controller-a/did-document.json",
+        "registrationVc": ".state/identities/controllers/controller-a/registration-vc.json",
+        "oanIdentity": ".state/identities/controllers/controller-a/identity.json",
+        "receipt": ".state/identities/controllers/controller-a/registration-response.json"
+      }
+    },
+    "controller-b": {
+      "did": "did:oan:HmxwA:vckcig8Ns2ePMZYFFSSnhPLXhK2DYxK1",
+      "controllerDid": "did:oan:HmxwA:vckcig8Ns2ePMZYFFSSnhPLXhK2DYxK1",
+      "identityId": "subject-controller-mvc62j0q-zwhsex",
+      "role": "controller",
+      "resourceType": "controller",
+      "packageVersion": "1.0.0",
+      "identityRef": ".state/identities/controllers/controller-b/identity.json",
+      "materials": {
+        "didDocument": ".state/identities/controllers/controller-b/did-document.json",
+        "registrationVc": ".state/identities/controllers/controller-b/registration-vc.json",
+        "oanIdentity": ".state/identities/controllers/controller-b/identity.json",
+        "receipt": ".state/identities/controllers/controller-b/registration-response.json"
+      }
+    }
+  },
+  "resources": {
+    "a2a-a": {
+      "did": "did:oan:HmxwA:SXWsx7mmn6Wj29XudWTaZWhMaKRQ78Bu",
+      "controllerDid": "did:oan:HmxwA:hLfo6gsG2a4objjuq29R9UVS151iAtyF",
+      "identityId": "agent-agent_service-mvc63pfn-jqh1fz",
+      "role": "resource",
+      "resourceType": "agent_service",
+      "packageVersion": "0.1.0",
+      "identityRef": ".state/identities/resources/a2a-a/identity.json",
+      "materials": {
+        "didDocument": ".state/identities/resources/a2a-a/did-document.json",
+        "registrationVc": ".state/identities/resources/a2a-a/registration-vc.json",
+        "oanIdentity": ".state/identities/resources/a2a-a/identity.json",
+        "receipt": ".state/identities/resources/a2a-a/registration-response.json"
+      },
+      "localEndpoint": "http://127.0.0.1:4101/",
+      "registeredAccess": {
+        "url": "https://github.com/OpenAgenet/oan-agent-integration-lab",
+        "kind": "private-source-repository",
+        "executableEndpoint": false
+      }
+    },
+    "a2a-b": {
+      "did": "did:oan:HmxwA:gLBBNzUhuNPC1hP3gTM22rEE1eDy5bPy",
+      "controllerDid": "did:oan:HmxwA:hLfo6gsG2a4objjuq29R9UVS151iAtyF",
+      "identityId": "agent-agent_service-mvc63qtr-hgikxa",
+      "role": "resource",
+      "resourceType": "agent_service",
+      "packageVersion": "0.1.0",
+      "identityRef": ".state/identities/resources/a2a-b/identity.json",
+      "materials": {
+        "didDocument": ".state/identities/resources/a2a-b/did-document.json",
+        "registrationVc": ".state/identities/resources/a2a-b/registration-vc.json",
+        "oanIdentity": ".state/identities/resources/a2a-b/identity.json",
+        "receipt": ".state/identities/resources/a2a-b/registration-response.json"
+      },
+      "localEndpoint": "http://127.0.0.1:4102/",
+      "registeredAccess": {
+        "url": "https://github.com/OpenAgenet/oan-agent-integration-lab",
+        "kind": "private-source-repository",
+        "executableEndpoint": false
+      }
+    },
+    "mcp": {
+      "did": "did:oan:HmxwA:VpDHtorB7AnX1eec6tDu5Y6oDyhsDRbP",
+      "controllerDid": "did:oan:HmxwA:hLfo6gsG2a4objjuq29R9UVS151iAtyF",
+      "identityId": "agent-mcp_server-mvc63sg7-zuczfk",
+      "role": "resource",
+      "resourceType": "mcp_server",
+      "packageVersion": "0.1.0",
+      "identityRef": ".state/identities/resources/mcp/identity.json",
+      "materials": {
+        "didDocument": ".state/identities/resources/mcp/did-document.json",
+        "registrationVc": ".state/identities/resources/mcp/registration-vc.json",
+        "oanIdentity": ".state/identities/resources/mcp/identity.json",
+        "receipt": ".state/identities/resources/mcp/registration-response.json"
+      },
+      "localEndpoint": "http://127.0.0.1:4201/mcp",
+      "registeredAccess": {
+        "url": "https://github.com/OpenAgenet/oan-agent-integration-lab",
+        "kind": "private-source-repository",
+        "executableEndpoint": false
+      }
+    },
+    "hermes-a": {
+      "did": "did:oan:HmxwA:AojPGpyuiq96TxDKQ2AutMLzcZXvvT1T",
+      "controllerDid": "did:oan:HmxwA:vckcig8Ns2ePMZYFFSSnhPLXhK2DYxK1",
+      "identityId": "agent-agent_service-mvc63tws-sxovku",
+      "role": "resource",
+      "resourceType": "agent_service",
+      "packageVersion": "0.1.0",
+      "identityRef": ".state/identities/resources/hermes-a/identity.json",
+      "materials": {
+        "didDocument": ".state/identities/resources/hermes-a/did-document.json",
+        "registrationVc": ".state/identities/resources/hermes-a/registration-vc.json",
+        "oanIdentity": ".state/identities/resources/hermes-a/identity.json",
+        "receipt": ".state/identities/resources/hermes-a/registration-response.json"
+      },
+      "localEndpoint": "http://127.0.0.1:4301/",
+      "registeredAccess": {
+        "url": "https://github.com/OpenAgenet/oan-agent-integration-lab",
+        "kind": "private-source-repository",
+        "executableEndpoint": false
+      }
+    },
+    "hermes-b": {
+      "did": "did:oan:HmxwA:jQqt4SN7P9uvqeDfnyWaj3ubVk3K8YHx",
+      "controllerDid": "did:oan:HmxwA:vckcig8Ns2ePMZYFFSSnhPLXhK2DYxK1",
+      "identityId": "agent-agent_service-mvc63w5v-m2civa",
+      "role": "resource",
+      "resourceType": "agent_service",
+      "packageVersion": "0.1.0",
+      "identityRef": ".state/identities/resources/hermes-b/identity.json",
+      "materials": {
+        "didDocument": ".state/identities/resources/hermes-b/did-document.json",
+        "registrationVc": ".state/identities/resources/hermes-b/registration-vc.json",
+        "oanIdentity": ".state/identities/resources/hermes-b/identity.json",
+        "receipt": ".state/identities/resources/hermes-b/registration-response.json"
+      },
+      "localEndpoint": "http://127.0.0.1:4302/",
+      "registeredAccess": {
+        "url": "https://github.com/OpenAgenet/oan-agent-integration-lab",
+        "kind": "private-source-repository",
+        "executableEndpoint": false
+      }
+    }
+  }
+}

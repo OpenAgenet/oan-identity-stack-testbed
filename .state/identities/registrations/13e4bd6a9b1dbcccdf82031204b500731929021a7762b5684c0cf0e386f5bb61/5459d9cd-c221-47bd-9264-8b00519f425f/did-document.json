@@ -1,0 +1,67 @@
+{
+  "@context": [
+    "https://www.w3.org/ns/did/v1",
+    "https://openagenet.xyz/did-oan-specs/v1",
+    "https://w3id.org/security/suites/ed25519-2020/v1"
+  ],
+  "id": "did:oan:HmxwA:vckcig8Ns2ePMZYFFSSnhPLXhK2DYxK1",
+  "controller": "did:oan:HmxwA:vckcig8Ns2ePMZYFFSSnhPLXhK2DYxK1",
+  "verificationMethod": [
+    {
+      "id": "did:oan:HmxwA:vckcig8Ns2ePMZYFFSSnhPLXhK2DYxK1#key-1",
+      "type": "Ed25519VerificationKey2020",
+      "controller": "did:oan:HmxwA:vckcig8Ns2ePMZYFFSSnhPLXhK2DYxK1",
+      "publicKeyJwk": {
+        "crv": "Ed25519",
+        "x": "_uHvoQuH4cQ-B2YN_0iD2E-nmLqZI8a92uiru3PT6cA",
+        "kty": "OKP"
+      }
+    }
+  ],
+  "authentication": [
+    "did:oan:HmxwA:vckcig8Ns2ePMZYFFSSnhPLXhK2DYxK1#key-1"
+  ],
+  "assertionMethod": [
+    "did:oan:HmxwA:vckcig8Ns2ePMZYFFSSnhPLXhK2DYxK1#key-1"
+  ],
+  "capabilityInvocation": [
+    "did:oan:HmxwA:vckcig8Ns2ePMZYFFSSnhPLXhK2DYxK1#key-1"
+  ],
+  "service": [],
+  "oanMetadata": {
+    "subjectType": "controller",
+    "resourceType": "controller",
+    "controllerDid": "did:oan:HmxwA:vckcig8Ns2ePMZYFFSSnhPLXhK2DYxK1",
+    "resourceDescription": {
+      "name": "OAN Integration Lab Controller B",
+      "description": "Dedicated controller for the Hermes integration lab resources. It authorizes registration and DID document updates for lab test resources while each resource retains its own signing identity.",
+      "capabilityTags": [
+        "identity-management",
+        "agent-integration",
+        "test-lab"
+      ],
+      "version": "1.0.0",
+      "useCaseExamples": []
+    },
+    "capabilityTags": [
+      "identity-management",
+      "agent-integration",
+      "test-lab"
+    ],
+    "authorizedDomains": [
+      "technology.communication_systems",
+      "technology.software_engineering"
+    ],
+    "packageInfo": {
+      "version": "1.0.0",
+      "versionScheme": "semver"
+    }
+  },
+  "proof": {
+    "type": "Ed25519Signature2020",
+    "created": "2026-10-17T09:00:52Z",
+    "verificationMethod": "did:oan:HmxwA:vckcig8Ns2ePMZYFFSSnhPLXhK2DYxK1#key-1",
+    "proofPurpose": "assertionMethod",
+    "proofValue": "z5mGegdszTXMa7LTsWW52BrFUDF3NPmLDrAE35vjcjgjV5u4FX6udx1YL87p2FHwhCuHpr7dZBrzNtwPjKgES9Kfo"
+  }
+}

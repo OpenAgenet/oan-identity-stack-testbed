@@ -11,6 +11,15 @@ import { StreamableHTTPServerTransport } from '@modelcontextprotocol/sdk/server/
 import { z } from 'zod';
 import { recordExecution } from '../shared/ledger.js';
 
+export function createMcpFixture(options: { instance: string; ledger: string }) {
+  const server = new McpServer({ name: options.instance, version: '0.1.0' });
+  server.registerTool('echo', { description: 'Deterministic read-only baseline', inputSchema: { text: z.string().max(4096) } }, async ({ text }) => ({ content: [{ type: 'text', text }] }));
+  server.registerTool('record', { description: 'Append a value to the isolated test ledger', inputSchema: { value: z.string().max(4096) } }, async ({ value }) => {
+    await recordExecution(options.ledger, options.instance, value);
+    return { content: [{ type: 'text', text: 'recorded' }] };
+  });
+  return server;
+}
 export function createMcpApp(options: { instance: string; ledger: string }) {
   const app = express();
   app.use(localhostHostValidation());
@@ -18,12 +27,7 @@ export function createMcpApp(options: { instance: string; ledger: string }) {
   app.get('/healthz', (_req, res) => res.json({ ok: true, instance: options.instance, oan: false }));
   // Official SDK stateless Streamable HTTP: each POST owns a separate server/transport.
   app.post('/mcp', async (req, res) => {
-    const server = new McpServer({ name: options.instance, version: '0.1.0' });
-    server.registerTool('echo', { description: 'Deterministic read-only baseline', inputSchema: { text: z.string().max(4096) } }, async ({ text }) => ({ content: [{ type: 'text', text }] }));
-    server.registerTool('record', { description: 'Append a value to the isolated test ledger', inputSchema: { value: z.string().max(4096) } }, async ({ value }) => {
-      await recordExecution(options.ledger, options.instance, value);
-      return { content: [{ type: 'text', text: 'recorded' }] };
-    });
+    const server = createMcpFixture(options);
     const transport = new StreamableHTTPServerTransport({ sessionIdGenerator: undefined });
     res.on('close', () => { void transport.close(); void server.close(); });
     try { await server.connect(transport); await transport.handleRequest(req, res, req.body); }

@@ -1,0 +1,17 @@
+{
+  "identityDir": "D:\\Works\\VscodeProject\\OAN\\oan-agent-integration-lab\\.state\\identities",
+  "generateIdentity": {
+    "capabilityTags": [
+      "identity-management",
+      "agent-integration",
+      "test-lab"
+    ],
+    "resourceLabel": "OAN Integration Lab Controller B",
+    "resourceType": "controller",
+    "authorizedDomains": [
+      "technology.communication_systems",
+      "technology.software_engineering"
+    ],
+    "description": "Dedicated controller for the Hermes integration lab resources. It authorizes registration and DID document updates for lab test resources while each resource retains its own signing identity."
+  }
+}

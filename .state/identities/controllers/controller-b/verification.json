@@ -1,0 +1,252 @@
+{
+  "checkedAt": "2026-10-17T09:04:19.728Z",
+  "hash": "7c92f7aca43558f0af991ce54b3667f7fc072d49fc56937b36814a98e6d8d780",
+  "record": {
+    "ok": true,
+    "data": {
+      "resourceDid": "did:oan:HmxwA:vckcig8Ns2ePMZYFFSSnhPLXhK2DYxK1",
+      "source": "registrar",
+      "record": {
+        "authorizedDomains": [
+          "technology.communication_systems",
+          "technology.software_engineering"
+        ],
+        "didDocumentHash": "7c92f7aca43558f0af991ce54b3667f7fc072d49fc56937b36814a98e6d8d780",
+        "metadataHash": "sha256:27e133a5c29383f80c3e7e271c4b9ebb38c980206c51e3b52e62236ac286f5ac",
+        "packageHash": "sha256:7afeb03426a4e8dd246d108ba0638fb5f08f12f4ccdf9e95141fdeee2bf70360",
+        "packageVersion": "1.0.0",
+        "resourceDid": "did:oan:HmxwA:vckcig8Ns2ePMZYFFSSnhPLXhK2DYxK1",
+        "resourceType": "controller",
+        "rootStatus": "resource-verified-and-queued",
+        "submittedAt": "2026-10-17T09:00:52.947178784Z"
+      }
+    }
+  },
+  "discovery": {
+    "ok": true,
+    "data": {
+      "source": "discovery",
+      "package": {
+        "createdAt": "2026-10-17T09:00:52.935211118Z",
+        "didDocument": {
+          "@context": [
+            "https://www.w3.org/ns/did/v1",
+            "https://openagenet.xyz/did-oan-specs/v1",
+            "https://w3id.org/security/suites/ed25519-2020/v1"
+          ],
+          "assertionMethod": [
+            "did:oan:HmxwA:vckcig8Ns2ePMZYFFSSnhPLXhK2DYxK1#key-1"
+          ],
+          "authentication": [
+            "did:oan:HmxwA:vckcig8Ns2ePMZYFFSSnhPLXhK2DYxK1#key-1"
+          ],
+          "capabilityInvocation": [
+            "did:oan:HmxwA:vckcig8Ns2ePMZYFFSSnhPLXhK2DYxK1#key-1"
+          ],
+          "controller": "did:oan:HmxwA:vckcig8Ns2ePMZYFFSSnhPLXhK2DYxK1",
+          "id": "did:oan:HmxwA:vckcig8Ns2ePMZYFFSSnhPLXhK2DYxK1",
+          "oanMetadata": {
+            "authorizedDomains": [
+              "technology.communication_systems",
+              "technology.software_engineering"
+            ],
+            "capabilityTags": [
+              "identity-management",
+              "agent-integration",
+              "test-lab"
+            ],
+            "controllerDid": "did:oan:HmxwA:vckcig8Ns2ePMZYFFSSnhPLXhK2DYxK1",
+            "packageInfo": {
+              "version": "1.0.0",
+              "versionScheme": "semver"
+            },
+            "resourceDescription": {
+              "capabilityTags": [
+                "identity-management",
+                "agent-integration",
+                "test-lab"
+              ],
+              "description": "Dedicated controller for the Hermes integration lab resources. It authorizes registration and DID document updates for lab test resources while each resource retains its own signing identity.",
+              "name": "OAN Integration Lab Controller B",
+              "useCaseExamples": [],
+              "version": "1.0.0"
+            },
+            "resourceType": "controller",
+            "subjectType": "controller"
+          },
+          "proof": {
+            "created": "2026-10-17T09:00:52Z",
+            "proofPurpose": "assertionMethod",
+            "proofValue": "z5mGegdszTXMa7LTsWW52BrFUDF3NPmLDrAE35vjcjgjV5u4FX6udx1YL87p2FHwhCuHpr7dZBrzNtwPjKgES9Kfo",
+            "type": "Ed25519Signature2020",
+            "verificationMethod": "did:oan:HmxwA:vckcig8Ns2ePMZYFFSSnhPLXhK2DYxK1#key-1"
+          },
+          "service": [],
+          "verificationMethod": [
+            {
+              "controller": "did:oan:HmxwA:vckcig8Ns2ePMZYFFSSnhPLXhK2DYxK1",
+              "id": "did:oan:HmxwA:vckcig8Ns2ePMZYFFSSnhPLXhK2DYxK1#key-1",
+              "publicKeyJwk": {
+                "crv": "Ed25519",
+                "kty": "OKP",
+                "x": "_uHvoQuH4cQ-B2YN_0iD2E-nmLqZI8a92uiru3PT6cA"
+              },
+              "type": "Ed25519VerificationKey2020"
+            }
+          ]
+        },
+        "didDocumentHash": "sha256:7c92f7aca43558f0af991ce54b3667f7fc072d49fc56937b36814a98e6d8d780",
+        "didDocumentRaw": {
+          "@context": [
+            "https://www.w3.org/ns/did/v1",
+            "https://openagenet.xyz/did-oan-specs/v1",
+            "https://w3id.org/security/suites/ed25519-2020/v1"
+          ],
+          "assertionMethod": [
+            "did:oan:HmxwA:vckcig8Ns2ePMZYFFSSnhPLXhK2DYxK1#key-1"
+          ],
+          "authentication": [
+            "did:oan:HmxwA:vckcig8Ns2ePMZYFFSSnhPLXhK2DYxK1#key-1"
+          ],
+          "capabilityInvocation": [
+            "did:oan:HmxwA:vckcig8Ns2ePMZYFFSSnhPLXhK2DYxK1#key-1"
+          ],
+          "controller": "did:oan:HmxwA:vckcig8Ns2ePMZYFFSSnhPLXhK2DYxK1",
+          "id": "did:oan:HmxwA:vckcig8Ns2ePMZYFFSSnhPLXhK2DYxK1",
+          "oanMetadata": {
+            "authorizedDomains": [
+              "technology.communication_systems",
+              "technology.software_engineering"
+            ],
+            "capabilityTags": [
+              "identity-management",
+              "agent-integration",
+              "test-lab"
+            ],
+            "controllerDid": "did:oan:HmxwA:vckcig8Ns2ePMZYFFSSnhPLXhK2DYxK1",
+            "packageInfo": {
+              "version": "1.0.0",
+              "versionScheme": "semver"
+            },
+            "resourceDescription": {
+              "capabilityTags": [
+                "identity-management",
+                "agent-integration",
+                "test-lab"
+              ],
+              "description": "Dedicated controller for the Hermes integration lab resources. It authorizes registration and DID document updates for lab test resources while each resource retains its own signing identity.",
+              "name": "OAN Integration Lab Controller B",
+              "useCaseExamples": [],
+              "version": "1.0.0"
+            },
+            "resourceType": "controller",
+            "subjectType": "controller"
+          },
+          "proof": {
+            "created": "2026-10-17T09:00:52Z",
+            "proofPurpose": "assertionMethod",
+            "proofValue": "z5mGegdszTXMa7LTsWW52BrFUDF3NPmLDrAE35vjcjgjV5u4FX6udx1YL87p2FHwhCuHpr7dZBrzNtwPjKgES9Kfo",
+            "type": "Ed25519Signature2020",
+            "verificationMethod": "did:oan:HmxwA:vckcig8Ns2ePMZYFFSSnhPLXhK2DYxK1#key-1"
+          },
+          "service": [],
+          "verificationMethod": [
+            {
+              "controller": "did:oan:HmxwA:vckcig8Ns2ePMZYFFSSnhPLXhK2DYxK1",
+              "id": "did:oan:HmxwA:vckcig8Ns2ePMZYFFSSnhPLXhK2DYxK1#key-1",
+              "publicKeyJwk": {
+                "crv": "Ed25519",
+                "kty": "OKP",
+                "x": "_uHvoQuH4cQ-B2YN_0iD2E-nmLqZI8a92uiru3PT6cA"
+              },
+              "type": "Ed25519VerificationKey2020"
+            }
+          ]
+        },
+        "hashAlgorithm": "sha256",
+        "metadata": {
+          "authorizedDomains": [
+            "technology.communication_systems",
+            "technology.software_engineering"
+          ],
+          "capabilityTags": [
+            "identity-management",
+            "agent-integration",
+            "test-lab"
+          ],
+          "description": "Dedicated controller for the Hermes integration lab resources. It authorizes registration and DID document updates for lab test resources while each resource retains its own signing identity.",
+          "hashAlgorithm": "sha256",
+          "lifecycleState": "active",
+          "metadataHash": "sha256:27e133a5c29383f80c3e7e271c4b9ebb38c980206c51e3b52e62236ac286f5ac",
+          "name": "OAN Integration Lab Controller B",
+          "packageHash": "sha256:7afeb03426a4e8dd246d108ba0638fb5f08f12f4ccdf9e95141fdeee2bf70360",
+          "packageVersion": "1.0.0",
+          "protocolBindings": [],
+          "resourceDid": "did:oan:HmxwA:vckcig8Ns2ePMZYFFSSnhPLXhK2DYxK1",
+          "resourceType": "controller",
+          "services": [],
+          "subjectDid": "did:oan:HmxwA:vckcig8Ns2ePMZYFFSSnhPLXhK2DYxK1",
+          "subjectType": "controller",
+          "updatedAt": "2026-10-17T09:00:52.307Z"
+        },
+        "metadataHash": "sha256:27e133a5c29383f80c3e7e271c4b9ebb38c980206c51e3b52e62236ac286f5ac",
+        "packageHash": "sha256:7afeb03426a4e8dd246d108ba0638fb5f08f12f4ccdf9e95141fdeee2bf70360",
+        "packageVersion": "1.0.0",
+        "resourceDid": "did:oan:HmxwA:vckcig8Ns2ePMZYFFSSnhPLXhK2DYxK1",
+        "resourceType": "controller",
+        "rootProof": {
+          "bulletinEventHash": null,
+          "cryptoSuite": "ed25519-sha256",
+          "hashAlgorithm": "SHA-256",
+          "packageClaims": {
+            "authorizedDomains": [
+              "technology.communication_systems",
+              "technology.software_engineering"
+            ],
+            "didDocumentHash": "sha256:7c92f7aca43558f0af991ce54b3667f7fc072d49fc56937b36814a98e6d8d780",
+            "hashAlgorithm": "sha256",
+            "lifecycleState": "active",
+            "metadataHash": "sha256:27e133a5c29383f80c3e7e271c4b9ebb38c980206c51e3b52e62236ac286f5ac",
+            "packageHash": "sha256:7afeb03426a4e8dd246d108ba0638fb5f08f12f4ccdf9e95141fdeee2bf70360",
+            "resourceDid": "did:oan:HmxwA:vckcig8Ns2ePMZYFFSSnhPLXhK2DYxK1",
+            "resourceType": "controller",
+            "version": "1.0.0"
+          },
+          "proof": {
+            "created": "2026-10-17T09:00:52.935181947Z",
+            "creator": "did:oan:RtAAn:2Xr85ZCniRMWQ1FzsB752VU5L38WcBic#key-1",
+            "cryptoSuite": "ed25519-sha256",
+            "hashAlgorithm": "sha256",
+            "proofPurpose": "assertionMethod",
+            "proofValue": "zR3D7nmz9UvqtN4iagxLvS26X8YQtD13a2DRDgMATV915bZ68PdYKfiJ1zBdshizsnaDEeb85fY3YBKDk5asUo1K",
+            "type": "Ed25519Signature2020",
+            "verificationMethod": "did:oan:RtAAn:2Xr85ZCniRMWQ1FzsB752VU5L38WcBic#key-1"
+          },
+          "rootDid": "did:oan:RtAAn:2Xr85ZCniRMWQ1FzsB752VU5L38WcBic",
+          "signature": null
+        }
+      },
+      "resourceDid": "did:oan:HmxwA:vckcig8Ns2ePMZYFFSSnhPLXhK2DYxK1"
+    }
+  },
+  "status": {
+    "ok": true,
+    "data": {
+      "credentialId": "urn:oan:credential:resource-registration:did_oan_HmxwA_vckcig8Ns2ePMZYFFSSnhPLXhK2DYxK1",
+      "issuerDid": "did:oan:2Xr85:HmxwAudrBEA87hc6tv9JQx91cNfLqHwv",
+      "observedAt": "2026-10-17T09:00:52.947178784Z",
+      "status": "resource-verified-and-queued",
+      "subjectDid": "did:oan:HmxwA:vckcig8Ns2ePMZYFFSSnhPLXhK2DYxK1"
+    }
+  },
+  "checks": [
+    "local-key-pair",
+    "resource-key-signature",
+    "document-hash-binding",
+    "controller-binding",
+    "registrar-record",
+    "discovery-document",
+    "active-registration-status"
+  ],
+  "scope": "Binding and status checks; not an independent VC/governance trust-chain verifier or L1/L2 session test."
+}

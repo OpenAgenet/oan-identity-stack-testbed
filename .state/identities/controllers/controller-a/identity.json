@@ -1,0 +1,85 @@
+{
+  "id": "subject-controller-mvc61smd-zbcajy",
+  "createdAt": "2026-10-17T09:00:18.085Z",
+  "did": "did:oan:HmxwA:hLfo6gsG2a4objjuq29R9UVS151iAtyF",
+  "verificationMethodId": "did:oan:HmxwA:hLfo6gsG2a4objjuq29R9UVS151iAtyF#key-1",
+  "didDocument": {
+    "@context": [
+      "https://www.w3.org/ns/did/v1",
+      "https://openagenet.xyz/did-oan-specs/v1",
+      "https://w3id.org/security/suites/ed25519-2020/v1"
+    ],
+    "id": "did:oan:HmxwA:hLfo6gsG2a4objjuq29R9UVS151iAtyF",
+    "controller": "did:oan:HmxwA:hLfo6gsG2a4objjuq29R9UVS151iAtyF",
+    "verificationMethod": [
+      {
+        "id": "did:oan:HmxwA:hLfo6gsG2a4objjuq29R9UVS151iAtyF#key-1",
+        "type": "Ed25519VerificationKey2020",
+        "controller": "did:oan:HmxwA:hLfo6gsG2a4objjuq29R9UVS151iAtyF",
+        "publicKeyJwk": {
+          "crv": "Ed25519",
+          "x": "-d1Fzkv-W9FvWvCHUJlhwy3l4YJ4CmsCTmeaDmtUHxI",
+          "kty": "OKP"
+        }
+      }
+    ],
+    "authentication": [
+      "did:oan:HmxwA:hLfo6gsG2a4objjuq29R9UVS151iAtyF#key-1"
+    ],
+    "assertionMethod": [
+      "did:oan:HmxwA:hLfo6gsG2a4objjuq29R9UVS151iAtyF#key-1"
+    ],
+    "capabilityInvocation": [
+      "did:oan:HmxwA:hLfo6gsG2a4objjuq29R9UVS151iAtyF#key-1"
+    ],
+    "service": [],
+    "oanMetadata": {
+      "subjectType": "controller",
+      "resourceType": "controller",
+      "publisherDid": "did:oan:HmxwA:hLfo6gsG2a4objjuq29R9UVS151iAtyF",
+      "controllerDid": "did:oan:HmxwA:hLfo6gsG2a4objjuq29R9UVS151iAtyF",
+      "resourceDescription": {
+        "name": "OAN Integration Lab Controller A",
+        "description": "Dedicated controller for the A2A and MCP integration lab resources. It authorizes registration and DID document updates for lab test resources while each resource retains its own signing identity.",
+        "capabilityTags": [
+          "identity-management",
+          "agent-integration",
+          "test-lab"
+        ],
+        "version": "1.0.0",
+        "useCaseExamples": []
+      },
+      "capabilityTags": [
+        "identity-management",
+        "agent-integration",
+        "test-lab"
+      ],
+      "authorizedDomains": [
+        "technology.communication_systems",
+        "technology.software_engineering"
+      ],
+      "packageInfo": {
+        "version": "1.0.0",
+        "versionScheme": "semver"
+      }
+    },
+    "proof": {
+      "type": "Ed25519Signature2020",
+      "created": "2026-10-17T09:00:31Z",
+      "verificationMethod": "did:oan:HmxwA:hLfo6gsG2a4objjuq29R9UVS151iAtyF#key-1",
+      "proofPurpose": "assertionMethod",
+      "proofValue": "z3PCwdAYCwa8aseqJRnJCEB7EWG3jeFANCbEfGEuud7Rw949sGUtGEfXevq7iHH5qs6S4fHJkxfK8yaJTqSi6Tb5H"
+    }
+  },
+  "privateKeyJwk": {
+    "crv": "Ed25519",
+    "d": "u7KhF8P9s5DPPsI3AfvIK3Qk4NgZt4gdHBBN6qag7wg",
+    "x": "-d1Fzkv-W9FvWvCHUJlhwy3l4YJ4CmsCTmeaDmtUHxI",
+    "kty": "OKP"
+  },
+  "publicKeyJwk": {
+    "crv": "Ed25519",
+    "x": "-d1Fzkv-W9FvWvCHUJlhwy3l4YJ4CmsCTmeaDmtUHxI",
+    "kty": "OKP"
+  }
+}

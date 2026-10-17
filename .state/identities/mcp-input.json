@@ -1,0 +1,40 @@
+{
+  "sourceUrl": "https://github.com/OpenAgenet/oan-agent-integration-lab",
+  "identityDir": "D:\\Works\\VscodeProject\\OAN\\oan-agent-integration-lab\\.state\\identities",
+  "sourceName": "OpenAgenet OAN Agent Integration Lab",
+  "controllerIdentityId": "subject-controller-mvc61smd-zbcajy",
+  "overrides": {
+    "endpoint": "https://github.com/OpenAgenet/oan-agent-integration-lab",
+    "authorizedDomains": [
+      "technology.communication_systems",
+      "technology.software_engineering"
+    ],
+    "resourceType": "mcp_server",
+    "manifestUrl": "https://github.com/OpenAgenet/oan-agent-integration-lab",
+    "capabilityTags": [
+      "mcp_server",
+      "mcp",
+      "identity-integration",
+      "test-lab"
+    ],
+    "name": "OAN Integration Lab MCP Server",
+    "version": "0.1.0",
+    "useCases": [
+      "OAN registration and discovery",
+      "DID and registration credential verification",
+      "signed protocol integration testing"
+    ],
+    "protocol": "mcp",
+    "outputs": [
+      "deterministic protocol responses",
+      "identity verification results"
+    ],
+    "downloadUrl": "https://github.com/OpenAgenet/oan-agent-integration-lab",
+    "description": "Deterministic Model Context Protocol server using the official MCP SDK and Streamable HTTP transport. It provides stable tools, schemas and protocol negotiation for testing OAN registration, discovery, identity verification and signed tool-call integration without model credentials.",
+    "repositoryUrl": "https://github.com/OpenAgenet/oan-agent-integration-lab",
+    "inputs": [
+      "standards-compliant protocol requests",
+      "OAN identity or verification material"
+    ]
+  }
+}

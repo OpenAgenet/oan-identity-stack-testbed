@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "updatedAt": "2026-10-17T09:01:56.231Z",
+  "defaultSubjectId": "subject-controller-mvc61smd-zbcajy",
+  "defaultAgentId": "agent-agent_service-mvc63pfn-jqh1fz",
+  "subjects": [
+    {
+      "id": "subject-controller-mvc61smd-zbcajy",
+      "kind": "subject",
+      "did": "did:oan:HmxwA:hLfo6gsG2a4objjuq29R9UVS151iAtyF",
+      "createdAt": "2026-10-17T09:00:18.085Z",
+      "label": "OAN Integration Lab Controller A",
+      "resourceType": "controller"
+    },
+    {
+      "id": "subject-controller-mvc62j0q-zwhsex",
+      "kind": "subject",
+      "did": "did:oan:HmxwA:vckcig8Ns2ePMZYFFSSnhPLXhK2DYxK1",
+      "createdAt": "2026-10-17T09:00:52.296Z",
+      "label": "OAN Integration Lab Controller B",
+      "resourceType": "controller"
+    }
+  ],
+  "agents": [
+    {
+      "id": "agent-agent_service-mvc63pfn-jqh1fz",
+      "kind": "agent",
+      "did": "did:oan:HmxwA:SXWsx7mmn6Wj29XudWTaZWhMaKRQ78Bu",
+      "createdAt": "2026-10-17T09:01:47.266Z",
+      "label": "OAN Integration Lab A2A Agent A",
+      "resourceType": "agent_service"
+    },
+    {
+      "id": "agent-agent_service-mvc63qtr-hgikxa",
+      "kind": "agent",
+      "did": "did:oan:HmxwA:gLBBNzUhuNPC1hP3gTM22rEE1eDy5bPy",
+      "createdAt": "2026-10-17T09:01:49.069Z",
+      "label": "OAN Integration Lab A2A Agent B",
+      "resourceType": "agent_service"
+    },
+    {
+      "id": "agent-agent_service-mvc63tws-sxovku",
+      "kind": "agent",
+      "did": "did:oan:HmxwA:AojPGpyuiq96TxDKQ2AutMLzcZXvvT1T",
+      "createdAt": "2026-10-17T09:01:53.067Z",
+      "label": "OAN Integration Lab Hermes Agent A",
+      "resourceType": "agent_service"
+    },
+    {
+      "id": "agent-agent_service-mvc63w5v-m2civa",
+      "kind": "agent",
+      "did": "did:oan:HmxwA:jQqt4SN7P9uvqeDfnyWaj3ubVk3K8YHx",
+      "createdAt": "2026-10-17T09:01:55.986Z",
+      "label": "OAN Integration Lab Hermes Agent B",
+      "resourceType": "agent_service"
+    },
+    {
+      "id": "agent-mcp_server-mvc63sg7-zuczfk",
+      "kind": "agent",
+      "did": "did:oan:HmxwA:VpDHtorB7AnX1eec6tDu5Y6oDyhsDRbP",
+      "createdAt": "2026-10-17T09:01:51.174Z",
+      "label": "OAN Integration Lab MCP Server",
+      "resourceType": "mcp_server"
+    }
+  ],
+  "nodes": []
+}

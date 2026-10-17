@@ -16,7 +16,7 @@ The single source of listener parameters is `config/instances.json`. Launchers, 
 | hermes-a | Pinned native Hermes adapter or gateway | 4301 | 20% | 384 MB | `.state/hermes-a` |
 | hermes-b | Pinned native Hermes adapter or gateway | 4302 | 20% | 384 MB | `.state/hermes-b` |
 
-A common systemd slice caps all five server processes together at 60% of one CPU, 1536 MB memory, zero swap and 256 tasks. Each service has its own lower limit, low scheduling priority, private temporary directory, restricted writes and mode-0077 file creation. These are lab budgets; model-backed gateways may require a separately reviewed budget. Provider credentials and state are ignored by Git.
+A common systemd slice caps all five server processes together at 60% of one CPU, 1536 MB memory, zero swap and 256 tasks. Each service has its own lower limit, low scheduling priority, private temporary directory, restricted writes and mode-0077 file creation. These are lab budgets; model-backed gateways may require a separately reviewed budget. Provider credentials and runtime state are ignored by Git; the explicitly selected lab identity materials are versioned in this private repository.
 
 A2A uses `@a2a-js/sdk` 1.3.0 / A2A 1.0 JSON-RPC, including tasks, SSE events, artifacts, query and cancellation. Its Card advertises streaming and disables push callbacks. MCP uses `@modelcontextprotocol/sdk` 1.32.1 with native initialize/version negotiation and tool schemas. GET/DELETE `/mcp` return 405 for this stateless profile. MCP also validates local Host headers with official middleware. Echo/ledger operations are deterministic fixtures with no LLM credentials. A2A task storage is in memory and resets on restart.
 
@@ -25,6 +25,16 @@ Hermes is the actual `NousResearch/hermes-agent` source pinned in `config/upstre
 `scenarios/manifest.json` tracks future L0, L1, independent mutual verification and L2 work. A completed handshake alone does not enforce identity on subsequent business requests. Detailed designs belong in `oan-design-docs`.
 
 ## Identity integration testing without a model
+
+### Reusable registered lab identities
+
+Two self-controlled controllers and five independently keyed resources were registered with the official OAN Registrar on 2026-10-17 using the community Skill. `config/oan-identities.json` maps every instance to its real DID, controller, identity reference and material paths. Controller A manages `a2a-a`, `a2a-b` and `mcp`; Controller B manages `hermes-a` and `hermes-b`. Non-native topologies reference resource identities, never controller keys for peer communication.
+
+Run `node scripts/check-identities.mjs` to check local materials and key bindings without publishing or registering again. Identity files are under `.state/identities/controllers/<controller-id>/` and `.state/identities/resources/<instance-id>/`. Each folder contains `identity.json` (unencrypted local private key for signing), `did-document.json` (public DID/key/controller metadata), `registration-vc.json` (Registrar-issued registration evidence), `registration-response.json` (original receipt), and `verification.json` (registration/status/discovery observations). Resource folders also preserve the successful controller-authorized credential retrieval result. Original Skill identity-store files and registration receipts remain in the same `.state/identities` tree.
+
+The manifest contains relative references. At the repository owner's explicit request, the seven lab identities, including their unencrypted private keys, VC/receipt bundles and original Skill store, are versioned under `.state/identities/` in this private repository for reproducible tests. Keep this repository private and restrict access to lab operators. Other runtime state and provider/SSH/operator credentials remain excluded. Local assembly tooling and machine-specific location configuration remain ignored. Cloning restores the test identity files; no server identity installation is implied. CLI receipts retain original absolute paths as historical evidence; use `config/oan-identities.json` for portable material references. The private repository URL recorded in the DID documents is a source reference, **not a publicly callable A2A/MCP endpoint**; loopback addresses in the local manifest describe the test host only. Future endpoint resolution tests must explicitly distinguish source references from executable endpoints and update registration metadata when an actual protected ingress is available.
+
+All seven identities were observed in Discovery; document hashes, controller bindings and local key pairs were checked. Both controllers successfully retrieved the VCs of their managed resources using local signatures. These checks do not implement protocol L1/L2, independent VC/governance verification, or authenticated sessions. Existing native fixture behavior is unchanged.
 
 The default lab does **not** require an LLM or provider API key. Deterministic business responses make identity failures reproducible and keep protocol/cryptographic checks independent of model behavior. Native protocols and, as they are implemented, real OAN signing/verification must still execute; a mocked identity verifier is not evidence of OAN integration.
 
@@ -45,7 +55,8 @@ The Hermes transport fixture validates its native adapter with a deterministic h
 - `scripts/`: Ubuntu preparation, scoped systemd lifecycle, upstream installation and official-client smoke tests.
 - `tests/`: HTTP protocol interoperability and deployment configuration rejection tests.
 - `scenarios/`: explicit implemented/planned integration coverage.
-- `.state/`, `vendor/`, `dist/`, `node_modules/`: ignored local runtime, upstream source and generated dependencies/artifacts.
+- `.state/identities/`: versioned test identity materials, including seven private signing keys, for this private lab only.
+- Other `.state/` contents, `vendor/`, `dist/`, `node_modules/`: ignored runtime state, upstream source and generated dependencies/artifacts.
 
 ## Local development
 
@@ -134,3 +145,46 @@ Listener/name/URL settings come from `instances.json`. Private `.state/hermes-*/
 On 2026-10-17 Ubuntu 22.04 / system Node 22.23.1 passed install, typecheck, official-client tests, build and live A2A A/B + MCP calls. Pinned Hermes Python 3.14 installation/CLI startup and two native adapters passed official A2A client send/query/stream with a deterministic model handler. Tests ran as an independent user on loopback, then stopped. Seventeen existing production services retained their PIDs/start times/restart counts, configuration hashes were unchanged, and public website/Root/Registrar/Discovery/Forum checks returned 200.
 
 OAN registration/discovery and mutual-auth/L2 tests remain future work; no test registers against production. Stateful MCP, cancellation/streaming tools, A2A push callbacks, cross-agent model calls and persistent A2A task recovery are not advertised features.
+
+## Composable integration scenarios
+
+`config/topologies.json` selects the protocol, integration path and acceptance depth independently. `src/integration/contracts.ts` defines the lab adapter contract; it is not a new OAN protocol. The seven owner-approved lab identities and official service URL are included; production operator and provider credentials are excluded. An adapter receives a local fixture address (or stdio process description), selected public actor references and a private run directory. It configures the **real** OAN component and performs actual operations through its public API. Keys remain in the configured Runtime/Key Provider.
+
+```sh
+# Run four deterministic native fixtures/clients; each has an isolated execution ledger.
+npm run integration:native
+# Run the inventory: unfinished real-component scenarios report blocked.
+npm run integration
+# A targeted scenario, failing the gate when blocked:
+node scripts/run-integration.mjs sidecar-a2a-l2 --require-ready
+# Resource-limited on Ubuntu, without starting/stopping the persistent five services:
+sudo node scripts/server.mjs integration --native
+```
+
+Native runs start on-demand A2A, MCP Streamable HTTP and generic HTTP backends on ephemeral loopback ports; MCP stdio uses the official SDK transport in a child process. Fixtures clean up after each run. The HTTP fixture exposes `/inspect` to preserve method, raw target/query, duplicate header order and exact body bytes, and `/record` for independently observed business execution. Shared MCP handlers serve both transports. These extra objects do not require more permanently deployed services or a model.
+
+Reports are written with mode 600 under `.state/integration-reports/<run-id>/report.json`. Status is `passed`, `failed` or `blocked`; a native pass never raises identity depth. `--require-ready` exits nonzero for blocked scenarios. Normal inventory runs permit blocked entries for development. Raw adapter errors and identity bundles are excluded from reports; adapter code itself must also avoid writing secrets to stdout/stderr. Components/versions are reported by the real adapter and must be independently reviewed before release acceptance.
+
+### Connect real components
+
+Copy `config/topologies.json` into ignored `.state/topologies.local.json`. Set `OAN_LAB_TOPOLOGIES=.state/topologies.local.json` for local runs. For each enabled non-native entry, add two distinct **existing resource** identities as public references:
+
+```json
+{
+  "actors": {
+    "caller": { "identityRef": "local-caller-reference", "did": "<actual caller resource DID>", "role": "resource" },
+    "resource": { "identityRef": "local-resource-reference", "did": "<actual target resource DID>", "role": "resource" }
+  }
+}
+```
+
+Replace angle-bracket placeholders with real DIDs; no invented DID should be registered. Implement the selected trusted local `adapterModule` using the exported `Adapter` interface. The adapter factory must probe actual capabilities before setup; unknown versions or missing implementations must remain blocked. Never import an adapter supplied by an untrusted peer. The runner validates actor separation but does not replace DID parsing, trust-chain verification or IPC authorization inside OAN components.
+
+- `setup`: configure the two runtimes/identities, protected client and ingress, expected target, allowed operation and isolated policy. L2 proxies must prevent direct unauthenticated backend execution; binding a bare backend to loopback alone is insufficient. Keep fixture ledger observation separate from the component's verification report.
+- `exercise`: L0 performs isolated registration/discovery and checks DID/endpoint mapping; L1 checks actual identity/VC/trust/status; `mutual` finishes both confirmations without invoking business work; L2 invokes `record` (or `record:<value>` for A2A), verifies the returned result and only then marks it trusted.
+- Faults: tamper a signed request/response, use a wrong audience/identity, expire proof, repeat an accepted request, bypass protected ingress, or forge principal context. Report exact rejection codes. For replay, accept the original once and reject the repeated request. For response tampering, one valid backend execution is expected but the client must reject the result. Other rejection cases require zero executions for that marker.
+- `close`: stop only this run's components and close IPC/child processes, including partial setup failures. Hermes adapters must use the pinned runtime's actual outbound/MCP/Skill entry and supply an execution observer for L2; the existing inbound transport fixture alone cannot validate these paths.
+
+The inventory includes SDK and no-Skill L0, embedded MCP L1, embedded MCP stdio/HTTP/A2A L2, Sidecar MCP/A2A L2, Gateway HTTP L2, Hermes outbound and MCP, Skill mutual verification and an optional protected Skill call. Real adapter modules remain pending because corresponding runtime/proxy/workflow implementations are not executable yet. The inventory is a development queue, not a claim that these integrations pass.
+
+The current L2 harness provides a common synchronous positive/negative gate. It does not yet certify signed stream ordering/completion, callbacks, durable replay after restart, cross-language vectors, provider lock/lease rules, multi-tenant isolation, publication recovery, full Skill host execution or coexistence with OAuth/Bearer. Add component-specific cases before claiming full design acceptance. Mutual verification does not imply protection of subsequent ordinary calls; stdio does not imply remote mutual authentication. All current fixtures share an OS user and cannot prove hostile-process identity isolation; use authenticated IPC or separate OS accounts for that acceptance test. Keep all registration tests on an explicitly selected isolated test topology; default scenarios do not contact production OAN nodes.

@@ -34,8 +34,8 @@
     "implemented": false,
     "requires": [
       "pinned upstream runtime",
-      "model credentials",
-      "version-specific baseline tests"
+      "native outbound/MCP/Skill execution adapter",
+      "model credentials only for optional autonomous/model tests"
     ]
   },
   "l1": {
@@ -44,6 +44,38 @@
       "real DID resolution and credential validation",
       "trust/status/policy checks",
       "negative fixtures and explicit verification verdicts"
+    ]
+  },
+  "composition": {
+    "implemented": true,
+    "runner": "npm run integration",
+    "nativeProtocols": [
+      "a2a",
+      "mcp-http",
+      "mcp-stdio",
+      "http"
+    ],
+    "realComponentPaths": [
+      "embedded",
+      "sidecar",
+      "gateway",
+      "skill",
+      "tools"
+    ],
+    "realComponentAdapters": "pending; missing modules/actor configuration report blocked",
+    "negativeCases": [
+      "tampered-request",
+      "tampered-response",
+      "wrong-audience",
+      "wrong-identity",
+      "expired",
+      "replay",
+      "bypass",
+      "forged-principal"
+    ],
+    "limitations": [
+      "adapter is trusted test code, not independent cryptographic attestation",
+      "stream/callback/restart/multi-tenant/Skill execution acceptance requires additional drivers and cases"
     ]
   }
 }

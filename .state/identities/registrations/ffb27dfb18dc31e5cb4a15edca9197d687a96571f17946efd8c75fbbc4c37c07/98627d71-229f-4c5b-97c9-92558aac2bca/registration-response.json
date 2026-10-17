@@ -1,0 +1,63 @@
+{
+  "registrationCredential": {
+    "@context": [
+      "https://www.w3.org/2018/credentials/v1",
+      "https://openagenet.xyz/did-oan-specs/v1",
+      "https://w3id.org/security/suites/ed25519-2020/v1"
+    ],
+    "credentialStatus": {
+      "credentialId": "urn:oan:credential:resource-registration:did_oan_HmxwA_hLfo6gsG2a4objjuq29R9UVS151iAtyF",
+      "id": "https://www.openagenet.xyz/resources/did_oan_HmxwA_hLfo6gsG2a4objjuq29R9UVS151iAtyF.json/status",
+      "issuerDid": "did:oan:2Xr85:HmxwAudrBEA87hc6tv9JQx91cNfLqHwv",
+      "status": "active",
+      "subjectDid": "did:oan:HmxwA:hLfo6gsG2a4objjuq29R9UVS151iAtyF",
+      "type": "OANResourceRegistrationStatus2026",
+      "updatedAt": "2026-10-17T09:00:32.623858658Z"
+    },
+    "credentialSubject": {
+      "authorizedDomains": [
+        "technology.communication_systems",
+        "technology.software_engineering"
+      ],
+      "didDocumentHash": "6f4d8104a928ff9c4041647ee47bd4edbdcf131d2bf8ef8cc2d6ffe7fb507934",
+      "externalIdentifiers": [],
+      "hashAlgorithm": "sha256",
+      "id": "did:oan:HmxwA:hLfo6gsG2a4objjuq29R9UVS151iAtyF",
+      "lifecycleState": "active",
+      "metadataHash": "sha256:cd0ba0017518fb345dbac907583a57259ba56d524f5eac148e757decec9ec13d",
+      "packageHash": "sha256:103c9e3d58650ad2b27aa2227dca7be96ea39b9ed0b5912a3aedf0cbc7ecec4d",
+      "packageVersion": "1.0.0",
+      "registrarDid": "did:oan:2Xr85:HmxwAudrBEA87hc6tv9JQx91cNfLqHwv",
+      "resourceType": "controller",
+      "subjectType": "controller"
+    },
+    "id": "urn:oan:credential:resource-registration:did_oan_HmxwA_hLfo6gsG2a4objjuq29R9UVS151iAtyF",
+    "issuanceDate": "2026-10-17T09:00:32.623858658Z",
+    "issuer": "did:oan:2Xr85:HmxwAudrBEA87hc6tv9JQx91cNfLqHwv",
+    "proof": {
+      "created": "2026-10-17T09:00:32.623947542Z",
+      "proofPurpose": "assertionMethod",
+      "proofValue": "z4wPPL8yKqP6SYd2p8fKoDympbNpQ7HnJUixKTpsm8V795pmSc56rRDjA3aUJRy3UpLHmzmiJKB9CuetU96SFjVSX",
+      "type": "Ed25519Signature2020",
+      "verificationMethod": "did:oan:2Xr85:HmxwAudrBEA87hc6tv9JQx91cNfLqHwv#key-1"
+    },
+    "type": [
+      "VerifiableCredential",
+      "OANResourceRegistrationCredential"
+    ]
+  },
+  "resourceDid": "did:oan:HmxwA:hLfo6gsG2a4objjuq29R9UVS151iAtyF",
+  "resourceType": "controller",
+  "rootResponse": {
+    "cdnDispatchStatus": "queued",
+    "didDocumentHash": "sha256:6f4d8104a928ff9c4041647ee47bd4edbdcf131d2bf8ef8cc2d6ffe7fb507934",
+    "lifecycleState": "active",
+    "metadataHash": "sha256:cd0ba0017518fb345dbac907583a57259ba56d524f5eac148e757decec9ec13d",
+    "packageHash": "sha256:103c9e3d58650ad2b27aa2227dca7be96ea39b9ed0b5912a3aedf0cbc7ecec4d",
+    "packageVersion": "1.0.0",
+    "resourceDid": "did:oan:HmxwA:hLfo6gsG2a4objjuq29R9UVS151iAtyF",
+    "resourceType": "controller",
+    "status": "resource-verified-and-queued"
+  },
+  "status": "submitted"
+}

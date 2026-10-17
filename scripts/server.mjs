@@ -88,9 +88,20 @@ if (action === 'preflight') {
   for (const row of managed) run('systemctl', ['stop', unit(row)]);
 } else if (action === 'status') {
   for (const row of instances) console.log(row.id, endpoint(row), owned(row) ? run('systemctl', ['show', unit(row), '-p', 'ActiveState', '--value'], true).trim() : 'not installed');
+} else if (action === 'integration') {
+  const topology = process.argv[3] ?? '--native';
+  if (topology !== '--native' && !/^[a-z0-9-]+$/.test(topology)) throw new Error('Expected a configured topology ID or --native');
+  const state = resolve(root, '.state');
+  await access(resolve(root,'dist/src/integration/runner.js'));
+  // On-demand fixtures bind ephemeral loopback ports; this job never manages production units.
+  run('systemd-run', ['--wait','--pipe','--collect',`--unit=oan-lab-integration-${process.pid}`,`--uid=${config.serverUser}`,`--gid=${config.serverUser}`,
+    '-p',`WorkingDirectory=${root}`,'-p','CPUQuota=50%','-p','MemoryMax=1200M','-p','TasksMax=128','-p','Nice=15','-p','UMask=0077',
+    '--setenv',`HOME=${state}/build-home`,'--setenv','PATH=/usr/bin:/bin',
+    ...(process.env.OAN_LAB_TOPOLOGIES ? ['--setenv',`OAN_LAB_TOPOLOGIES=${process.env.OAN_LAB_TOPOLOGIES}`] : []),
+    '/usr/bin/timeout','90',process.execPath,`${root}/scripts/run-integration.mjs`,topology,'--require-ready']);
 } else if (action === 'test') {
   for (const row of selected) { if (!owned(row)) throw new Error(`${row.id} is not managed by this checkout`); await waitReady(row); }
   const args = ['-u', config.serverUser, '--', 'env', 'PATH=/usr/bin:/bin', 'timeout', '60', process.execPath];
   run('runuser', [...args, `${root}/node_modules/tsx/dist/cli.mjs`, `${root}/scripts/smoke-native.ts`]);
   if (mode === 'transport') run('runuser', [...args, `${root}/node_modules/tsx/dist/cli.mjs`, `${root}/scripts/smoke-hermes-transport.ts`]);
-} else throw new Error('Usage: sudo node scripts/server.mjs preflight|start|test|status|stop [--hermes-transport|--hermes-gateway]');
+} else throw new Error('Usage: sudo node scripts/server.mjs preflight|start|test|status|stop [--hermes-transport|--hermes-gateway], or integration [topology-id|--native]');

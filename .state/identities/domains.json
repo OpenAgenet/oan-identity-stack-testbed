@@ -1,0 +1,997 @@
+{
+  "ok": true,
+  "data": {
+    "authorizedDomains": [
+      "*"
+    ],
+    "catalogVersion": 1,
+    "domains": [
+      {
+        "aliases": [],
+        "id": "agriculture",
+        "label": "agriculture",
+        "selectable": true
+      },
+      {
+        "aliases": [],
+        "id": "agriculture.agricultural_technology",
+        "label": "agricultural technology",
+        "selectable": true
+      },
+      {
+        "aliases": [],
+        "id": "agriculture.crop_management",
+        "label": "crop management",
+        "selectable": true
+      },
+      {
+        "aliases": [],
+        "id": "agriculture.livestock_management",
+        "label": "livestock management",
+        "selectable": true
+      },
+      {
+        "aliases": [],
+        "id": "agriculture.precision_agriculture",
+        "label": "precision agriculture",
+        "selectable": true
+      },
+      {
+        "aliases": [],
+        "id": "agriculture.sustainable_farming",
+        "label": "sustainable farming",
+        "selectable": true
+      },
+      {
+        "aliases": [],
+        "id": "education",
+        "label": "education",
+        "selectable": true
+      },
+      {
+        "aliases": [],
+        "id": "education.curriculum_design",
+        "label": "curriculum design",
+        "selectable": true
+      },
+      {
+        "aliases": [],
+        "id": "education.e_learning",
+        "label": "e learning",
+        "selectable": true
+      },
+      {
+        "aliases": [],
+        "id": "education.educational_technology",
+        "label": "educational technology",
+        "selectable": true
+      },
+      {
+        "aliases": [],
+        "id": "education.learning_management_systems",
+        "label": "learning management systems",
+        "selectable": true
+      },
+      {
+        "aliases": [],
+        "id": "education.pedagogy",
+        "label": "pedagogy",
+        "selectable": true
+      },
+      {
+        "aliases": [],
+        "id": "energy",
+        "label": "energy",
+        "selectable": true
+      },
+      {
+        "aliases": [],
+        "id": "energy.energy_management",
+        "label": "energy management",
+        "selectable": true
+      },
+      {
+        "aliases": [],
+        "id": "energy.energy_storage",
+        "label": "energy storage",
+        "selectable": true
+      },
+      {
+        "aliases": [],
+        "id": "energy.oil_and_gas",
+        "label": "oil and gas",
+        "selectable": true
+      },
+      {
+        "aliases": [],
+        "id": "energy.power_generation",
+        "label": "power generation",
+        "selectable": true
+      },
+      {
+        "aliases": [],
+        "id": "energy.renewable_energy",
+        "label": "renewable energy",
+        "selectable": true
+      },
+      {
+        "aliases": [],
+        "id": "energy.smart_grids",
+        "label": "smart grids",
+        "selectable": true
+      },
+      {
+        "aliases": [],
+        "id": "environmental_science",
+        "label": "environmental science",
+        "selectable": true
+      },
+      {
+        "aliases": [],
+        "id": "environmental_science.climate_science",
+        "label": "climate science",
+        "selectable": true
+      },
+      {
+        "aliases": [],
+        "id": "environmental_science.conservation_biology",
+        "label": "conservation biology",
+        "selectable": true
+      },
+      {
+        "aliases": [],
+        "id": "environmental_science.ecology",
+        "label": "ecology",
+        "selectable": true
+      },
+      {
+        "aliases": [],
+        "id": "environmental_science.environmental_monitoring",
+        "label": "environmental monitoring",
+        "selectable": true
+      },
+      {
+        "aliases": [],
+        "id": "environmental_science.environmental_policy",
+        "label": "environmental policy",
+        "selectable": true
+      },
+      {
+        "aliases": [],
+        "id": "environmental_science.sustainability",
+        "label": "sustainability",
+        "selectable": true
+      },
+      {
+        "aliases": [],
+        "id": "finance_and_business",
+        "label": "finance and business",
+        "selectable": true
+      },
+      {
+        "aliases": [],
+        "id": "finance_and_business.banking",
+        "label": "banking",
+        "selectable": true
+      },
+      {
+        "aliases": [],
+        "id": "finance_and_business.consumer_goods",
+        "label": "consumer goods",
+        "selectable": true
+      },
+      {
+        "aliases": [],
+        "id": "finance_and_business.finance",
+        "label": "finance",
+        "selectable": true
+      },
+      {
+        "aliases": [],
+        "id": "finance_and_business.investment_services",
+        "label": "investment services",
+        "selectable": true
+      },
+      {
+        "aliases": [],
+        "id": "finance_and_business.retail",
+        "label": "retail",
+        "selectable": true
+      },
+      {
+        "aliases": [],
+        "id": "government_and_public_sector",
+        "label": "government and public sector",
+        "selectable": true
+      },
+      {
+        "aliases": [],
+        "id": "government_and_public_sector.civic_engagement",
+        "label": "civic engagement",
+        "selectable": true
+      },
+      {
+        "aliases": [],
+        "id": "government_and_public_sector.e_government",
+        "label": "e government",
+        "selectable": true
+      },
+      {
+        "aliases": [],
+        "id": "government_and_public_sector.emergency_management",
+        "label": "emergency management",
+        "selectable": true
+      },
+      {
+        "aliases": [],
+        "id": "government_and_public_sector.public_administration",
+        "label": "public administration",
+        "selectable": true
+      },
+      {
+        "aliases": [],
+        "id": "government_and_public_sector.public_infrastructure",
+        "label": "public infrastructure",
+        "selectable": true
+      },
+      {
+        "aliases": [],
+        "id": "government_and_public_sector.public_policy",
+        "label": "public policy",
+        "selectable": true
+      },
+      {
+        "aliases": [],
+        "id": "healthcare",
+        "label": "healthcare",
+        "selectable": true
+      },
+      {
+        "aliases": [],
+        "id": "healthcare.health_information_systems",
+        "label": "health information systems",
+        "selectable": true
+      },
+      {
+        "aliases": [],
+        "id": "healthcare.healthcare_informatics",
+        "label": "healthcare informatics",
+        "selectable": true
+      },
+      {
+        "aliases": [],
+        "id": "healthcare.medical_technology",
+        "label": "medical technology",
+        "selectable": true
+      },
+      {
+        "aliases": [],
+        "id": "healthcare.patient_management_systems",
+        "label": "patient management systems",
+        "selectable": true
+      },
+      {
+        "aliases": [],
+        "id": "healthcare.telemedicine",
+        "label": "telemedicine",
+        "selectable": true
+      },
+      {
+        "aliases": [],
+        "id": "hospitality_and_tourism",
+        "label": "hospitality and tourism",
+        "selectable": true
+      },
+      {
+        "aliases": [],
+        "id": "hospitality_and_tourism.event_planning",
+        "label": "event planning",
+        "selectable": true
+      },
+      {
+        "aliases": [],
+        "id": "hospitality_and_tourism.food_and_beverage",
+        "label": "food and beverage",
+        "selectable": true
+      },
+      {
+        "aliases": [],
+        "id": "hospitality_and_tourism.hospitality_technology",
+        "label": "hospitality technology",
+        "selectable": true
+      },
+      {
+        "aliases": [],
+        "id": "hospitality_and_tourism.hotel_management",
+        "label": "hotel management",
+        "selectable": true
+      },
+      {
+        "aliases": [],
+        "id": "hospitality_and_tourism.tourism_management",
+        "label": "tourism management",
+        "selectable": true
+      },
+      {
+        "aliases": [],
+        "id": "hospitality_and_tourism.travel_services",
+        "label": "travel services",
+        "selectable": true
+      },
+      {
+        "aliases": [],
+        "id": "human_resources",
+        "label": "human resources",
+        "selectable": true
+      },
+      {
+        "aliases": [],
+        "id": "human_resources.compensation_and_benefits",
+        "label": "compensation and benefits",
+        "selectable": true
+      },
+      {
+        "aliases": [],
+        "id": "human_resources.employee_relations",
+        "label": "employee relations",
+        "selectable": true
+      },
+      {
+        "aliases": [],
+        "id": "human_resources.hr_analytics",
+        "label": "hr analytics",
+        "selectable": true
+      },
+      {
+        "aliases": [],
+        "id": "human_resources.recruitment",
+        "label": "recruitment",
+        "selectable": true
+      },
+      {
+        "aliases": [],
+        "id": "human_resources.training_and_development",
+        "label": "training and development",
+        "selectable": true
+      },
+      {
+        "aliases": [],
+        "id": "industrial_manufacturing",
+        "label": "industrial manufacturing",
+        "selectable": true
+      },
+      {
+        "aliases": [],
+        "id": "industrial_manufacturing.automation",
+        "label": "automation",
+        "selectable": true
+      },
+      {
+        "aliases": [],
+        "id": "industrial_manufacturing.lean_manufacturing",
+        "label": "lean manufacturing",
+        "selectable": true
+      },
+      {
+        "aliases": [],
+        "id": "industrial_manufacturing.process_engineering",
+        "label": "process engineering",
+        "selectable": true
+      },
+      {
+        "aliases": [],
+        "id": "industrial_manufacturing.robotics",
+        "label": "robotics",
+        "selectable": true
+      },
+      {
+        "aliases": [],
+        "id": "industrial_manufacturing.supply_chain_management",
+        "label": "supply chain management",
+        "selectable": true
+      },
+      {
+        "aliases": [],
+        "id": "insurance",
+        "label": "insurance",
+        "selectable": true
+      },
+      {
+        "aliases": [],
+        "id": "insurance.actuarial_science",
+        "label": "actuarial science",
+        "selectable": true
+      },
+      {
+        "aliases": [],
+        "id": "insurance.claims_processing",
+        "label": "claims processing",
+        "selectable": true
+      },
+      {
+        "aliases": [],
+        "id": "insurance.insurance_sales",
+        "label": "insurance sales",
+        "selectable": true
+      },
+      {
+        "aliases": [],
+        "id": "insurance.insurtech",
+        "label": "insurtech",
+        "selectable": true
+      },
+      {
+        "aliases": [],
+        "id": "insurance.policy_management",
+        "label": "policy management",
+        "selectable": true
+      },
+      {
+        "aliases": [],
+        "id": "insurance.underwriting",
+        "label": "underwriting",
+        "selectable": true
+      },
+      {
+        "aliases": [],
+        "id": "legal",
+        "label": "legal",
+        "selectable": true
+      },
+      {
+        "aliases": [],
+        "id": "legal.contract_law",
+        "label": "contract law",
+        "selectable": true
+      },
+      {
+        "aliases": [],
+        "id": "legal.corporate_governance",
+        "label": "corporate governance",
+        "selectable": true
+      },
+      {
+        "aliases": [],
+        "id": "legal.intellectual_property",
+        "label": "intellectual property",
+        "selectable": true
+      },
+      {
+        "aliases": [],
+        "id": "legal.legal_research",
+        "label": "legal research",
+        "selectable": true
+      },
+      {
+        "aliases": [],
+        "id": "legal.litigation",
+        "label": "litigation",
+        "selectable": true
+      },
+      {
+        "aliases": [],
+        "id": "legal.regulatory_compliance",
+        "label": "regulatory compliance",
+        "selectable": true
+      },
+      {
+        "aliases": [],
+        "id": "life_science",
+        "label": "life science",
+        "selectable": true
+      },
+      {
+        "aliases": [],
+        "id": "life_science.bioinformatics",
+        "label": "bioinformatics",
+        "selectable": true
+      },
+      {
+        "aliases": [],
+        "id": "life_science.biotechnology",
+        "label": "biotechnology",
+        "selectable": true
+      },
+      {
+        "aliases": [],
+        "id": "life_science.genomics",
+        "label": "genomics",
+        "selectable": true
+      },
+      {
+        "aliases": [],
+        "id": "life_science.molecular_biology",
+        "label": "molecular biology",
+        "selectable": true
+      },
+      {
+        "aliases": [],
+        "id": "life_science.pharmaceutical_research",
+        "label": "pharmaceutical research",
+        "selectable": true
+      },
+      {
+        "aliases": [],
+        "id": "marketing_and_advertising",
+        "label": "marketing and advertising",
+        "selectable": true
+      },
+      {
+        "aliases": [],
+        "id": "marketing_and_advertising.advertising",
+        "label": "advertising",
+        "selectable": true
+      },
+      {
+        "aliases": [],
+        "id": "marketing_and_advertising.brand_management",
+        "label": "brand management",
+        "selectable": true
+      },
+      {
+        "aliases": [],
+        "id": "marketing_and_advertising.digital_marketing",
+        "label": "digital marketing",
+        "selectable": true
+      },
+      {
+        "aliases": [],
+        "id": "marketing_and_advertising.market_research",
+        "label": "market research",
+        "selectable": true
+      },
+      {
+        "aliases": [],
+        "id": "marketing_and_advertising.marketing_analytics",
+        "label": "marketing analytics",
+        "selectable": true
+      },
+      {
+        "aliases": [],
+        "id": "marketing_and_advertising.marketing_automation",
+        "label": "marketing automation",
+        "selectable": true
+      },
+      {
+        "aliases": [],
+        "id": "media_and_entertainment",
+        "label": "media and entertainment",
+        "selectable": true
+      },
+      {
+        "aliases": [],
+        "id": "media_and_entertainment.broadcasting",
+        "label": "broadcasting",
+        "selectable": true
+      },
+      {
+        "aliases": [],
+        "id": "media_and_entertainment.content_creation",
+        "label": "content creation",
+        "selectable": true
+      },
+      {
+        "aliases": [],
+        "id": "media_and_entertainment.digital_media",
+        "label": "digital media",
+        "selectable": true
+      },
+      {
+        "aliases": [],
+        "id": "media_and_entertainment.gaming",
+        "label": "gaming",
+        "selectable": true
+      },
+      {
+        "aliases": [],
+        "id": "media_and_entertainment.publishing",
+        "label": "publishing",
+        "selectable": true
+      },
+      {
+        "aliases": [],
+        "id": "media_and_entertainment.streaming_services",
+        "label": "streaming services",
+        "selectable": true
+      },
+      {
+        "aliases": [],
+        "id": "real_estate",
+        "label": "real estate",
+        "selectable": true
+      },
+      {
+        "aliases": [],
+        "id": "real_estate.construction",
+        "label": "construction",
+        "selectable": true
+      },
+      {
+        "aliases": [],
+        "id": "real_estate.facilities_management",
+        "label": "facilities management",
+        "selectable": true
+      },
+      {
+        "aliases": [],
+        "id": "real_estate.property_management",
+        "label": "property management",
+        "selectable": true
+      },
+      {
+        "aliases": [],
+        "id": "real_estate.proptech",
+        "label": "proptech",
+        "selectable": true
+      },
+      {
+        "aliases": [],
+        "id": "real_estate.real_estate_investment",
+        "label": "real estate investment",
+        "selectable": true
+      },
+      {
+        "aliases": [],
+        "id": "real_estate.urban_planning",
+        "label": "urban planning",
+        "selectable": true
+      },
+      {
+        "aliases": [],
+        "id": "research_and_development",
+        "label": "research and development",
+        "selectable": true
+      },
+      {
+        "aliases": [],
+        "id": "research_and_development.grant_management",
+        "label": "grant management",
+        "selectable": true
+      },
+      {
+        "aliases": [],
+        "id": "research_and_development.innovation_management",
+        "label": "innovation management",
+        "selectable": true
+      },
+      {
+        "aliases": [],
+        "id": "research_and_development.laboratory_management",
+        "label": "laboratory management",
+        "selectable": true
+      },
+      {
+        "aliases": [],
+        "id": "research_and_development.product_development",
+        "label": "product development",
+        "selectable": true
+      },
+      {
+        "aliases": [],
+        "id": "research_and_development.research_data_management",
+        "label": "research data management",
+        "selectable": true
+      },
+      {
+        "aliases": [],
+        "id": "research_and_development.scientific_research",
+        "label": "scientific research",
+        "selectable": true
+      },
+      {
+        "aliases": [],
+        "id": "retail_and_ecommerce",
+        "label": "retail and ecommerce",
+        "selectable": true
+      },
+      {
+        "aliases": [],
+        "id": "retail_and_ecommerce.customer_experience",
+        "label": "customer experience",
+        "selectable": true
+      },
+      {
+        "aliases": [],
+        "id": "retail_and_ecommerce.inventory_management",
+        "label": "inventory management",
+        "selectable": true
+      },
+      {
+        "aliases": [],
+        "id": "retail_and_ecommerce.online_retail",
+        "label": "online retail",
+        "selectable": true
+      },
+      {
+        "aliases": [],
+        "id": "retail_and_ecommerce.order_fulfillment",
+        "label": "order fulfillment",
+        "selectable": true
+      },
+      {
+        "aliases": [],
+        "id": "retail_and_ecommerce.point_of_sale",
+        "label": "point of sale",
+        "selectable": true
+      },
+      {
+        "aliases": [],
+        "id": "retail_and_ecommerce.retail_analytics",
+        "label": "retail analytics",
+        "selectable": true
+      },
+      {
+        "aliases": [],
+        "id": "social_services",
+        "label": "social services",
+        "selectable": true
+      },
+      {
+        "aliases": [],
+        "id": "social_services.case_management",
+        "label": "case management",
+        "selectable": true
+      },
+      {
+        "aliases": [],
+        "id": "social_services.child_and_family_services",
+        "label": "child and family services",
+        "selectable": true
+      },
+      {
+        "aliases": [],
+        "id": "social_services.community_outreach",
+        "label": "community outreach",
+        "selectable": true
+      },
+      {
+        "aliases": [],
+        "id": "social_services.disability_services",
+        "label": "disability services",
+        "selectable": true
+      },
+      {
+        "aliases": [],
+        "id": "social_services.housing_assistance",
+        "label": "housing assistance",
+        "selectable": true
+      },
+      {
+        "aliases": [],
+        "id": "social_services.mental_health_services",
+        "label": "mental health services",
+        "selectable": true
+      },
+      {
+        "aliases": [],
+        "id": "sports_and_fitness",
+        "label": "sports and fitness",
+        "selectable": true
+      },
+      {
+        "aliases": [],
+        "id": "sports_and_fitness.athletic_training",
+        "label": "athletic training",
+        "selectable": true
+      },
+      {
+        "aliases": [],
+        "id": "sports_and_fitness.fitness_and_wellness",
+        "label": "fitness and wellness",
+        "selectable": true
+      },
+      {
+        "aliases": [],
+        "id": "sports_and_fitness.sports_analytics",
+        "label": "sports analytics",
+        "selectable": true
+      },
+      {
+        "aliases": [],
+        "id": "sports_and_fitness.sports_management",
+        "label": "sports management",
+        "selectable": true
+      },
+      {
+        "aliases": [],
+        "id": "sports_and_fitness.sports_medicine",
+        "label": "sports medicine",
+        "selectable": true
+      },
+      {
+        "aliases": [],
+        "id": "sports_and_fitness.sports_technology",
+        "label": "sports technology",
+        "selectable": true
+      },
+      {
+        "aliases": [],
+        "id": "technology",
+        "label": "technology",
+        "selectable": true
+      },
+      {
+        "aliases": [],
+        "id": "technology.automation",
+        "label": "automation",
+        "selectable": true
+      },
+      {
+        "aliases": [],
+        "id": "technology.blockchain",
+        "label": "blockchain",
+        "selectable": true
+      },
+      {
+        "aliases": [],
+        "id": "technology.cloud_computing",
+        "label": "cloud computing",
+        "selectable": true
+      },
+      {
+        "aliases": [],
+        "id": "technology.communication_systems",
+        "label": "communication systems",
+        "selectable": true
+      },
+      {
+        "aliases": [],
+        "id": "technology.data_science",
+        "label": "data science",
+        "selectable": true
+      },
+      {
+        "aliases": [],
+        "id": "technology.information_technology",
+        "label": "information technology",
+        "selectable": true
+      },
+      {
+        "aliases": [],
+        "id": "technology.iot",
+        "label": "iot",
+        "selectable": true
+      },
+      {
+        "aliases": [],
+        "id": "technology.networking",
+        "label": "networking",
+        "selectable": true
+      },
+      {
+        "aliases": [],
+        "id": "technology.security",
+        "label": "security",
+        "selectable": true
+      },
+      {
+        "aliases": [],
+        "id": "technology.software_engineering",
+        "label": "software engineering",
+        "selectable": true
+      },
+      {
+        "aliases": [],
+        "id": "telecommunications",
+        "label": "telecommunications",
+        "selectable": true
+      },
+      {
+        "aliases": [],
+        "id": "telecommunications.internet_services",
+        "label": "internet services",
+        "selectable": true
+      },
+      {
+        "aliases": [],
+        "id": "telecommunications.iot_connectivity",
+        "label": "iot connectivity",
+        "selectable": true
+      },
+      {
+        "aliases": [],
+        "id": "telecommunications.network_infrastructure",
+        "label": "network infrastructure",
+        "selectable": true
+      },
+      {
+        "aliases": [],
+        "id": "telecommunications.telecom_operations",
+        "label": "telecom operations",
+        "selectable": true
+      },
+      {
+        "aliases": [],
+        "id": "telecommunications.voip_and_unified_communications",
+        "label": "voip and unified communications",
+        "selectable": true
+      },
+      {
+        "aliases": [],
+        "id": "telecommunications.wireless_communications",
+        "label": "wireless communications",
+        "selectable": true
+      },
+      {
+        "aliases": [],
+        "id": "transportation",
+        "label": "transportation",
+        "selectable": true
+      },
+      {
+        "aliases": [],
+        "id": "transportation.automotive",
+        "label": "automotive",
+        "selectable": true
+      },
+      {
+        "aliases": [],
+        "id": "transportation.autonomous_vehicles",
+        "label": "autonomous vehicles",
+        "selectable": true
+      },
+      {
+        "aliases": [],
+        "id": "transportation.freight",
+        "label": "freight",
+        "selectable": true
+      },
+      {
+        "aliases": [],
+        "id": "transportation.logistics",
+        "label": "logistics",
+        "selectable": true
+      },
+      {
+        "aliases": [],
+        "id": "transportation.public_transit",
+        "label": "public transit",
+        "selectable": true
+      },
+      {
+        "aliases": [],
+        "id": "transportation.supply_chain",
+        "label": "supply chain",
+        "selectable": true
+      },
+      {
+        "aliases": [],
+        "id": "trust_and_safety",
+        "label": "trust and safety",
+        "selectable": true
+      },
+      {
+        "aliases": [],
+        "id": "trust_and_safety.content_moderation",
+        "label": "content moderation",
+        "selectable": true
+      },
+      {
+        "aliases": [],
+        "id": "trust_and_safety.data_privacy",
+        "label": "data privacy",
+        "selectable": true
+      },
+      {
+        "aliases": [],
+        "id": "trust_and_safety.fraud_prevention",
+        "label": "fraud prevention",
+        "selectable": true
+      },
+      {
+        "aliases": [],
+        "id": "trust_and_safety.online_safety",
+        "label": "online safety",
+        "selectable": true
+      },
+      {
+        "aliases": [],
+        "id": "trust_and_safety.risk_management",
+        "label": "risk management",
+        "selectable": true
+      }
+    ],
+    "registrarDid": "did:oan:2Xr85:HmxwAudrBEA87hc6tv9JQx91cNfLqHwv",
+    "snapshotHash": "sha256:c8d3f2c2a918776be57a3b5b8419ce10918a91ed4610eb570276700ddf41b1e0"
+  }
+}

@@ -10,13 +10,15 @@
   "scripts": {
     "build": "tsc",
     "typecheck": "tsc --noEmit",
-    "test": "tsx --test tests/*.test.ts && node --test tests/*.test.mjs",
+    "test": "npm run build && tsx --test tests/*.test.ts && node --test tests/*.test.mjs",
     "start:a2a": "tsx src/agents/a2a.ts",
     "start:mcp": "tsx src/agents/mcp.ts",
     "lab": "node scripts/lab.mjs",
     "smoke:native": "tsx scripts/smoke-native.ts",
     "smoke:hermes-transport": "tsx scripts/smoke-hermes-transport.ts",
-    "server": "node scripts/server.mjs"
+    "server": "node scripts/server.mjs",
+    "integration": "npm run build && node scripts/run-integration.mjs",
+    "integration:native": "npm run build && node scripts/run-integration.mjs --native"
   },
   "dependencies": {
     "@a2a-js/sdk": "1.3.0",
