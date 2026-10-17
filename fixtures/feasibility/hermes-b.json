@@ -1,0 +1,316 @@
+{
+  "schemaVersion": 1,
+  "source": "https://www.openagenet.xyz/root/resources/did%3Aoan%3AHmxwA%3AjQqt4SN7P9uvqeDfnyWaj3ubVk3K8YHx",
+  "observedAt": "2026-10-17T14:48:07.774Z",
+  "trustAnchorMode": "pinned-root",
+  "package": {
+    "createdAt": "2026-10-17T09:11:39.274290505Z",
+    "didDocument": {
+      "@context": [
+        "https://www.w3.org/ns/did/v1",
+        "https://openagenet.xyz/did-oan-specs/v1",
+        "https://w3id.org/security/suites/ed25519-2020/v1"
+      ],
+      "assertionMethod": [
+        "did:oan:HmxwA:jQqt4SN7P9uvqeDfnyWaj3ubVk3K8YHx#key-1"
+      ],
+      "authentication": [
+        "did:oan:HmxwA:jQqt4SN7P9uvqeDfnyWaj3ubVk3K8YHx#key-1"
+      ],
+      "capabilityInvocation": [
+        "did:oan:HmxwA:jQqt4SN7P9uvqeDfnyWaj3ubVk3K8YHx#key-1"
+      ],
+      "controller": "did:oan:HmxwA:vckcig8Ns2ePMZYFFSSnhPLXhK2DYxK1",
+      "id": "did:oan:HmxwA:jQqt4SN7P9uvqeDfnyWaj3ubVk3K8YHx",
+      "oanMetadata": {
+        "authorizedDomains": [
+          "technology.communication_systems",
+          "technology.software_engineering"
+        ],
+        "capabilityTags": [
+          "agent_service",
+          "a2a",
+          "local-testing",
+          "test-lab",
+          "hermes"
+        ],
+        "controllerDid": "did:oan:HmxwA:vckcig8Ns2ePMZYFFSSnhPLXhK2DYxK1",
+        "implementationLinks": [
+          {
+            "relation": "source",
+            "targetDid": "did:oan:HmxwA:jQqt4SN7P9uvqeDfnyWaj3ubVk3K8YHx",
+            "targetService": "https://github.com/OpenAgenet/oan-agent-integration-lab",
+            "targetType": "agent_service"
+          },
+          {
+            "relation": "repository",
+            "targetDid": "did:oan:HmxwA:jQqt4SN7P9uvqeDfnyWaj3ubVk3K8YHx",
+            "targetService": "https://github.com/OpenAgenet/oan-agent-integration-lab",
+            "targetType": "agent_service"
+          }
+        ],
+        "packageInfo": {
+          "version": "0.1.0.2",
+          "versionScheme": "upstream"
+        },
+        "protocolBindings": [
+          {
+            "id": "did:oan:HmxwA:jQqt4SN7P9uvqeDfnyWaj3ubVk3K8YHx#binding-primary",
+            "protocol": "a2a",
+            "serviceRef": "#service",
+            "sourceFormat": "OpenAgenet OAN Agent Integration Lab resource description"
+          }
+        ],
+        "publisherDid": "did:oan:HmxwA:vckcig8Ns2ePMZYFFSSnhPLXhK2DYxK1",
+        "resourceDescription": {
+          "capabilityDescription": "This Hermes instance runs the upstream A2A adapter pinned to commit 8259f4ad805f23fc15e1138aded1530ea28da64c. Its external wire protocol is A2A. Transport-test mode substitutes a deterministic response handler without a language model; this does not certify full model-backed Hermes gateway behavior. No unobserved A2A wire version is asserted. OAN identity integration is planned; native requests are not yet authenticated using OAN.",
+          "capabilityTags": [
+            "agent_service",
+            "a2a",
+            "local-testing",
+            "test-lab",
+            "hermes"
+          ],
+          "description": "OAN Integration Lab Hermes Agent B is a same-host integration-test resource in the private OAN Agent Integration Lab. Its callable service endpoint is http://127.0.0.1:4302/. The address 127.0.0.1 refers to the caller's own machine; a matching lab instance must run on that machine before calls can succeed. This Hermes instance runs the upstream A2A adapter pinned to commit 8259f4ad805f23fc15e1138aded1530ea28da64c. Its external wire protocol is A2A. Transport-test mode substitutes a deterministic response handler without a language model; this does not certify full model-backed Hermes gateway behavior. No unobserved A2A wire version is asserted. The lab implementation version remains 0.1.0; OAN package version 0.1.0.2 identifies only a registration-metadata revision. This resource has its own DID and signing key. Its separate controller authorizes registration and DID document updates, and does not replace the resource key for peer communication. Registration and Discovery provide reusable identity records. The native protocol service does not yet enforce OAN mutual authentication or signed business requests. Runtime, Sidecar, Gateway and Skill integrations require additional implementation and tests before any L1 or L2 claim. The private repository is a source reference, not an interface schema, downloadable package or public remote service. Availability of this identity record does not establish that the local process is currently running. Standard protocol messages are the current service inputs and deterministic protocol responses are its outputs.",
+          "inputSchema": {
+            "description": "A2A protocol messages; transport fixtures return deterministic text responses."
+          },
+          "name": "OAN Integration Lab Hermes Agent B",
+          "outputSchema": {
+            "description": "A2A task, message, artifact or event responses according to the native implementation."
+          },
+          "useCaseExamples": [
+            "Same-host native protocol interoperability testing",
+            "Reusing registered identities during OAN component development",
+            "Future OAN mutual-authentication and request-binding integration tests"
+          ],
+          "version": "0.1.0"
+        },
+        "resourceType": "agent_service",
+        "subjectType": "agent_service"
+      },
+      "proof": {
+        "created": "2026-10-17T09:11:38Z",
+        "proofPurpose": "assertionMethod",
+        "proofValue": "z67nWjbJCs5wijKK7ZPNqCbftLBHbRYndaKZ7sSeSSs3bT6CoZhFNtrv575DvGr2g1MXJxAFfx6MbP2NTom1tiGBQ",
+        "type": "Ed25519Signature2020",
+        "verificationMethod": "did:oan:HmxwA:jQqt4SN7P9uvqeDfnyWaj3ubVk3K8YHx#key-1"
+      },
+      "service": [
+        {
+          "id": "did:oan:HmxwA:jQqt4SN7P9uvqeDfnyWaj3ubVk3K8YHx#service",
+          "protocol": "a2a",
+          "serviceEndpoint": "http://127.0.0.1:4302/",
+          "type": "OANAgentService",
+          "version": "0.1.0"
+        }
+      ],
+      "verificationMethod": [
+        {
+          "controller": "did:oan:HmxwA:jQqt4SN7P9uvqeDfnyWaj3ubVk3K8YHx",
+          "id": "did:oan:HmxwA:jQqt4SN7P9uvqeDfnyWaj3ubVk3K8YHx#key-1",
+          "publicKeyJwk": {
+            "crv": "Ed25519",
+            "kty": "OKP",
+            "x": "g0DjqrkpqvBXoTSAiIOij6yiz-5CO5oNKNNRLB7wICQ"
+          },
+          "type": "Ed25519VerificationKey2020"
+        }
+      ]
+    },
+    "didDocumentHash": "sha256:707cbbd09b3c0991a9a7248ea6e677650d5de6f50080bb7fe84d70cca5339b97",
+    "didDocumentRaw": {
+      "@context": [
+        "https://www.w3.org/ns/did/v1",
+        "https://openagenet.xyz/did-oan-specs/v1",
+        "https://w3id.org/security/suites/ed25519-2020/v1"
+      ],
+      "assertionMethod": [
+        "did:oan:HmxwA:jQqt4SN7P9uvqeDfnyWaj3ubVk3K8YHx#key-1"
+      ],
+      "authentication": [
+        "did:oan:HmxwA:jQqt4SN7P9uvqeDfnyWaj3ubVk3K8YHx#key-1"
+      ],
+      "capabilityInvocation": [
+        "did:oan:HmxwA:jQqt4SN7P9uvqeDfnyWaj3ubVk3K8YHx#key-1"
+      ],
+      "controller": "did:oan:HmxwA:vckcig8Ns2ePMZYFFSSnhPLXhK2DYxK1",
+      "id": "did:oan:HmxwA:jQqt4SN7P9uvqeDfnyWaj3ubVk3K8YHx",
+      "oanMetadata": {
+        "authorizedDomains": [
+          "technology.communication_systems",
+          "technology.software_engineering"
+        ],
+        "capabilityTags": [
+          "agent_service",
+          "a2a",
+          "local-testing",
+          "test-lab",
+          "hermes"
+        ],
+        "controllerDid": "did:oan:HmxwA:vckcig8Ns2ePMZYFFSSnhPLXhK2DYxK1",
+        "implementationLinks": [
+          {
+            "relation": "source",
+            "targetDid": "did:oan:HmxwA:jQqt4SN7P9uvqeDfnyWaj3ubVk3K8YHx",
+            "targetService": "https://github.com/OpenAgenet/oan-agent-integration-lab",
+            "targetType": "agent_service"
+          },
+          {
+            "relation": "repository",
+            "targetDid": "did:oan:HmxwA:jQqt4SN7P9uvqeDfnyWaj3ubVk3K8YHx",
+            "targetService": "https://github.com/OpenAgenet/oan-agent-integration-lab",
+            "targetType": "agent_service"
+          }
+        ],
+        "packageInfo": {
+          "version": "0.1.0.2",
+          "versionScheme": "upstream"
+        },
+        "protocolBindings": [
+          {
+            "id": "did:oan:HmxwA:jQqt4SN7P9uvqeDfnyWaj3ubVk3K8YHx#binding-primary",
+            "protocol": "a2a",
+            "serviceRef": "#service",
+            "sourceFormat": "OpenAgenet OAN Agent Integration Lab resource description"
+          }
+        ],
+        "publisherDid": "did:oan:HmxwA:vckcig8Ns2ePMZYFFSSnhPLXhK2DYxK1",
+        "resourceDescription": {
+          "capabilityDescription": "This Hermes instance runs the upstream A2A adapter pinned to commit 8259f4ad805f23fc15e1138aded1530ea28da64c. Its external wire protocol is A2A. Transport-test mode substitutes a deterministic response handler without a language model; this does not certify full model-backed Hermes gateway behavior. No unobserved A2A wire version is asserted. OAN identity integration is planned; native requests are not yet authenticated using OAN.",
+          "capabilityTags": [
+            "agent_service",
+            "a2a",
+            "local-testing",
+            "test-lab",
+            "hermes"
+          ],
+          "description": "OAN Integration Lab Hermes Agent B is a same-host integration-test resource in the private OAN Agent Integration Lab. Its callable service endpoint is http://127.0.0.1:4302/. The address 127.0.0.1 refers to the caller's own machine; a matching lab instance must run on that machine before calls can succeed. This Hermes instance runs the upstream A2A adapter pinned to commit 8259f4ad805f23fc15e1138aded1530ea28da64c. Its external wire protocol is A2A. Transport-test mode substitutes a deterministic response handler without a language model; this does not certify full model-backed Hermes gateway behavior. No unobserved A2A wire version is asserted. The lab implementation version remains 0.1.0; OAN package version 0.1.0.2 identifies only a registration-metadata revision. This resource has its own DID and signing key. Its separate controller authorizes registration and DID document updates, and does not replace the resource key for peer communication. Registration and Discovery provide reusable identity records. The native protocol service does not yet enforce OAN mutual authentication or signed business requests. Runtime, Sidecar, Gateway and Skill integrations require additional implementation and tests before any L1 or L2 claim. The private repository is a source reference, not an interface schema, downloadable package or public remote service. Availability of this identity record does not establish that the local process is currently running. Standard protocol messages are the current service inputs and deterministic protocol responses are its outputs.",
+          "inputSchema": {
+            "description": "A2A protocol messages; transport fixtures return deterministic text responses."
+          },
+          "name": "OAN Integration Lab Hermes Agent B",
+          "outputSchema": {
+            "description": "A2A task, message, artifact or event responses according to the native implementation."
+          },
+          "useCaseExamples": [
+            "Same-host native protocol interoperability testing",
+            "Reusing registered identities during OAN component development",
+            "Future OAN mutual-authentication and request-binding integration tests"
+          ],
+          "version": "0.1.0"
+        },
+        "resourceType": "agent_service",
+        "subjectType": "agent_service"
+      },
+      "proof": {
+        "created": "2026-10-17T09:11:38Z",
+        "proofPurpose": "assertionMethod",
+        "proofValue": "z67nWjbJCs5wijKK7ZPNqCbftLBHbRYndaKZ7sSeSSs3bT6CoZhFNtrv575DvGr2g1MXJxAFfx6MbP2NTom1tiGBQ",
+        "type": "Ed25519Signature2020",
+        "verificationMethod": "did:oan:HmxwA:jQqt4SN7P9uvqeDfnyWaj3ubVk3K8YHx#key-1"
+      },
+      "service": [
+        {
+          "id": "did:oan:HmxwA:jQqt4SN7P9uvqeDfnyWaj3ubVk3K8YHx#service",
+          "protocol": "a2a",
+          "serviceEndpoint": "http://127.0.0.1:4302/",
+          "type": "OANAgentService",
+          "version": "0.1.0"
+        }
+      ],
+      "verificationMethod": [
+        {
+          "controller": "did:oan:HmxwA:jQqt4SN7P9uvqeDfnyWaj3ubVk3K8YHx",
+          "id": "did:oan:HmxwA:jQqt4SN7P9uvqeDfnyWaj3ubVk3K8YHx#key-1",
+          "publicKeyJwk": {
+            "crv": "Ed25519",
+            "kty": "OKP",
+            "x": "g0DjqrkpqvBXoTSAiIOij6yiz-5CO5oNKNNRLB7wICQ"
+          },
+          "type": "Ed25519VerificationKey2020"
+        }
+      ]
+    },
+    "hashAlgorithm": "sha256",
+    "metadata": {
+      "authorizedDomains": [
+        "technology.communication_systems",
+        "technology.software_engineering"
+      ],
+      "capabilityTags": [
+        "agent_service",
+        "a2a",
+        "local-testing",
+        "test-lab",
+        "hermes"
+      ],
+      "description": "OAN Integration Lab Hermes Agent B is a same-host integration-test resource in the private OAN Agent Integration Lab. Its callable service endpoint is http://127.0.0.1:4302/. The address 127.0.0.1 refers to the caller's own machine; a matching lab instance must run on that machine before calls can succeed. This Hermes instance runs the upstream A2A adapter pinned to commit 8259f4ad805f23fc15e1138aded1530ea28da64c. Its external wire protocol is A2A. Transport-test mode substitutes a deterministic response handler without a language model; this does not certify full model-backed Hermes gateway behavior. No unobserved A2A wire version is asserted. The lab implementation version remains 0.1.0; OAN package version 0.1.0.2 identifies only a registration-metadata revision. This resource has its own DID and signing key. Its separate controller authorizes registration and DID document updates, and does not replace the resource key for peer communication. Registration and Discovery provide reusable identity records. The native protocol service does not yet enforce OAN mutual authentication or signed business requests. Runtime, Sidecar, Gateway and Skill integrations require additional implementation and tests before any L1 or L2 claim. The private repository is a source reference, not an interface schema, downloadable package or public remote service. Availability of this identity record does not establish that the local process is currently running. Standard protocol messages are the current service inputs and deterministic protocol responses are its outputs.",
+      "hashAlgorithm": "sha256",
+      "lifecycleState": "active",
+      "metadataHash": "sha256:5c426b73e814f1c0aced593103e55bf6c39e2020438f68c20ac01107646dac7a",
+      "name": "OAN Integration Lab Hermes Agent B",
+      "packageHash": "sha256:4a1321cc179eef56a82412048628fa230d9e52ab0f6d06835d2286946486117e",
+      "packageVersion": "0.1.0.2",
+      "protocolBindings": [
+        {
+          "id": "did:oan:HmxwA:jQqt4SN7P9uvqeDfnyWaj3ubVk3K8YHx#binding-primary",
+          "protocol": "a2a",
+          "serviceRef": "#service",
+          "sourceFormat": "OpenAgenet OAN Agent Integration Lab resource description"
+        }
+      ],
+      "publisherDid": "did:oan:HmxwA:vckcig8Ns2ePMZYFFSSnhPLXhK2DYxK1",
+      "resourceDid": "did:oan:HmxwA:jQqt4SN7P9uvqeDfnyWaj3ubVk3K8YHx",
+      "resourceType": "agent_service",
+      "services": [
+        {
+          "id": "did:oan:HmxwA:jQqt4SN7P9uvqeDfnyWaj3ubVk3K8YHx#service",
+          "protocol": "a2a",
+          "serviceEndpoint": "http://127.0.0.1:4302/",
+          "type": "OANAgentService",
+          "version": "0.1.0"
+        }
+      ],
+      "subjectDid": "did:oan:HmxwA:jQqt4SN7P9uvqeDfnyWaj3ubVk3K8YHx",
+      "subjectType": "agent_service",
+      "updatedAt": "2026-10-17T09:11:38.641Z"
+    },
+    "metadataHash": "sha256:5c426b73e814f1c0aced593103e55bf6c39e2020438f68c20ac01107646dac7a",
+    "packageHash": "sha256:4a1321cc179eef56a82412048628fa230d9e52ab0f6d06835d2286946486117e",
+    "packageVersion": "0.1.0.2",
+    "resourceDid": "did:oan:HmxwA:jQqt4SN7P9uvqeDfnyWaj3ubVk3K8YHx",
+    "resourceType": "agent_service",
+    "rootProof": {
+      "bulletinEventHash": null,
+      "cryptoSuite": "ed25519-sha256",
+      "hashAlgorithm": "SHA-256",
+      "packageClaims": {
+        "authorizedDomains": [
+          "technology.communication_systems",
+          "technology.software_engineering"
+        ],
+        "didDocumentHash": "sha256:707cbbd09b3c0991a9a7248ea6e677650d5de6f50080bb7fe84d70cca5339b97",
+        "hashAlgorithm": "sha256",
+        "lifecycleState": "active",
+        "metadataHash": "sha256:5c426b73e814f1c0aced593103e55bf6c39e2020438f68c20ac01107646dac7a",
+        "packageHash": "sha256:4a1321cc179eef56a82412048628fa230d9e52ab0f6d06835d2286946486117e",
+        "resourceDid": "did:oan:HmxwA:jQqt4SN7P9uvqeDfnyWaj3ubVk3K8YHx",
+        "resourceType": "agent_service",
+        "version": "0.1.0.2"
+      },
+      "proof": {
+        "created": "2026-10-17T09:11:39.274248554Z",
+        "creator": "did:oan:RtAAn:2Xr85ZCniRMWQ1FzsB752VU5L38WcBic#key-1",
+        "cryptoSuite": "ed25519-sha256",
+        "hashAlgorithm": "sha256",
+        "proofPurpose": "assertionMethod",
+        "proofValue": "z5zBpQoFGiZc1RS9bMnStRwQvNwLVVDKw56PuaLeneY8PZpA78iuV94wwer13NhtPY51iXnTMZ5dLBwLBvDUoNvmP",
+        "type": "Ed25519Signature2020",
+        "verificationMethod": "did:oan:RtAAn:2Xr85ZCniRMWQ1FzsB752VU5L38WcBic#key-1"
+      },
+      "rootDid": "did:oan:RtAAn:2Xr85ZCniRMWQ1FzsB752VU5L38WcBic",
+      "signature": null
+    }
+  }
+}

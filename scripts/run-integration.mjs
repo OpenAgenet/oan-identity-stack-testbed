@@ -8,7 +8,9 @@ import { runTopology } from '../dist/src/integration/runner.js';
 const root = fileURLToPath(new URL('../', import.meta.url));
 process.chdir(root);
 // Bound test driver hangs and terminate the local process tree with the server cgroup.
-const deadline = setTimeout(() => { console.error('integration_deadline_exceeded'); process.exit(124); }, 60000);
+const timeoutMs=Number(process.env.OAN_LAB_TIMEOUT_MS??60000);
+if(!Number.isFinite(timeoutMs) || timeoutMs<1000 || timeoutMs>600000)throw new Error('invalid_test_deadline');
+const deadline = setTimeout(() => { console.error('integration_deadline_exceeded'); process.exit(124); }, timeoutMs);
 deadline.unref();
 const manifest = JSON.parse(await readFile(resolve(root, process.env.OAN_LAB_TOPOLOGIES ?? 'config/topologies.json'), 'utf8'));
 if (manifest.schemaVersion !== 1 || !Array.isArray(manifest.topologies)) throw new Error('Invalid topology manifest');

@@ -7,7 +7,7 @@ import express from 'express';
 import { randomUUID } from 'node:crypto';
 import { pathToFileURL } from 'node:url';
 import { A2A_PROTOCOL_VERSION, AGENT_CARD_PATH, TaskState, type AgentCard } from '@a2a-js/sdk';
-import { AgentEvent, DefaultRequestHandler, InMemoryTaskStore, type AgentExecutor, type RequestContext, type ExecutionEventBus } from '@a2a-js/sdk/server';
+import { AgentEvent, DefaultRequestHandler, InMemoryTaskStore, type AgentExecutor, type RequestContext, type ExecutionEventBus, type A2ARequestHandler } from '@a2a-js/sdk/server';
 import { agentCardHandler, jsonRpcHandler, UserBuilder } from '@a2a-js/sdk/server/express';
 import { recordExecution } from '../shared/ledger.js';
 
@@ -34,7 +34,10 @@ class Executor implements AgentExecutor {
     } finally { this.cancelled.delete(taskId); }
   }
 }
-export function createA2aApp(options: { instance: string; publicUrl: string; ledger: string }) {
+export function createA2aApp(options: { instance: string; publicUrl: string; ledger: string;
+  /** Trusted lab injection only; the production security logic lives in Runtime. */
+  protectHandler?: (handler:A2ARequestHandler)=>A2ARequestHandler;
+}) {
   const card: AgentCard = {
     name: options.instance, description: 'OAN lab native A2A baseline; no OAN authentication yet', version: '0.1.0', provider: undefined,
     supportedInterfaces: [{ url: options.publicUrl, protocolBinding: 'JSONRPC', protocolVersion: A2A_PROTOCOL_VERSION, tenant: '' }],
@@ -43,7 +46,8 @@ export function createA2aApp(options: { instance: string; publicUrl: string; led
     skills: [{ id: 'baseline', name: 'Echo and ledger', description: 'Echo text; record:<value> appends to the isolated lab ledger; slow permits cancellation.', tags: ['lab'], examples: ['hello', 'record:test', 'slow'], inputModes: ['text/plain'], outputModes: ['text/plain'], securityRequirements: [] }],
     signatures: [], documentationUrl: '',
   };
-  const handler = new DefaultRequestHandler(card, new InMemoryTaskStore(), new Executor(options.instance, options.ledger));
+  const native = new DefaultRequestHandler(card, new InMemoryTaskStore(), new Executor(options.instance, options.ledger));
+  const handler=options.protectHandler?options.protectHandler(native):native;
   const app = express();
   app.get('/healthz', (_req, res) => res.json({ ok: true, instance: options.instance, protocol: A2A_PROTOCOL_VERSION, oan: false }));
   app.use('/' + AGENT_CARD_PATH, agentCardHandler({ agentCardProvider: handler }));

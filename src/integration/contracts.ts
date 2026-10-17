@@ -37,6 +37,9 @@ export interface Observation {
 }
 export interface Adapter {
   contractVersion: 1;
+  /** Reviewed driver installs component boundary directly into its native fixture.
+   * Runner must not also start an unprotected business endpoint for this topology. */
+  ownsFixture?: true;
   /** Read actual component capabilities; do not return planned capabilities. */
   capabilities(): Promise<{ levels: Level[]; faults: Fault[]; components: Array<{ name: string; version: string }> }>;
   /** Configure real components; backend is intentionally unprotected, adapter must isolate it for L2. */

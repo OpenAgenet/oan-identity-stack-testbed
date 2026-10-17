@@ -66,7 +66,7 @@ export async function runTopology(topology: Topology, output = '.state/integrati
       if (faultsForTopology(topology).some(fault => !capabilities.faults.includes(fault))) { report.reason = 'required_negative_cases_unavailable'; return report; }
     }
     if (topology.protocol === 'hermes-a2a' && !adapter) { report.reason = 'hermes_requires_execution_adapter'; return report; }
-    if (topology.protocol !== 'hermes-a2a') closeFixture = await openFixture(context);
+    if (topology.protocol !== 'hermes-a2a' && !adapter?.ownsFixture) closeFixture = await openFixture(context);
     if (adapter) await adapter.setup(context);
     const value = `${runId}:positive`;
     if (!adapter) await nativeRecord(context,value);
