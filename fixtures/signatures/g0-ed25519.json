@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "profile": "oan-message-v1",
+  "algorithm": "EdDSA",
+  "curve": "Ed25519",
+  "hash": "sha256",
+  "message": "oan-g0-signature-vector-v1\\n",
+  "publicKeyJwk": {
+    "kty": "OKP",
+    "crv": "Ed25519",
+    "x": "11qYAYKxCrfVS_7TyWQHOg7hcvPapiMlrwIaaPcHURo"
+  },
+  "signatureBase64url": "hqHVJ-04wiDbp2QqN16KWqTS6_gb6cehryCAVX6Q0gpZWciMjBv5kF2ebdEb5DKlkqBOZEa7xeqr7mJnKl_gBg"
+}

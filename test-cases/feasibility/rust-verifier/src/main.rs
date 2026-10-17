@@ -50,6 +50,14 @@ fn independent_verify(v: &Value) -> Result<(), Box<dyn std::error::Error>> {
     }
     Ok(())
 }
+fn verify_public_vector(v: &Value) -> Result<(), Box<dyn std::error::Error>> {
+    let vector = &v["vector"];
+    if vector["profile"] != "oan-message-v1" || vector["algorithm"] != "EdDSA" || vector["curve"] != "Ed25519" || vector["hash"] != "sha256" { return Err("vector profile".into()); }
+    let key_bytes: [u8; 32] = URL_SAFE_NO_PAD.decode(vector["publicKeyJwk"]["x"].as_str().ok_or("vector key")?)?.try_into().map_err(|_| "vector key length")?;
+    let signature = Signature::from_slice(&URL_SAFE_NO_PAD.decode(vector["signatureBase64url"].as_str().ok_or("vector signature")?)?)?;
+    VerifyingKey::from_bytes(&key_bytes)?.verify_strict(vector["message"].as_str().ok_or("vector message")?.as_bytes(), &signature)?;
+    Ok(())
+}
 #[cfg(windows)]
 fn connect(endpoint: &str) -> std::io::Result<std::fs::File> {
     std::fs::OpenOptions::new()
@@ -66,6 +74,10 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     let mut text = String::new();
     std::io::stdin().read_to_string(&mut text)?;
     let input: Value = serde_json::from_str(&text)?;
+    if input.get("vector").is_some() {
+        println!("{}", json!({"vectorValid": verify_public_vector(&input).is_ok()}));
+        return Ok(());
+    }
     let mut output = json!({"independentValid":independent_verify(&input).is_ok()});
     if let Some(endpoint) = input["endpoint"].as_str() {
         let mut socket = connect(endpoint)?;

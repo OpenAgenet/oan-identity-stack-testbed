@@ -4,6 +4,8 @@
 import { readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { createPublicKey, verify as verifySignature } from 'node:crypto';
+import { spawn } from 'node:child_process';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const load = async file => JSON.parse(await readFile(resolve(root, file), 'utf8'));
@@ -12,6 +14,26 @@ const [profiles, codes, trace, requirements, identities] = await Promise.all([
   load('config/identity-profiles.json'), load('test-cases/error-codes.json'), load('test-cases/traceability.json'),
   load('test-cases/requirements.json'), load('config/oan-identities.json'),
 ]);
+const vector = await load('fixtures/signatures/g0-ed25519.json');
+const vectorKey = createPublicKey({ key: vector.publicKeyJwk, format: 'jwk' });
+const vectorBytes = Buffer.from(vector.message, 'utf8');
+const vectorSignature = Buffer.from(vector.signatureBase64url, 'base64url');
+if (vector.profile !== 'oan-message-v1' || vector.algorithm !== 'EdDSA' || vector.curve !== 'Ed25519' || vector.hash !== 'sha256' ||
+    !verifySignature(null, vectorBytes, vectorKey, vectorSignature)) errors.push('vector:node-verification-failed');
+const rust = await new Promise(resolveResult => {
+  const child = spawn('cargo', ['run', '--quiet', '--manifest-path', 'test-cases/feasibility/rust-verifier/Cargo.toml'], { cwd: root });
+  let stdout = '', stderr = '';
+  child.stdout.on('data', chunk => { stdout += chunk; });
+  child.stderr.on('data', chunk => { stderr += chunk; });
+  child.on('error', error => resolveResult({ error: String(error), stdout, stderr }));
+  child.on('close', status => resolveResult({ status, stdout, stderr }));
+  child.stdin.end(JSON.stringify({ vector }) + '\n');
+});
+if (rust.error || rust.status !== 0) errors.push(`vector:rust-process-failed:${rust.error ?? rust.stderr.trim()}`);
+else {
+  try { if (JSON.parse(rust.stdout.trim()).vectorValid !== true) errors.push('vector:rust-verification-failed'); }
+  catch { errors.push('vector:rust-output-invalid'); }
+}
 if (profiles.schemaVersion !== 1 || profiles.status !== 'frozen-for-g0') errors.push('profiles:not-frozen');
 if (profiles.algorithm.signature !== 'EdDSA' || profiles.algorithm.curve !== 'Ed25519' || profiles.algorithm.hash !== 'sha256') errors.push('profiles:algorithm-mismatch');
 if (profiles.profiles['oan-session-v1'].finalConfirmationRequired !== true) errors.push('profiles:final-confirmation-not-required');
