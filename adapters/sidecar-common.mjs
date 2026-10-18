@@ -139,7 +139,10 @@ export async function createSidecarAdapter(protocol, options = {}) {
       }
       if (hermes) {
         const result = await invokeHermes({ action: isA2a ? 'a2a' : 'mcp', url: `http://127.0.0.1:${ingressPort}${isA2a ? '/' : '/mcp'}`, callerDid, resourceDid, requestId, value: input.value, fault: input.fault });
-        if (input.fault !== 'none') return { outcome: 'rejected', trustedResult: false, errorCode: result.errorCode || 'hermes_component_rejected', evidenceRefs: ['hermes:native-outbound', 'runtime:verified-envelope'] };
+        if (input.fault !== 'none') {
+          if (result.ok) throw new Error('hermes_fault_accepted');
+          return { outcome: 'rejected', trustedResult: false, errorCode: result.errorCode || 'hermes_component_rejected', evidenceRefs: ['hermes:native-outbound', 'runtime:verified-envelope'] };
+        }
         if (!result.ok) throw new Error(result.errorCode || 'hermes_oan_call_failed');
         return { outcome: 'accepted', trustedResult: true, evidenceRefs: ['hermes:native-outbound', 'runtime:ipc-authenticated', 'sidecar:ingress-protected', 'backend:credential-bound'], verification: { localDid: callerDid, peerDid: resourceDid, registrationTrust: 'verified', mutual: true, confirmations: { caller: 'confirmed', resource: 'confirmed' }, requestBound: true, responseBound: true, authorized: true, replayChecked: true } };
       }
