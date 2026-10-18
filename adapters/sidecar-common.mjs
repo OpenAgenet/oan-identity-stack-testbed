@@ -71,7 +71,7 @@ function mcpCall(value) { return JSON.stringify({ jsonrpc: '2.0', id: randomUUID
 function mcpSlow(milliseconds = 1000) { return JSON.stringify({ jsonrpc: '2.0', id: randomUUID(), method: 'tools/call', params: { name: 'slow', arguments: { milliseconds } } }); }
 
 export async function createSidecarAdapter(protocol, options = {}) {
-  let context, backend, sidecar, runtimeServer, socketPath, ingressPort, backendPort, backendToken, runtimeToken, callerDid, resourceDid, runtimeFilePath, cfgPath, seen = new Set();
+  let context, backend, sidecar, runtimeServer, socketPath, ingressPort, backendPort, backendToken, runtimeToken, callerDid, resourceDid, resourceIdentity, runtimeFilePath, cfgPath, seen = new Set();
   let ledger;
   async function debug(name, value) {
     if (!context?.directory) return;
@@ -102,6 +102,7 @@ export async function createSidecarAdapter(protocol, options = {}) {
       if (process.platform === 'win32') throw new Error('unix_runtime_ipc_required');
       if (!existsSync(sidecarBin) || !existsSync(runtimeIpc)) throw new Error('g5_component_binary_missing');
       context = c; ledger = c.ledger; callerDid = c.topology.actors.caller.did; resourceDid = c.topology.actors.resource.did;
+      resourceIdentity = JSON.parse(await readFile(resolve(labRoot, c.topology.actors.resource.identityRef), 'utf8'));
       await debug('setup', { protocol, runId: c.runId });
       backendPort = portFor(c.runId, 'backend-' + protocol); ingressPort = portFor(c.runId, 'ingress-' + protocol);
       // Linux AF_UNIX paths are limited to roughly 108 bytes. The report
@@ -115,11 +116,12 @@ export async function createSidecarAdapter(protocol, options = {}) {
       await waitTcp(backendPort);
       const health = await httpProbe(backendPort, '/healthz');
       await debug('backend-health', { status: health.status, body: (await health.text()).slice(0, 1024) });
-      const ipcSource = `import { createAuthenticatedRuntimeIpc } from ${JSON.stringify(runtimeIpc)}; const token=${JSON.stringify(runtimeToken)}, callerId='${callerDid}', tenantId='g5-lab'; const resource=${JSON.stringify(resourceDid)}; const server=createAuthenticatedRuntimeIpc({token,callerId,tenantId,verify: async input=>{ const e=input.envelope; if(!e || e.subjectDid!==${JSON.stringify(callerDid)} || e.audienceDid!==input.audience || e.requestId!==input.requestId || e.payloadDigest!==input.payloadDigest) throw new Error('message_binding_mismatch'); if(e.fault || e.operation==='forbidden') throw new Error('policy_denied'); if(input.callbackDid && input.callbackDid!==resource) throw new Error('callback_binding_mismatch'); const replay=input.requestId; if(globalThis.seen?.has(replay)) throw new Error('replay_detected'); globalThis.seen ??= new Set(); globalThis.seen.add(replay); return {subjectDid:${JSON.stringify(callerDid)},audienceDid:input.audience,requestId:input.requestId,payloadDigest:input.payloadDigest,callbackDid:input.callbackDid,callerId,tenantId}; }}); server.listen(${JSON.stringify(socketPath)});`;
+      const joseModule = resolve(labRoot, 'node_modules/jose/dist/webapi/index.js');
+      const ipcSource = `import { createAuthenticatedRuntimeIpc } from ${JSON.stringify(runtimeIpc)}; import { CompactSign, importJWK } from ${JSON.stringify(joseModule)}; const token=${JSON.stringify(runtimeToken)}, callerId=${JSON.stringify(callerDid)}, tenantId='g5-lab'; const resource=${JSON.stringify(resourceDid)}, resourceKey=${JSON.stringify(resourceIdentity.privateKeyJwk)}, resourceKid=${JSON.stringify(resourceIdentity.verificationMethodId)}; const server=createAuthenticatedRuntimeIpc({token,callerId,tenantId,verify: async input=>{ const e=input.envelope; if(!e || e.subjectDid!==${JSON.stringify(callerDid)} || e.audienceDid!==input.audience || e.requestId!==input.requestId || e.payloadDigest!==input.payloadDigest) throw new Error('message_binding_mismatch'); if(e.fault || e.operation==='forbidden') throw new Error('policy_denied'); if(input.callbackDid && input.callbackDid!==resource) throw new Error('callback_binding_mismatch'); const replay=input.requestId; if(globalThis.seen?.has(replay)) throw new Error('replay_detected'); globalThis.seen ??= new Set(); globalThis.seen.add(replay); return {subjectDid:${JSON.stringify(callerDid)},audienceDid:input.audience,requestId:input.requestId,payloadDigest:input.payloadDigest,callbackDid:input.callbackDid,callerId,tenantId}; }, sign: async intent=>{ const key=await importJWK(resourceKey,'EdDSA'); const envelope={...intent,senderDid:resource,verificationMethod:resourceKid}; const value=await new CompactSign(new TextEncoder().encode(JSON.stringify(envelope))).setProtectedHeader({alg:'EdDSA',kid:resourceKid,typ:'oan-sidecar-response+jws'}).sign(key); return {envelope,signature:{verificationMethod:resourceKid,value}}; }}); server.listen(${JSON.stringify(socketPath)});`;
       runtimeFilePath = join('/tmp', `oan-g5-${randomUUID().slice(0, 12)}.mjs`);
       await writeFile(runtimeFilePath, ipcSource, { encoding: 'utf8', mode: 0o600 });
       runtimeServer = spawnLogged(process.execPath, [runtimeFilePath], { logBase: join(c.directory, 'runtime') }); await waitUnix(socketPath);
-      const cfg = { resourceDid, backendUrl: `http://127.0.0.1:${backendPort}`, runtimeEndpoint: `unix:${socketPath}`, ingressBind: `127.0.0.1:${ingressPort}`, backendAuthToken: backendToken, runtimeBearer: runtimeToken, callerId: callerDid, tenantId: 'g5-lab', runtimeOwnerUid: process.getuid?.() ?? 0 };
+      const cfg = { resourceDid, backendUrl: `http://127.0.0.1:${backendPort}`, runtimeEndpoint: `unix:${socketPath}`, ingressBind: `127.0.0.1:${ingressPort}`, backendAuthToken: backendToken, runtimeBearer: runtimeToken, callerId: callerDid, tenantId: 'g5-lab', runtimeOwnerUid: process.getuid?.() ?? 0, responseSigning: hermes && !isA2a };
       cfgPath = join('/tmp', `oan-g5-${randomUUID().slice(0, 12)}.json`); await writeFile(cfgPath, JSON.stringify(cfg), { encoding: 'utf8', mode: 0o600 });
       sidecar = spawnLogged(sidecarBin, ['serve', cfgPath], { cwd: sidecarRoot, logBase: join(c.directory, 'sidecar') }); await waitTcp(ingressPort);
       await debug('ready', { backendPort, ingressPort, socketPath });
@@ -138,7 +140,7 @@ export async function createSidecarAdapter(protocol, options = {}) {
         return { outcome: 'rejected', trustedResult: false, errorCode: 'backend_auth_required', evidenceRefs: ['backend:credential-bound'] };
       }
       if (hermes) {
-        const result = await invokeHermes({ action: isA2a ? 'a2a' : 'mcp', url: `http://127.0.0.1:${ingressPort}${isA2a ? '/' : '/mcp'}`, callerDid, resourceDid, requestId, value: input.value, fault: input.fault });
+        const result = await invokeHermes({ action: isA2a ? 'a2a' : 'mcp', url: `http://127.0.0.1:${ingressPort}${isA2a ? '/' : '/mcp'}`, callerDid, resourceDid, resourcePublicJwk: resourceIdentity.publicKeyJwk, resourceVerificationMethodId: resourceIdentity.verificationMethodId, requestId, value: input.value, fault: input.fault });
         if (input.fault !== 'none') {
           if (result.ok) throw new Error('hermes_fault_accepted');
           return { outcome: 'rejected', trustedResult: false, errorCode: result.errorCode || 'hermes_component_rejected', evidenceRefs: ['hermes:native-outbound', 'runtime:verified-envelope'] };

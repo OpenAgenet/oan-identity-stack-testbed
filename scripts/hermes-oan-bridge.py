@@ -10,6 +10,41 @@ import os
 import sys
 import uuid
 
+
+def b64decode(value: str) -> bytes:
+    return base64.urlsafe_b64decode(value + "=" * (-len(value) % 4))
+
+
+def verify_response(request: dict, transport, response_body: bytes, status: int) -> None:
+    token = transport.last_response_envelope
+    if not token:
+        raise RuntimeError("response_envelope_missing")
+    signed = json.loads(b64decode(token))
+    envelope = signed.get("envelope", {})
+    if envelope.get("requestId") != request["requestId"] or envelope.get("audienceDid") != request["callerDid"]:
+        raise RuntimeError("response_binding_mismatch")
+    if envelope.get("targetResourceDid") != request["resourceDid"] or envelope.get("status") != status:
+        raise RuntimeError("response_binding_mismatch")
+    if envelope.get("senderDid") != request["resourceDid"] or signed.get("signature", {}).get("verificationMethod") != request.get("resourceVerificationMethodId"):
+        raise RuntimeError("response_signer_mismatch")
+    if envelope.get("payloadDigest") != digest(response_body):
+        raise RuntimeError("response_digest_mismatch")
+    parts = str(signed.get("signature", {}).get("value", "")).split(".")
+    if len(parts) != 3:
+        raise RuntimeError("response_signature_invalid")
+    protected, payload, signature = (b64decode(item) for item in parts)
+    if json.loads(payload) != envelope:
+        raise RuntimeError("response_signature_payload_mismatch")
+    try:
+        from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PublicKey
+        from cryptography.hazmat.primitives.serialization import Encoding, PublicFormat
+        x = b64decode(request["resourcePublicJwk"]["x"])
+        if len(x) != 32:
+            raise ValueError("bad_key")
+        Ed25519PublicKey.from_public_bytes(x).verify(signature, parts[0].encode() + b"." + parts[1].encode())
+    except Exception as exc:
+        raise RuntimeError("response_signature_invalid") from exc
+
 sys.path.insert(0, os.environ.get("OAN_HERMES_ROOT", ""))
 
 
@@ -79,6 +114,9 @@ async def mcp_call(request: dict) -> dict:
         def __init__(self, inner: httpx.AsyncBaseTransport):
             self.inner = inner
             self.last_business_request = None
+            self.last_response_envelope = None
+            self.last_response_body = None
+            self.last_response_status = None
 
         async def handle_async_request(self, req: httpx.Request) -> httpx.Response:
             body = await req.aread()
@@ -99,7 +137,14 @@ async def mcp_call(request: dict) -> dict:
             outgoing = httpx.Request(req.method, req.url, headers=headers, content=body)
             response = await self.inner.handle_async_request(outgoing)
             if is_business:
+                content = await response.aread()
                 self.last_business_request = (outgoing, body)
+                self.last_response_envelope = response.headers.get("x-oan-response-envelope")
+                if request.get("fault") == "tampered-response":
+                    content = content[:-1] + bytes([content[-1] ^ 1]) if content else b"x"
+                self.last_response_body = content
+                self.last_response_status = response.status_code
+                return httpx.Response(response.status_code, headers=response.headers, content=content, request=outgoing)
             return response
 
         async def aclose(self) -> None:
@@ -124,13 +169,15 @@ async def mcp_call(request: dict) -> dict:
             async with ClientSession(streams[0], streams[1]) as session:
                 await session.initialize()
                 result = await session.call_tool("record", {"value": str(request.get("value", ""))})
+                if transport.last_response_body is not None:
+                    verify_response(request, transport, transport.last_response_body, transport.last_response_status)
                 if getattr(result, "isError", getattr(result, "is_error", False)):
                     raise RuntimeError("mcp_transport_failed")
                 if request.get("fault") == "replay" and not await transport.replay_business():
                     return {"ok": True, "attempts": 2}
                 if request.get("fault") == "replay":
                     return {"ok": False, "errorCode": "replay_detected", "attempts": 2}
-                return {"ok": True, "attempts": 1}
+                return {"ok": True, "attempts": 1, "responseEnvelope": transport.last_response_envelope}
     finally:
         await client.aclose()
 
