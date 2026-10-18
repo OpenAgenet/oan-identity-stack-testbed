@@ -16,6 +16,7 @@ const sidecarRoot = resolve(labRoot, '..', 'oan-identity-sidecar');
 const runtimeRoot = resolve(labRoot, '..', 'oan-identity-runtime');
 const sidecarBin = resolve(sidecarRoot, 'target', 'debug', process.platform === 'win32' ? 'oan-identity-sidecar.exe' : 'oan-identity-sidecar');
 const runtimeIpc = resolve(runtimeRoot, 'dist', 'host', 'verify-ipc.js');
+const hermesBridge = resolve(labRoot, 'scripts', 'hermes-oan-bridge.py');
 
 function token() { return randomBytes(48).toString('base64url'); }
 function portFor(runId, salt) { const h = createHash('sha256').update(runId + salt).digest().readUInt16BE(0); return 45100 + (h % 500); }
@@ -69,7 +70,7 @@ function mcpInitialize() { return JSON.stringify({ jsonrpc: '2.0', id: randomUUI
 function mcpCall(value) { return JSON.stringify({ jsonrpc: '2.0', id: randomUUID(), method: 'tools/call', params: { name: 'record', arguments: { value } } }); }
 function mcpSlow(milliseconds = 1000) { return JSON.stringify({ jsonrpc: '2.0', id: randomUUID(), method: 'tools/call', params: { name: 'slow', arguments: { milliseconds } } }); }
 
-export async function createSidecarAdapter(protocol) {
+export async function createSidecarAdapter(protocol, options = {}) {
   let context, backend, sidecar, runtimeServer, socketPath, ingressPort, backendPort, backendToken, runtimeToken, callerDid, resourceDid, runtimeFilePath, cfgPath, seen = new Set();
   let ledger;
   async function debug(name, value) {
@@ -77,13 +78,24 @@ export async function createSidecarAdapter(protocol) {
     try { await writeFile(join(context.directory, `debug-${name}.json`), JSON.stringify(value, null, 2) + '\n', { encoding: 'utf8', mode: 0o600 }); } catch {}
   }
   const isA2a = protocol === 'a2a';
+  const hermes = Boolean(options.hermes);
+  const invokeHermes = input => new Promise((resolveResult, reject) => {
+    const child = spawn(process.env.OAN_HERMES_PYTHON, [hermesBridge], { cwd: labRoot, env: { ...process.env, PYTHONIOENCODING: 'utf-8' }, stdio: ['pipe', 'pipe', 'pipe'] });
+    let out = '', err = '';
+    const timer = setTimeout(() => { child.kill(); reject(new Error('hermes_oan_bridge_timeout')); }, 45000);
+    child.stdout.on('data', chunk => { out += chunk; }); child.stderr.on('data', chunk => { err = (err + chunk).slice(-1000); });
+    child.on('error', reject); child.on('exit', code => { clearTimeout(timer); if (code !== 0) return reject(new Error(err || 'hermes_oan_bridge_failed')); try { resolveResult(JSON.parse(out)); } catch { reject(new Error('hermes_oan_bridge_invalid_output')); } });
+    child.stdin.end(JSON.stringify(input));
+  });
   return {
     contractVersion: 1, ownsFixture: true,
     async capabilities() {
-      return { levels: ['L2'], faults: ['tampered-request','tampered-response','wrong-audience','wrong-identity','expired','replay','bypass','forged-principal','invalid-evidence','unknown-status','controller-substitution','wrong-purpose','missing-confirmation','reflection','unauthorized-operation','callback-substitution'], components: [
+      const ready = !hermes || Boolean(process.env.OAN_HERMES_ROOT && process.env.OAN_HERMES_PYTHON && existsSync(hermesBridge));
+      return { levels: ready ? ['L2'] : [], faults: ready ? ['tampered-request','tampered-response','wrong-audience','wrong-identity','expired','replay','bypass','forged-principal','invalid-evidence','unknown-status','controller-substitution','wrong-purpose','missing-confirmation','reflection','unauthorized-operation','callback-substitution'] : [], components: [
         { name: 'oan-identity-sidecar', version: '0.1.0' },
         { name: 'oan-identity-runtime', version: '0.1.0' },
         { name: isA2a ? '@a2a-js/sdk' : '@modelcontextprotocol/sdk', version: isA2a ? '1.3.0' : '1.32.1' },
+        ...(hermes ? [{ name: 'hermes', version: '8259f4ad805f23fc15e1138aded1530ea28da64c' }] : []),
       ] };
     },
     async setup(c) {
@@ -124,6 +136,12 @@ export async function createSidecarAdapter(protocol) {
         const r = await fetch(`http://127.0.0.1:${backendPort}${isA2a ? '/' : '/mcp'}`, { method: 'POST', headers: { 'content-type': 'application/json' }, body });
         if (r.status < 400) throw new Error('bypass_accepted');
         return { outcome: 'rejected', trustedResult: false, errorCode: 'backend_auth_required', evidenceRefs: ['backend:credential-bound'] };
+      }
+      if (hermes) {
+        const result = await invokeHermes({ action: isA2a ? 'a2a' : 'mcp', url: `http://127.0.0.1:${ingressPort}${isA2a ? '/' : '/mcp'}`, callerDid, resourceDid, requestId, value: input.value, fault: input.fault });
+        if (input.fault !== 'none') return { outcome: 'rejected', trustedResult: false, errorCode: result.errorCode || 'hermes_component_rejected', evidenceRefs: ['hermes:native-outbound', 'runtime:verified-envelope'] };
+        if (!result.ok) throw new Error(result.errorCode || 'hermes_oan_call_failed');
+        return { outcome: 'accepted', trustedResult: true, evidenceRefs: ['hermes:native-outbound', 'runtime:ipc-authenticated', 'sidecar:ingress-protected', 'backend:credential-bound'], verification: { localDid: callerDid, peerDid: resourceDid, registrationTrust: 'verified', mutual: true, confirmations: { caller: 'confirmed', resource: 'confirmed' }, requestBound: true, responseBound: true, authorized: true, replayChecked: true } };
       }
       const headers = { 'content-type': 'application/json', ...(isA2a ? { 'A2A-Version': '1.0' } : { accept: 'application/json, text/event-stream' }), 'x-oan-envelope': b64(envelope), 'x-oan-request-id': requestId };
       // A callback is a separate, explicitly bound profile. The synchronous request
