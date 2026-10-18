@@ -41,8 +41,19 @@ export function validateTopology(topology: Topology) {
   }
 }
 async function count(ledger: string, value: string) {
-  try { return (await readFile(ledger,'utf8')).trim().split('\n').filter(Boolean).map(line => JSON.parse(line)).filter(row => row.value === value).length; }
-  catch (error) { if ((error as NodeJS.ErrnoException).code === 'ENOENT') return 0; throw error; }
+  for (let attempt=0; attempt<20; attempt++) {
+    try {
+      const text=(await readFile(ledger,'utf8')).trim();
+      const total=text ? text.split('\n').filter(Boolean).map(line => JSON.parse(line)).filter(row => row.value === value).length : 0;
+      if (total > 0 || attempt === 19) return total;
+    } catch (error) {
+      if ((error as NodeJS.ErrnoException).code === 'ENOENT' && attempt < 19) { await new Promise(resolve => setTimeout(resolve, 25)); continue; }
+      if ((error as NodeJS.ErrnoException).code === 'ENOENT') return 0;
+      throw error;
+    }
+    await new Promise(resolve => setTimeout(resolve, 25));
+  }
+  return 0;
 }
 export async function runTopology(topology: Topology, output = '.state/integration') {
   validateTopology(topology);
