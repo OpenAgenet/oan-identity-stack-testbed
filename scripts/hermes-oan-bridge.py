@@ -120,11 +120,14 @@ async def mcp_call(request: dict) -> dict:
 
         async def handle_async_request(self, req: httpx.Request) -> httpx.Response:
             body = await req.aread()
-            try:
-                message = json.loads(body)
-            except json.JSONDecodeError as exc:
-                raise RuntimeError("hermes_mcp_invalid_json") from exc
-            method = message.get("method", "")
+            if body:
+                try:
+                    message = json.loads(body)
+                except json.JSONDecodeError as exc:
+                    raise RuntimeError("hermes_mcp_invalid_json") from exc
+            else:
+                message = {}
+            method = message.get("method", req.method.lower())
             is_business = method == "tools/call"
             # The SDK sends initialize and tools/call as different HTTP requests.
             # Only the business call uses the caller-supplied request id.
