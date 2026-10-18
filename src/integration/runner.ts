@@ -25,7 +25,8 @@ export function faultsForTopology(topology: Topology): Fault[] {
     isolation: ['wrong-tenant','ipc-impersonation'],
     stream: ['stream-gap','stream-reordered','callback-substitution','artifact-substitution'],
   };
-  return [...new Set([...faultsForLevel(topology.level),...(topology.suites ?? []).flatMap(suite => suites[suite])])];
+  const callback = topology.level === 'L2' && topology.path === 'sidecar' && ['a2a', 'mcp-http'].includes(topology.protocol) ? ['callback-substitution' as Fault] : [];
+  return [...new Set([...faultsForLevel(topology.level), ...callback, ...(topology.suites ?? []).flatMap(suite => suites[suite])])];
 }
 export function expectedExecutions(level: Level, fault: Fault): number {
   return level === 'L2' && ['tampered-response','replay','restart-replay','concurrent-replay','stream-gap','stream-reordered','artifact-substitution'].includes(fault) ? 1 : 0;

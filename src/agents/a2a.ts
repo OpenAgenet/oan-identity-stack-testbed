@@ -35,6 +35,7 @@ class Executor implements AgentExecutor {
   }
 }
 export function createA2aApp(options: { instance: string; publicUrl: string; ledger: string;
+  backendAuthToken?: string;
   /** Trusted lab injection only; the production security logic lives in Runtime. */
   protectHandler?: (handler:A2ARequestHandler)=>A2ARequestHandler;
 }) {
@@ -51,12 +52,13 @@ export function createA2aApp(options: { instance: string; publicUrl: string; led
   const app = express();
   app.get('/healthz', (_req, res) => res.json({ ok: true, instance: options.instance, protocol: A2A_PROTOCOL_VERSION, oan: false }));
   app.use('/' + AGENT_CARD_PATH, agentCardHandler({ agentCardProvider: handler }));
+  if (options.backendAuthToken) app.use((req, res, next) => req.header('x-oan-sidecar-token') === options.backendAuthToken ? next() : res.status(401).json({ error: 'backend_auth_required' }));
   app.use(jsonRpcHandler({ requestHandler: handler, userBuilder: UserBuilder.noAuthentication }));
   return app;
 }
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const port = Number(process.env.PORT ?? 4101);
-  const app = createA2aApp({ instance: process.env.INSTANCE_ID ?? 'a2a-a', publicUrl: process.env.PUBLIC_URL ?? `http://127.0.0.1:${port}/`, ledger: process.env.LEDGER_PATH ?? '.state/a2a-a/ledger.jsonl' });
+  const app = createA2aApp({ instance: process.env.INSTANCE_ID ?? 'a2a-a', publicUrl: process.env.PUBLIC_URL ?? `http://127.0.0.1:${port}/`, ledger: process.env.LEDGER_PATH ?? '.state/a2a-a/ledger.jsonl', backendAuthToken: process.env.BACKEND_AUTH_TOKEN });
   const server = app.listen(port, process.env.BIND_HOST ?? '127.0.0.1');
   for (const signal of ['SIGTERM', 'SIGINT']) process.on(signal, () => server.close());
 }

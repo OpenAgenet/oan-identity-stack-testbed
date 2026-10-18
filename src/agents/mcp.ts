@@ -18,13 +18,18 @@ export function createMcpFixture(options: { instance: string; ledger: string }) 
     await recordExecution(options.ledger, options.instance, value);
     return { content: [{ type: 'text', text: 'recorded' }] };
   });
+  server.registerTool('slow', { description: 'Deterministic cancellable operation', inputSchema: { milliseconds: z.number().int().min(1).max(5000) } }, async ({ milliseconds }, extra) => {
+    await new Promise((resolve, reject) => { const timer = setTimeout(resolve, milliseconds); extra.signal.addEventListener('abort', () => { clearTimeout(timer); reject(new Error('mcp_cancelled')); }, { once: true }); });
+    return { content: [{ type: 'text', text: 'slow-complete' }] };
+  });
   return server;
 }
-export function createMcpApp(options: { instance: string; ledger: string }) {
+export function createMcpApp(options: { instance: string; ledger: string; backendAuthToken?: string }) {
   const app = express();
   app.use(localhostHostValidation());
   app.use(express.json({ limit: '128kb' }));
   app.get('/healthz', (_req, res) => res.json({ ok: true, instance: options.instance, oan: false }));
+  if (options.backendAuthToken) app.use((req, res, next) => req.header('x-oan-sidecar-token') === options.backendAuthToken ? next() : res.status(401).json({ error: 'backend_auth_required' }));
   // Official SDK stateless Streamable HTTP: each POST owns a separate server/transport.
   app.post('/mcp', async (req, res) => {
     const server = createMcpFixture(options);
@@ -38,6 +43,6 @@ export function createMcpApp(options: { instance: string; ledger: string }) {
 }
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const port = Number(process.env.PORT ?? 4201);
-  const server = createMcpApp({ instance: process.env.INSTANCE_ID ?? 'mcp', ledger: process.env.LEDGER_PATH ?? '.state/mcp/ledger.jsonl' }).listen(port, process.env.BIND_HOST ?? '127.0.0.1');
+  const server = createMcpApp({ instance: process.env.INSTANCE_ID ?? 'mcp', ledger: process.env.LEDGER_PATH ?? '.state/mcp/ledger.jsonl', backendAuthToken: process.env.BACKEND_AUTH_TOKEN }).listen(port, process.env.BIND_HOST ?? '127.0.0.1');
   for (const signal of ['SIGTERM', 'SIGINT']) process.on(signal, () => server.close());
 }

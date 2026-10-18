@@ -34,13 +34,14 @@ test('official MCP client negotiates initialize, lists tools, calls tools and ha
   try {
     await client.connect(new StreamableHTTPClientTransport(new URL(http.url + '/mcp')));
     assert.equal(client.getServerVersion()?.name, 'mcp-test');
-    assert.deepEqual((await client.listTools()).tools.map(t => t.name).sort(), ['echo', 'record']);
+    assert.deepEqual((await client.listTools()).tools.map(t => t.name).sort(), ['echo', 'record', 'slow']);
     assert.deepEqual((await client.callTool({ name: 'echo', arguments: { text: 'hello' } })).content, [{ type: 'text', text: 'hello' }]);
     await client.callTool({ name: 'record', arguments: { value: 'one' } });
     assert.equal(JSON.parse((await readFile(ledger, 'utf8')).trim()).value, 'one');
     const invalid = await client.callTool({ name: 'record', arguments: { value: 123 } });
     assert.equal(invalid.isError, true);
     assert.equal((await readFile(ledger, 'utf8')).trim().split('\n').length, 1);
+    const abort = new AbortController(); const slow = client.callTool({ name: 'slow', arguments: { milliseconds: 1000 } }, undefined, { signal: abort.signal }); abort.abort(); await assert.rejects(slow);
     assert.equal((await fetch(http.url + '/mcp')).status, 405);
     const rejectedHost = await new Promise<number | undefined>((resolve, reject) => {
       const req = httpRequest(http.url + '/mcp', { headers: { Host: 'untrusted.example' } }, res => { res.resume(); resolve(res.statusCode); });

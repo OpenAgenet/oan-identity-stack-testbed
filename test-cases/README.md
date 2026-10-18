@@ -129,7 +129,7 @@ The following scenarios supplement the runner's synchronous and extended negativ
 | L2-03 | Tool-name/schema/version or A2A taskId/contextId substituted under valid signature | Context binding rejects, response cannot attach to another call/task | Runtime profiles / design-only |
 | L2-04 | Successful HTTP transport carrying MCP isError/A2A failed task; swap response requestDigest | Failure remains signed protocol failure; never treated as successful business result | Runtime profiles / response tamper gate; error driver pending |
 | L2-05 | Retry same operation after response timeout; reuse operationId with changed arguments | One effect or explicit unsupported write mode; conflicting payload rejected | Runtime/handler / design-only |
-| PRX-01 | Connect directly to the actual protected backend; forge principal headers; stop Runtime | Cannot execute unauthorized marker; no silent insecure fallback | Sidecar/Gateway / synchronous gate |
+| PRX-01 | Connect directly to the actual protected backend; forge principal headers; stop Runtime | Cannot execute unauthorized marker; no silent insecure fallback | Sidecar/Gateway / backend credential and forged-header unit gate; cross-process adapter pending |
 | PRX-02 | Tenant-A session invokes B route; gateway presents itself as caller; expired delegation | Exact original caller/proxy/resource chain checked; no resource impersonation | Gateway / isolation suite plus delegation driver pending |
 | PRX-03 | OAuth/Bearer/session headers coexist; attacker tries reserved OAN headers | Existing auth preserved and both required policies checked; spoofed identity stripped | Sidecar/Gateway / design-only |
 | PRO-01 | MCP stdio initialize/list/call/error, then Streamable HTTP with negotiated version/session | Official clients still interoperate; local stdio not labelled remote handshake | Runtime/Sidecar / native executable, OAN driver pending |
@@ -157,7 +157,7 @@ ANP provides implementation ideas, not a current interoperability target. Intern
 
 1. Freeze SDK/common vectors and Runtime evidence/Signer/policy interfaces (INT-01, EVD, LOC).
 2. Implement the two-host handshake and Skill/public tools workflows (SES, HERM-01, TOOL-01). Existing L0 registration/discovery must remain usable without Runtime.
-3. Complete MCP stdio local profile, Streamable HTTP, then A2A synchronous request/result gates. A first G5 Runtime A2A event gate is executable with `npm run test:g5`: it verifies durable sequence/previousDigest/terminal/artifact binding over the encrypted Runtime store. It does not certify a network Sidecar, callback transport, or MCP streaming.
+3. Complete MCP stdio local profile, Streamable HTTP, then A2A synchronous request/result gates. G5 now includes a real Sidecar HTTP ingress, Unix Runtime IPC contract and backend credential isolation; `npm run test:g5` still covers the durable Runtime event gate, while cross-process A2A/MCP callback/stream execution remains a separate adapter gate.
 4. Implement Sidecar ingress/IPC and Gateway route/tenant/delegation boundaries using the same Runtime; resolve the local HTTP/TLS test policy first.
 5. Enable complete suites, restart-safe duplicate handling, mixed paths, Ubuntu isolation and privacy/SSRF gates.
 
