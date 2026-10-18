@@ -28,7 +28,8 @@ const client = new Client({ name: 'lab-smoke', version: '0.1.0' });
 try {
   await client.connect(new StreamableHTTPClientTransport(new URL(registeredEndpoint(baseline.find((row: {kind: string}) => row.kind === 'mcp')))));
   assert.equal(client.getServerVersion()?.name, 'mcp');
-  assert.equal((await client.listTools()).tools.length, 2);
+  // The native MCP fixture exposes echo, record and the cancellable slow tool.
+  assert.equal((await client.listTools()).tools.length, 3);
   assert.deepEqual((await client.callTool({ name: 'echo', arguments: { text: 'hello' } })).content, [{ type: 'text', text: 'hello' }]);
   console.log('mcp: official MCP client initialize/list/call verified');
 } finally { await client.close(); }

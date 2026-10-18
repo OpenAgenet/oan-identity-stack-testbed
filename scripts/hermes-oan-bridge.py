@@ -9,6 +9,8 @@ import json
 import os
 import sys
 import uuid
+import urllib.error
+import urllib.request
 
 
 def b64decode(value: str) -> bytes:
@@ -67,7 +69,7 @@ def envelope_for(request: dict, body: bytes, request_id: str) -> dict:
         envelope["subjectDid"] = request["resourceDid"]
     elif fault == "tampered-request":
         envelope["payloadDigest"] = "sha256:" + "0" * 64
-    elif fault not in {"none", "replay", "tampered-response", "bypass"}:
+    elif fault not in {"none", "replay", "tampered-response", "bypass", "tampered-request"}:
         envelope["fault"] = fault
     return envelope
 
@@ -76,6 +78,22 @@ def header_value(value: dict) -> str:
     return base64.urlsafe_b64encode(
         json.dumps(value, separators=(",", ":")).encode("utf-8")
     ).decode("ascii").rstrip("=")
+
+
+def a2a_post(request: dict, body: dict, headers: dict) -> tuple[dict, bytes, int, str | None]:
+    # Keep the exact default json.dumps serialization used by Hermes' native
+    # _http_post_json helper; the signed payload digest covers these bytes.
+    payload = json.dumps(body).encode("utf-8")
+    req = urllib.request.Request(request["url"], data=payload, headers={"Content-Type": "application/json", **headers}, method="POST")
+    try:
+        response = urllib.request.urlopen(req, timeout=30)
+    except urllib.error.HTTPError as error:
+        raw = error.read()
+        return (json.loads(raw.decode("utf-8")) if raw else {}, raw, error.code, error.headers.get("x-oan-response-envelope"))
+    with response:
+        raw = response.read()
+        token = response.headers.get("x-oan-response-envelope")
+        return json.loads(raw.decode("utf-8")), raw, response.status, token
 
 
 def make_body(request: dict) -> dict:
@@ -110,8 +128,16 @@ async def mcp_call(request: dict) -> dict:
     except ImportError as exc:
         raise RuntimeError("hermes_mcp_sdk_unavailable") from exc
 
-    class OanTransport(httpx.AsyncBaseTransport):
-        def __init__(self, inner: httpx.AsyncBaseTransport):
+    sdk_httpx = None
+    try:
+        from mcp.client import streamable_http as mcp_http
+        sdk_httpx = getattr(mcp_http, "httpx2", None) or getattr(mcp_http, "httpx", None)
+    except ImportError:
+        pass
+    httpx_module = sdk_httpx or httpx
+
+    class OanTransport(httpx_module.AsyncBaseTransport):
+        def __init__(self, inner: httpx_module.AsyncBaseTransport):
             self.inner = inner
             self.last_business_request = None
             self.last_response_envelope = None
@@ -137,7 +163,7 @@ async def mcp_call(request: dict) -> dict:
             headers["x-oan-envelope"] = header_value(envelope)
             headers["x-oan-request-id"] = rid
             headers.setdefault("content-type", "application/json")
-            outgoing = httpx.Request(req.method, req.url, headers=headers, content=body)
+            outgoing = httpx_module.Request(req.method, req.url, headers=headers, content=body)
             response = await self.inner.handle_async_request(outgoing)
             if is_business:
                 content = await response.aread()
@@ -147,7 +173,7 @@ async def mcp_call(request: dict) -> dict:
                     content = content[:-1] + bytes([content[-1] ^ 1]) if content else b"x"
                 self.last_response_body = content
                 self.last_response_status = response.status_code
-                return httpx.Response(response.status_code, headers=response.headers, content=content, request=outgoing)
+                return httpx_module.Response(response.status_code, headers=response.headers, content=content, request=outgoing)
             return response
 
         async def aclose(self) -> None:
@@ -157,7 +183,7 @@ async def mcp_call(request: dict) -> dict:
             if not self.last_business_request:
                 return False
             outgoing, body = self.last_business_request
-            duplicate = httpx.Request(outgoing.method, outgoing.url, headers=dict(outgoing.headers), content=body)
+            duplicate = httpx_module.Request(outgoing.method, outgoing.url, headers=dict(outgoing.headers), content=body)
             response = await self.inner.handle_async_request(duplicate)
             try:
                 await response.aread()
@@ -165,8 +191,8 @@ async def mcp_call(request: dict) -> dict:
             finally:
                 await response.aclose()
 
-    transport = OanTransport(httpx.AsyncHTTPTransport())
-    client = httpx.AsyncClient(transport=transport, timeout=30)
+    transport = OanTransport(httpx_module.AsyncHTTPTransport())
+    client = httpx_module.AsyncClient(transport=transport, timeout=30)
     try:
         async with streamable_http_client(request["url"], http_client=client) as streams:
             async with ClientSession(streams[0], streams[1]) as session:
@@ -188,7 +214,6 @@ async def mcp_call(request: dict) -> dict:
 def main() -> None:
     request = json.load(sys.stdin)
     if request["action"] == "a2a":
-        from plugins.platforms.a2a.tools import _http_post_json
         body = make_body(request)
         payload = json.dumps(body).encode("utf-8")
         rid = request["requestId"]
@@ -197,13 +222,32 @@ def main() -> None:
             "x-oan-envelope": header_value(envelope_for(request, payload, rid)),
             "x-oan-request-id": rid,
         }
-        attempts = 2 if request.get("fault") == "replay" else 1
         try:
-            for _ in range(attempts):
-                _http_post_json(request["url"], body, headers, 30)
-            print(json.dumps({"ok": attempts == 1, "attempts": attempts, "errorCode": "replay_detected" if attempts > 1 else None}))
-        except Exception:
-            print(json.dumps({"ok": False, "errorCode": "hermes_transport_failed"}))
+            _, raw, status, token = a2a_post(request, body, headers)
+            if request.get("fault") == "replay":
+                if status >= 400:
+                    print(json.dumps({"ok": False, "errorCode": "hermes_transport_failed"}))
+                    return
+                _, _, second_status, _ = a2a_post(request, body, headers)
+                print(json.dumps({"ok": False if second_status >= 400 else True, "attempts": 2, "errorCode": "replay_detected" if second_status >= 400 else "replay_accepted"}))
+                return
+            if status >= 400:
+                print(json.dumps({"ok": False, "errorCode": "runtime_verification_failed"}))
+                return
+            if not token:
+                print(json.dumps({"ok": False, "errorCode": "response_envelope_missing"}))
+                return
+            response_raw = raw
+            if request.get("fault") == "tampered-response":
+                response_raw = raw[:-1] + bytes([raw[-1] ^ 1]) if raw else b"x"
+            try:
+                verify_response({**request, "requestId": request["requestId"]}, type("Response", (), {"last_response_envelope": token})(), response_raw, status)
+            except RuntimeError as error:
+                print(json.dumps({"ok": False, "errorCode": str(error)}))
+                return
+            print(json.dumps({"ok": True, "attempts": 1}))
+        except Exception as exc:
+            print(json.dumps({"ok": False, "errorCode": str(exc) or "hermes_transport_failed"}))
         return
     try:
         print(json.dumps(asyncio.run(mcp_call(request))))

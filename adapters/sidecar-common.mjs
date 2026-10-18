@@ -102,6 +102,23 @@ export async function createSidecarAdapter(protocol, options = {}) {
       if (process.platform === 'win32') throw new Error('unix_runtime_ipc_required');
       if (!existsSync(sidecarBin) || !existsSync(runtimeIpc)) throw new Error('g5_component_binary_missing');
       context = c; ledger = c.ledger; callerDid = c.topology.actors.caller.did; resourceDid = c.topology.actors.resource.did;
+      if (hermes && isA2a) {
+        c.observation = { async count(value) {
+          for (let attempt = 0; attempt < 20; attempt++) {
+            try {
+              const text = (await readFile(c.ledger, 'utf8')).trim();
+              const total = text ? text.split('\n').filter(Boolean).map(line => JSON.parse(line)).filter(row => row.value === value).length : 0;
+              if (total > 0 || attempt === 19) return total;
+            } catch (error) {
+              if (error?.code === 'ENOENT' && attempt < 19) { await new Promise(resolve => setTimeout(resolve, 25)); continue; }
+              if (error?.code === 'ENOENT') return 0;
+              throw error;
+            }
+            await new Promise(resolve => setTimeout(resolve, 25));
+          }
+          return 0;
+        } };
+      }
       resourceIdentity = JSON.parse(await readFile(resolve(labRoot, c.topology.actors.resource.identityRef), 'utf8'));
       await debug('setup', { protocol, runId: c.runId });
       backendPort = portFor(c.runId, 'backend-' + protocol); ingressPort = portFor(c.runId, 'ingress-' + protocol);
@@ -121,7 +138,7 @@ export async function createSidecarAdapter(protocol, options = {}) {
       runtimeFilePath = join('/tmp', `oan-g5-${randomUUID().slice(0, 12)}.mjs`);
       await writeFile(runtimeFilePath, ipcSource, { encoding: 'utf8', mode: 0o600 });
       runtimeServer = spawnLogged(process.execPath, [runtimeFilePath], { logBase: join(c.directory, 'runtime') }); await waitUnix(socketPath);
-      const cfg = { resourceDid, backendUrl: `http://127.0.0.1:${backendPort}`, runtimeEndpoint: `unix:${socketPath}`, ingressBind: `127.0.0.1:${ingressPort}`, backendAuthToken: backendToken, runtimeBearer: runtimeToken, callerId: callerDid, tenantId: 'g5-lab', runtimeOwnerUid: process.getuid?.() ?? 0, responseSigning: hermes && !isA2a };
+      const cfg = { resourceDid, backendUrl: `http://127.0.0.1:${backendPort}`, runtimeEndpoint: `unix:${socketPath}`, ingressBind: `127.0.0.1:${ingressPort}`, backendAuthToken: backendToken, runtimeBearer: runtimeToken, callerId: callerDid, tenantId: 'g5-lab', runtimeOwnerUid: process.getuid?.() ?? 0, responseSigning: hermes };
       cfgPath = join('/tmp', `oan-g5-${randomUUID().slice(0, 12)}.json`); await writeFile(cfgPath, JSON.stringify(cfg), { encoding: 'utf8', mode: 0o600 });
       sidecar = spawnLogged(sidecarBin, ['serve', cfgPath], { cwd: sidecarRoot, logBase: join(c.directory, 'sidecar') }); await waitTcp(ingressPort);
       await debug('ready', { backendPort, ingressPort, socketPath });

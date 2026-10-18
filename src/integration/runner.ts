@@ -122,7 +122,7 @@ export async function runTopology(topology: Topology, output = '.state/integrati
       report.cases.push({fault,status:'passed'});
     }
     report.status='passed'; report.reason='';
-  } catch { report.status='failed'; report.reason='execution_or_assertion_failed'; }
+  } catch (error) { report.status='failed'; report.reason=`execution_or_assertion_failed:${error instanceof Error ? error.message : String(error)}`; }
   finally {
     try { await adapter?.close(); } catch { report.status='failed'; report.reason='adapter_cleanup_failed'; }
     try { await closeFixture?.(); } catch { report.status='failed'; report.reason='fixture_cleanup_failed'; }
