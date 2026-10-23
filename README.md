@@ -62,6 +62,36 @@ The Hermes transport fixture validates its native adapter with a deterministic h
 - `.state/identities/`: versioned test identity materials, including seven private signing keys, for this private lab only.
 - Other `.state/` contents, `vendor/`, `dist/`, `node_modules/`: ignored runtime state, upstream source and generated dependencies/artifacts.
 
+## Official end-to-end demo
+
+`official-e2e-demo` is an explicit, read-only demonstration against the deployed
+official Registrar, Discovery and Root status surfaces. It uses the five fixed
+lab resource DIDs in `config/oan-identities.json`: two A2A resources, one MCP
+server and two Hermes resources exposed through the Hermes A2A binding. It checks
+official node health, resolves every resource by DID, searches Discovery by task
+description, and compares the published DID Document, package version,
+controller binding, protocol binding and same-host loopback endpoint.
+
+```sh
+npm run official:e2e
+# Optional same-host protocol probes (the five services must already be running):
+node scripts/official-e2e-demo.mjs --probe-local
+```
+
+The generated report is sanitized and written with mode `600`. Results are
+reported separately as `passed`, `failed`, `blocked`, `unsupported` or
+`not-run`. The demo does not claim Root cryptographic verification when the
+official deployment has not exposed a trusted Root public-key anchor, and it
+does not claim mutual or L2 protection without a configured real Runtime,
+Sidecar or Gateway adapter. Loopback endpoints work only when the matching lab
+services run on the same Ubuntu host.
+
+The default flow never writes to the official Registrar. A future write-enabled
+workflow must be explicitly configured and invoked with
+`OAN_OFFICIAL_E2E_ALLOW_WRITES=1`; it must use dedicated identities and must not
+reuse these published lab DIDs for descriptive revisions. Private keys and
+registration credentials are never printed or copied into the report.
+
 ## Local development
 
 ```sh

@@ -41,6 +41,25 @@ The local contract server independently verifies wire hashes, resource/controlle
 
 A pass is valid only when the adapter uses the real component API and the run ledger or an independently reviewed observer records the business effect. Missing component capability is `blocked`; it is never downgraded to a lower level.
 
+## Official read-only E2E demo
+
+`npm run official:e2e` is a separate production-read-only workflow. It is not a
+replacement for isolated Registrar contract gates and never performs a
+registration POST by default. It verifies the deployed official node status,
+the five checked-in resource DIDs, DID lookup, task-description Discovery
+lookup, endpoint/protocol binding and package lifecycle. `--probe-local` adds
+native A2A Agent Card and MCP initialize/tools-list probes against the registered
+loopback endpoints when the services are running on the same host.
+
+The report deliberately distinguishes L0 publication/discovery from L1 Root
+evidence, mutual challenge-response and L2 business protection. Root status or a
+`rootProof` object alone is not a trusted cryptographic anchor; configure a
+reviewed Root public-key source before marking L1 as passed. Mutual and L2 are
+`unsupported`/`not-run` until a real Runtime/Sidecar/Gateway adapter performs
+the operation and independently observes the effect. Hermes is reported by its
+published A2A binding and pinned local protocol environment; it is not treated
+as a universal Hermes plugin.
+
 ## Scenario groups
 
 - **Publication:** `sdk-register-discover`, `tools-register-discover`. Uses an isolated registrar/discovery profile, verifies the same DID and endpoint, and checks idempotent update/reconcile. It must never contact production by default.

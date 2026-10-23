@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "baseUrl": "https://www.openagenet.xyz",
+  "writesEnabled": false,
+  "exerciseBusinessCalls": false,
+  "probeLocalEndpoints": false,
+  "timeoutMs": 10000,
+  "taskQueries": [
+    { "query": "OAN Agent Integration Lab", "protocol": "a2a", "resourceType": "agent_service", "limit": 100 },
+    { "query": "OAN Agent Integration Lab", "protocol": "mcp", "resourceType": "mcp_server", "limit": 100 },
+    { "query": "OAN Agent Integration Lab", "protocol": "a2a", "resourceType": "agent_service", "capabilityTags": ["hermes"], "limit": 100 }
+  ],
+  "resources": [
+    { "key": "a2a-a", "protocol": "a2a", "taskQueryIndex": 0 },
+    { "key": "a2a-b", "protocol": "a2a", "taskQueryIndex": 0 },
+    { "key": "mcp", "protocol": "mcp", "taskQueryIndex": 1 },
+    { "key": "hermes-a", "protocol": "a2a", "taskQueryIndex": 2 },
+    { "key": "hermes-b", "protocol": "a2a", "taskQueryIndex": 2 }
+  ],
+  "reportDirectory": ".state/integration-reports/official-e2e"
+}
