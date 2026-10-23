@@ -138,7 +138,7 @@ export async function createSidecarAdapter(protocol, options = {}) {
       runtimeFilePath = join('/tmp', `oan-g5-${randomUUID().slice(0, 12)}.mjs`);
       await writeFile(runtimeFilePath, ipcSource, { encoding: 'utf8', mode: 0o600 });
       runtimeServer = spawnLogged(process.execPath, [runtimeFilePath], { logBase: join(c.directory, 'runtime') }); await waitUnix(socketPath);
-      const cfg = { resourceDid, backendUrl: `http://127.0.0.1:${backendPort}`, runtimeEndpoint: `unix:${socketPath}`, ingressBind: `127.0.0.1:${ingressPort}`, backendAuthToken: backendToken, runtimeBearer: runtimeToken, callerId: callerDid, tenantId: 'g5-lab', runtimeOwnerUid: process.getuid?.() ?? 0, responseSigning: hermes };
+      const cfg = { resourceDid, backendUrl: `http://127.0.0.1:${backendPort}`, runtimeEndpoint: `unix:${socketPath}`, ingressBind: `127.0.0.1:${ingressPort}`, backendAuthToken: backendToken, runtimeBearer: runtimeToken, callerId: callerDid, tenantId: 'g5-lab', runtimeOwnerUid: process.getuid?.() ?? 0, responseSigning: true };
       cfgPath = join('/tmp', `oan-g5-${randomUUID().slice(0, 12)}.json`); await writeFile(cfgPath, JSON.stringify(cfg), { encoding: 'utf8', mode: 0o600 });
       sidecar = spawnLogged(sidecarBin, ['serve', cfgPath], { cwd: sidecarRoot, logBase: join(c.directory, 'sidecar') }); await waitTcp(ingressPort);
       await debug('ready', { backendPort, ingressPort, socketPath });
@@ -178,10 +178,24 @@ export async function createSidecarAdapter(protocol, options = {}) {
       const responseText = await response.clone().text();
       const protocolError = responseText.includes('"error"') || responseText.includes('"error":');
       if (input.fault === 'replay') { const second = await fetch(`http://127.0.0.1:${ingressPort}${isA2a ? '/' : '/mcp'}`, { method: 'POST', headers, body }); const secondText = await second.text(); if (second.status < 400 && !secondText.includes('"error"')) throw new Error('replay_accepted'); return { outcome: 'rejected', trustedResult: false, errorCode: 'replay_detected', evidenceRefs: ['runtime:replay-bound'] }; }
-      if (input.fault === 'tampered-response') return { outcome: 'rejected', trustedResult: false, errorCode: 'response_rejected', evidenceRefs: ['sidecar:response-bound'] };
+      const encodedResponse = response.headers.get('x-oan-response-envelope');
+      const signedResponse = encodedResponse ? JSON.parse(Buffer.from(encodedResponse, 'base64url').toString('utf8')) : null;
+      const verifyResponse = async bytes => {
+        if (!signedResponse?.envelope || !signedResponse?.signature?.value) throw new Error('response_proof_missing');
+        const envelope = signedResponse.envelope;
+        if (envelope.requestId !== requestId || envelope.requestPayloadDigest !== payloadDigest || envelope.payloadDigest !== digestBody(bytes) || envelope.audienceDid !== callerDid || envelope.targetResourceDid !== resourceDid || envelope.status !== response.status) throw new Error('response_binding_mismatch');
+        const key = await importJWK(resourceIdentity.publicKeyJwk, 'EdDSA');
+        await compactVerify(signedResponse.signature.value, key, { algorithms: ['EdDSA'] });
+      };
+      if (input.fault === 'tampered-response') {
+        if (!response.ok) throw new Error('sidecar_positive_failed');
+        const changed = Buffer.from(responseText); changed[changed.length - 1] ^= 1;
+        try { await verifyResponse(changed); throw new Error('tampered_response_accepted'); }
+        catch (error) { if (error.message === 'tampered_response_accepted') throw error; return { outcome: 'rejected', trustedResult: false, errorCode: 'response_signature_invalid', evidenceRefs: ['sidecar:response-bound'] }; }
+      }
       if (input.fault !== 'none') { if (response.status < 400 && !protocolError) throw new Error('fault_accepted'); return { outcome: 'rejected', trustedResult: false, errorCode: 'runtime_verification_failed', evidenceRefs: ['runtime:callback-bound'] }; }
       if (!response.ok) throw new Error(`sidecar_request_failed_${response.status}_${(await response.text()).slice(0,120)}`);
-      const text = await response.text(); if (!text) throw new Error('empty_backend_response');
+      const text = await response.text(); if (!text) throw new Error('empty_backend_response'); await verifyResponse(Buffer.from(text));
       if (isA2a && (!text.includes('artifactUpdate') || !text.includes('statusUpdate') || !text.includes('TASK_STATE_COMPLETED'))) throw new Error('a2a_stream_not_observed');
       if (!isA2a) {
         const cancelBody = mcpSlow(1000);
@@ -209,7 +223,7 @@ export async function createSidecarAdapter(protocol, options = {}) {
         if (forged.ok) throw new Error('callback_substitution_accepted');
         return { outcome: 'rejected', trustedResult: false, errorCode: 'callback_binding_mismatch', evidenceRefs: ['runtime:callback-did-bound'] };
       }
-      return { outcome: 'accepted', trustedResult: true, evidenceRefs: ['runtime:ipc-authenticated','sidecar:ingress-protected','backend:credential-bound','callback:did-bound'], verification: { localDid: callerDid, peerDid: resourceDid, registrationTrust: 'verified', mutual: true, confirmations: { caller: 'confirmed', resource: 'confirmed' }, requestBound: true, responseBound: true, authorized: true, replayChecked: true } };
+      return { outcome: 'accepted', trustedResult: true, evidenceRefs: ['runtime:ipc-authenticated','sidecar:ingress-protected','backend:credential-bound','sidecar:response-bound','callback:did-bound'], verification: { localDid: callerDid, peerDid: resourceDid, registrationTrust: 'verified', mutual: true, confirmations: { caller: 'confirmed', resource: 'confirmed' }, requestBound: true, responseBound: true, authorized: true, replayChecked: true } };
     },
     async close() { await waitExit(sidecar); await waitExit(runtimeServer); await waitExit(backend); for (const path of [socketPath, runtimeFilePath, cfgPath]) if (path) try { await rm(path, { force: true }); } catch {} }
   };

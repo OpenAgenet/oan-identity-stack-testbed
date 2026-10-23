@@ -10,6 +10,15 @@ import type { Adapter, Context, Fault, Level, Topology } from './contracts.js';
 import { openFixture } from './fixture.js';
 import { nativeRecord } from './clients.js';
 export const requiredFaults: Fault[] = ['tampered-request', 'tampered-response', 'wrong-audience', 'wrong-identity', 'expired', 'replay', 'bypass', 'forged-principal'];
+function safeFailure(error: unknown): string {
+  const value = error instanceof Error ? error.message : '';
+  // Adapter errors are untrusted input. Keep stable protocol/error codes for
+  // diagnosis, but never copy arbitrary messages, paths or payloads to a
+  // persisted report.
+  if (/^[a-z0-9_.:-]{1,160}$/.test(value)) return value;
+  const code = value.match(/^[a-z0-9_.:-]{1,160}/)?.[0];
+  return code || 'adapter_error';
+}
 /** Acceptance gates are layer-specific; capabilities must advertise real fault injection. */
 export function faultsForLevel(level: Level): Fault[] {
   const evidence: Fault[] = ['invalid-evidence','unknown-status','controller-substitution'];
@@ -122,7 +131,7 @@ export async function runTopology(topology: Topology, output = '.state/integrati
       report.cases.push({fault,status:'passed'});
     }
     report.status='passed'; report.reason='';
-  } catch (error) { report.status='failed'; report.reason=`execution_or_assertion_failed:${error instanceof Error ? error.message : String(error)}`; }
+  } catch (error) { report.status='failed'; report.reason=`execution_or_assertion_failed:${safeFailure(error)}`; }
   finally {
     try { await adapter?.close(); } catch { report.status='failed'; report.reason='adapter_cleanup_failed'; }
     try { await closeFixture?.(); } catch { report.status='failed'; report.reason='fixture_cleanup_failed'; }

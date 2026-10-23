@@ -45,6 +45,25 @@
       }
     },
     {
+      "id": "cross-host-a2a-mcp-l2",
+      "level": "L2",
+      "protocol": "a2a",
+      "path": "gateway",
+      "adapterModule": "./adapters/cross-host-a2a-mcp-l2.mjs",
+      "actors": {
+        "caller": {
+          "did": "did:oan:HmxwA:SXWsx7mmn6Wj29XudWTaZWhMaKRQ78Bu",
+          "identityRef": ".state/identities/resources/a2a-a/identity.json",
+          "role": "resource"
+        },
+        "resource": {
+          "did": "did:oan:HmxwA:gLBBNzUhuNPC1hP3gTM22rEE1eDy5bPy",
+          "identityRef": ".state/identities/resources/a2a-b/identity.json",
+          "role": "resource"
+        }
+      }
+    },
+    {
       "id": "sidecar-a2a-l2",
       "level": "L2",
       "protocol": "a2a",

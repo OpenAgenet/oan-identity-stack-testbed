@@ -85,7 +85,8 @@
       ],
       "scenarios": [
         "runtime-a2a-l2",
-        "sidecar-a2a-l2"
+        "sidecar-a2a-l2",
+        "cross-host-a2a-mcp-l2"
       ],
       "acceptance": [
         "replay is rejected once",
@@ -171,7 +172,8 @@
       ],
       "scenarios": [
         "sidecar-a2a-l2",
-        "sidecar-mcp-l2"
+        "sidecar-mcp-l2",
+        "cross-host-a2a-mcp-l2"
       ],
       "acceptance": [
         "verified principal, request id and body digest survive ingress",
@@ -187,7 +189,8 @@
         "oan-protocol-common"
       ],
       "scenarios": [
-        "gateway-http-l2"
+        "gateway-http-l2",
+        "cross-host-a2a-mcp-l2"
       ],
       "acceptance": [
         "tenant/session isolation is enforced",

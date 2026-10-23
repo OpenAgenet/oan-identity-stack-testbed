@@ -39,7 +39,10 @@ export function validateCoverage(topologies, requirements, identities) {
   }
   for (const t of topologies.filter(x => x.level !== 'native')) {
     // Complete gates inherit requirement coverage from the base topology.
-    if (!requirements.some(r => r.scenarios.includes(t.id.replace(/-complete$/, '')))) errors.push(`${t.id}:unmapped_requirement`);
+    const base = t.id.replace(/-complete$/, '');
+    if (!requirements.some(r => r.scenarios.includes(base) || r.scenarios.includes(t.id))) {
+      errors.push(`${t.id}:unmapped_requirement`);
+    }
   }
   return errors;
 }

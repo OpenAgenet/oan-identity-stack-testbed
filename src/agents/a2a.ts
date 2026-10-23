@@ -13,7 +13,7 @@ import { recordExecution } from '../shared/ledger.js';
 
 class Executor implements AgentExecutor {
   private cancelled = new Set<string>();
-  constructor(private instance: string, private ledger: string) {}
+  constructor(private instance: string, private ledger: string, private onRecord?: (value: string) => Promise<string | void>) {}
   async cancelTask(id: string) { this.cancelled.add(id); }
   async execute(context: RequestContext, bus: ExecutionEventBus) {
     const { taskId, contextId } = context;
@@ -28,14 +28,20 @@ class Executor implements AgentExecutor {
           return;
         }
       }
-      if (text.startsWith('record:')) await recordExecution(this.ledger, this.instance, text.slice(7));
-      bus.publish(AgentEvent.artifactUpdate({ taskId, contextId, artifact: { artifactId: randomUUID(), name: 'result', description: 'Deterministic protocol baseline', parts: [{ content: { $case: 'text', value: this.instance + ':' + text }, mediaType: 'text/plain', filename: '', metadata: undefined }], extensions: [], metadata: undefined }, metadata: undefined, append: false, lastChunk: true }));
+      let downstream = '';
+      if (text.startsWith('record:')) {
+        const value = text.slice(7);
+        if (this.onRecord) downstream = (await this.onRecord(value)) ?? '';
+        else await recordExecution(this.ledger, this.instance, value);
+      }
+      bus.publish(AgentEvent.artifactUpdate({ taskId, contextId, artifact: { artifactId: randomUUID(), name: 'result', description: 'Deterministic protocol baseline', parts: [{ content: { $case: 'text', value: this.instance + ':' + text + downstream }, mediaType: 'text/plain', filename: '', metadata: undefined }], extensions: [], metadata: undefined }, metadata: undefined, append: false, lastChunk: true }));
       bus.publish(AgentEvent.statusUpdate({ taskId, contextId, metadata: undefined, status: { state: TaskState.TASK_STATE_COMPLETED, timestamp: new Date().toISOString(), message: undefined } }));
     } finally { this.cancelled.delete(taskId); }
   }
 }
 export function createA2aApp(options: { instance: string; publicUrl: string; ledger: string;
   backendAuthToken?: string;
+  onRecord?: (value: string) => Promise<string | void>;
   /** Trusted lab injection only; the production security logic lives in Runtime. */
   protectHandler?: (handler:A2ARequestHandler)=>A2ARequestHandler;
 }) {
@@ -47,7 +53,7 @@ export function createA2aApp(options: { instance: string; publicUrl: string; led
     skills: [{ id: 'baseline', name: 'Echo and ledger', description: 'Echo text; record:<value> appends to the isolated lab ledger; slow permits cancellation.', tags: ['lab'], examples: ['hello', 'record:test', 'slow'], inputModes: ['text/plain'], outputModes: ['text/plain'], securityRequirements: [] }],
     signatures: [], documentationUrl: '',
   };
-  const native = new DefaultRequestHandler(card, new InMemoryTaskStore(), new Executor(options.instance, options.ledger));
+  const native = new DefaultRequestHandler(card, new InMemoryTaskStore(), new Executor(options.instance, options.ledger, options.onRecord));
   const handler=options.protectHandler?options.protectHandler(native):native;
   const app = express();
   app.get('/healthz', (_req, res) => res.json({ ok: true, instance: options.instance, protocol: A2A_PROTOCOL_VERSION, oan: false }));
