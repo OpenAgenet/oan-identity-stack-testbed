@@ -1,6 +1,6 @@
 # Integration acceptance plan
 
-This directory is the executable acceptance plan for `oan-agent-integration-lab`. It is deliberately separate from the architecture documents: the lab proves what a released component actually does, while the design documents define the target interfaces.
+This directory is the executable acceptance plan for `oan-identity-stack-testbed`. It is deliberately separate from the architecture documents: the testbed proves what a released identity-stack component or protocol adapter actually does, while the design documents define the target interfaces.
 
 Run the inventory validator before adding or enabling an adapter:
 

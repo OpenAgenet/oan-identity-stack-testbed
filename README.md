@@ -1,8 +1,10 @@
 <!-- Copyright (c) 2026 OpenAgenet contributors -->
 <!-- Initial author: JINLIANG XU; Email: jlxufly@gmail.com -->
-# OAN Agent Integration Lab
+# OAN Identity Stack Testbed
 
-OpenAgenet (OAN) native-protocol agent services and repeatable identity integration tests.
+OpenAgenet (OAN) identity components, native-protocol adapters, and repeatable integration and acceptance tests.
+
+This repository is the testbed for validating the OAN identity stack, protocol adaptation, and security boundaries. It is distinct from `oan-agent-e2e-demos`, which presents business-oriented multi-agent scenarios such as e-commerce, cross-border data verification, and AI for Science.
 
 ## Instances and scope
 
@@ -250,7 +252,7 @@ The inventory includes SDK and no-Skill L0, embedded MCP L1, embedded MCP stdio/
 
 ### Repeat G0–G2 checks on Ubuntu
 
-Place the current SDK, community Skill, Runtime and lab sources in sibling directories inside a dedicated workspace under `/data/oan`. Include the public `oan-protocol-common/test-fixtures` used by SDK tests. Run `bash oan-agent-integration-lab/scripts/verify-g0-g2.sh` as an unprivileged test user with Node 22 and Rust on PATH, within a resource-limited job. Keep HOME, npm/Cargo cache and temporary paths inside that isolated run directory. The script emits individual logs and exit codes to the sibling `evidence` directory and stops at the first failure.
+Place the current SDK, community Skill, Runtime and testbed sources in sibling directories inside a dedicated workspace under `/data/oan`. Include the public `oan-protocol-common/test-fixtures` used by SDK tests. Run `bash oan-identity-stack-testbed/scripts/verify-g0-g2.sh` as an unprivileged test user with Node 22 and Rust on PATH, within a resource-limited job. Keep HOME, npm/Cargo cache and temporary paths inside that isolated run directory. The script emits individual logs and exit codes to the sibling `evidence` directory and stops at the first failure.
 
 It builds and typechecks all four repositories, runs their default tests, cross-language G0 vectors, G1/G2 gate cases, Runtime lab cases, F1–F5 regressions, four native topologies and five G2 topologies. Existing SDK node-import tests use a generated temporary identity through `OAN_GENESIS_REGISTRAR_DIR`; production genesis keys are unnecessary. The community Skill is linked to the exact sibling SDK for this run without changing its published dependency or lockfile. F1–F5 retain the real observation freshness limit; refresh public snapshots explicitly if they have expired. This script never installs system services or restarts production processes. Run the optional live Discovery check separately and record it as read-only evidence.
 
