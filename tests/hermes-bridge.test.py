@@ -51,6 +51,19 @@ class HermesBridgeTests(unittest.TestCase):
         self.assertEqual(wrong_audience["audienceDid"], self.request["callerDid"])
         self.assertEqual(wrong_identity["subjectDid"], self.request["resourceDid"])
 
+    def test_stream_response_proof_is_removed_from_mcp_payload(self):
+        payload = b'event: message\ndata: {"ok":true}\n\n'
+        body = payload + b'\nevent: oan-response-proof\ndata: c2lnbmVk\n\n'
+        business, token = MODULE.split_response_proof(body, None)
+        self.assertEqual(business, payload)
+        self.assertEqual(token, "c2lnbmVk")
+
+    def test_header_response_proof_remains_backward_compatible(self):
+        payload = b'{"ok":true}'
+        business, token = MODULE.split_response_proof(payload, "header-proof")
+        self.assertEqual(business, payload)
+        self.assertEqual(token, "header-proof")
+
 
 if __name__ == "__main__":
     unittest.main()

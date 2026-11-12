@@ -15,14 +15,14 @@ import { randomBytes } from 'node:crypto';
 test('F1 verifies the two captured public registrations and rejects tampering', async()=>{
   const p=await evidence(); assert.equal(p.verified.size,2);
   const snap=structuredClone(p.snapshots['a2a-a']); snap.package.packageHash='sha256:'+('0'.repeat(64));
-  await assert.rejects(()=>verifyPinnedRootPackage({resourcePackage:snap.package,expectedDid:snap.package.resourceDid,anchor:p.anchor,observedAt:snap.observedAt,maxAgeMs:86400000}));
+  await assert.rejects(()=>verifyPinnedRootPackage({resourcePackage:snap.package,expectedDid:snap.package.resourceDid,anchor:p.anchor,...p.policy()}));
   assert.equal([...p.verified.values()][0].checks.registrationEvidence,'valid');
   for (const mutate of [x=>x.didDocument.verificationMethod[0].publicKeyJwk.x='A'.repeat(43),x=>x.rootProof.proof.proofValue='z111',x=>x.metadata.lifecycleState='disabled']) {
     const copy=structuredClone(p.snapshots.mcp);mutate(copy.package);
-    await assert.rejects(()=>verifyPinnedRootPackage({resourcePackage:copy.package,expectedDid:copy.package.resourceDid,anchor:p.anchor,observedAt:copy.observedAt,maxAgeMs:86400000}));
+    await assert.rejects(()=>verifyPinnedRootPackage({resourcePackage:copy.package,expectedDid:copy.package.resourceDid,anchor:p.anchor,...p.policy()}));
   }
   const original=p.snapshots.mcp;
-  await assert.rejects(()=>verifyPinnedRootPackage({resourcePackage:original.package,expectedDid:original.package.resourceDid,anchor:p.anchor,observedAt:'2000-01-01T00:00:00Z',maxAgeMs:86400000}),/freshness/);
+  await assert.rejects(()=>verifyPinnedRootPackage({resourcePackage:original.package,expectedDid:original.package.resourceDid,anchor:p.anchor,observedAt:'2000-01-01T00:00:00Z',maxAgeMs:86400000,now:Date.now()}),/freshness/);
   await assert.rejects(()=>p.resolvePeer('did:oan:unknown:missing'));
 });
 

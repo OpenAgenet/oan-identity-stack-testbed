@@ -17,6 +17,19 @@ def b64decode(value: str) -> bytes:
     return base64.urlsafe_b64decode(value + "=" * (-len(value) % 4))
 
 
+def split_response_proof(body: bytes, header_token: str | None) -> tuple[bytes, str | None]:
+    marker = b"\nevent: oan-response-proof\ndata: "
+    offset = body.rfind(marker)
+    if offset < 0:
+        return body, header_token
+    proof_line = body[offset + len(marker):].splitlines()[0]
+    try:
+        stream_token = proof_line.decode("ascii")
+    except UnicodeDecodeError as exc:
+        raise RuntimeError("response_envelope_invalid") from exc
+    return body[:offset], header_token or stream_token
+
+
 def verify_response(request: dict, transport, response_body: bytes, status: int) -> None:
     token = transport.last_response_envelope
     if not token:
@@ -166,9 +179,12 @@ async def mcp_call(request: dict) -> dict:
             outgoing = httpx_module.Request(req.method, req.url, headers=headers, content=body)
             response = await self.inner.handle_async_request(outgoing)
             if is_business:
-                content = await response.aread()
+                content, response_token = split_response_proof(
+                    await response.aread(),
+                    response.headers.get("x-oan-response-envelope"),
+                )
                 self.last_business_request = (outgoing, body)
-                self.last_response_envelope = response.headers.get("x-oan-response-envelope")
+                self.last_response_envelope = response_token
                 if request.get("fault") == "tampered-response":
                     content = content[:-1] + bytes([content[-1] ^ 1]) if content else b"x"
                 self.last_response_body = content

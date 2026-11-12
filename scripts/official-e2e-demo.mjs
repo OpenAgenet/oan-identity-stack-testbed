@@ -3,12 +3,14 @@
 // Email: jlxufly@gmail.com
 import { readFile, mkdir, writeFile } from 'node:fs/promises';
 import { resolve, dirname } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+import { randomUUID } from 'node:crypto';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const json = async path => JSON.parse((await readFile(path, 'utf8')).replace(/^\uFEFF/, ''));
 const trimUrl = value => String(value || '').replace(/\/+$/, '');
 const now = () => new Date().toISOString();
+const delay = ms => new Promise(resolveDelay => setTimeout(resolveDelay, ms));
 
 export const STATUS = Object.freeze({ PASS: 'passed', FAIL: 'failed', BLOCKED: 'blocked', UNSUPPORTED: 'unsupported', NOT_RUN: 'not-run' });
 
@@ -43,6 +45,136 @@ function protocolBindings(pkg) {
 
 function safeManifestEntry(entry) {
   return { did: entry.did, resourceType: entry.resourceType, controllerDid: entry.controllerDid, packageVersion: entry.packageVersion, protocol: entry.protocol, localEndpoint: entry.localEndpoint };
+}
+
+function runId() {
+  return `${now().replace(/[-:.TZ]/g, '').slice(0, 14)}-${randomUUID().slice(0, 8)}`;
+}
+
+function controllerEntryForDid(manifest, did) {
+  return Object.values(manifest.controllers ?? {}).find(entry => entry.did === did);
+}
+
+function publicRegistrationItem(key, outcome) {
+  return {
+    key,
+    status: outcome.ok ? STATUS.PASS : STATUS.FAIL,
+    ...(outcome.did ? { resourceDid: outcome.did } : {}),
+    ...(outcome.controllerDid ? { controllerDid: outcome.controllerDid } : {}),
+    ...(outcome.stage ? { lifecycleStage: outcome.stage } : {}),
+    ...(outcome.errorCategory ? { errorCategory: outcome.errorCategory } : {}),
+    ...(outcome.errorMessage ? { errorMessage: String(outcome.errorMessage).slice(0, 2000) } : {})
+  };
+}
+
+async function loadCommunitySkill(config) {
+  const configured = process.env.OAN_COMMUNITY_SKILL_MODULE || config.communitySkillModule;
+  if (configured) return import(configured.startsWith('.') || /^[A-Za-z]:[\\/]/.test(configured) ? pathToFileURL(resolve(root, configured)).href : configured);
+  try { return await import('@openagenet/oan-community-skill'); }
+  catch { return import(pathToFileURL(resolve(root, '../oan-community-skill/dist/index.js')).href); }
+}
+
+async function registerProductionResources({ config, manifest, baseUrl, timeoutMs, selectedResources }) {
+  const { OanSkill } = await loadCommunitySkill(config);
+  const skill = new OanSkill({ baseUrl, nodeSelectionMode: 'official-preferred', requestTimeoutMs: timeoutMs });
+  const id = runId();
+  const stateRoot = resolve(root, config.officialRunDirectory ?? '.state/official-runs', id);
+  const runtimeManifest = structuredClone(manifest);
+  const runtimeResources = [];
+  const items = [];
+  await mkdir(stateRoot, { recursive: true });
+  for (const selected of selectedResources) {
+    const existing = manifest.resources?.[selected.key];
+    if (!existing) {
+      items.push(publicRegistrationItem(selected.key, { ok: false, errorCategory: 'configuration', errorMessage: 'manifest_resource_missing' }));
+      continue;
+    }
+    const controller = controllerEntryForDid(manifest, existing.controllerDid);
+    if (!controller?.identityRef || !existing.materials?.didDocument) {
+      items.push(publicRegistrationItem(selected.key, { ok: false, errorCategory: 'configuration', errorMessage: 'fixed_controller_or_resource_material_missing' }));
+      continue;
+    }
+    const sourceDocument = await json(resolve(root, existing.materials.didDocument));
+    const controllerIdentity = await json(resolve(root, controller.identityRef));
+    const sourceMetadata = sourceDocument.oanMetadata ?? {};
+    const sourceDescription = sourceMetadata.resourceDescription ?? {};
+    const label = `${sourceDescription.name ?? selected.key} Production E2E ${id}`;
+    const identityDir = resolve(stateRoot, selected.key);
+    const registration = await skill.register({
+      identityDir,
+      controllerIdentity,
+      generateIdentity: {
+        resourceLabel: label,
+        resourceType: existing.resourceType,
+        description: `${sourceDescription.description ?? 'OAN Agent Integration Lab resource.'} This distinct identity was created by production end-to-end run ${id} to verify Registrar acceptance, Root processing and Discovery propagation without modifying the fixed demonstration identities.`,
+        capabilityTags: [...new Set([...(sourceMetadata.capabilityTags ?? []), 'production-e2e'])],
+        authorizedDomains: sourceMetadata.authorizedDomains,
+        endpoint: existing.localEndpoint,
+        manifestUrl: existing.sourceRepository ?? 'https://github.com/OpenAgenet/oan-agent-integration-lab',
+        packageVersion: '1.0.0',
+        protocol: selected.protocol
+      }
+    });
+    if (!registration.ok) {
+      items.push(publicRegistrationItem(selected.key, registration));
+      continue;
+    }
+    const didDocument = registration.data?.files?.didDocument ? await json(registration.data.files.didDocument) : undefined;
+    const did = registration.localIdentity?.did ?? registration.data?.agentIdentity?.did;
+    if (!did || !didDocument) {
+      items.push(publicRegistrationItem(selected.key, { ok: false, errorCategory: 'local artifact error', errorMessage: registration.data?.fileSaveError ?? 'registration_succeeded_but_did_document_was_not_saved' }));
+      continue;
+    }
+    runtimeManifest.resources[selected.key] = {
+      did,
+      controllerDid: didDocument.controller,
+      resourceType: existing.resourceType,
+      packageVersion: '1.0.0',
+      protocol: selected.protocol,
+      localEndpoint: existing.localEndpoint,
+      sourceRepository: existing.sourceRepository,
+      identityRef: registration.data.files.oanIdentity,
+      materials: registration.data.files
+    };
+    runtimeResources.push({ ...selected, taskQueryIndex: runtimeResources.length });
+    items.push(publicRegistrationItem(selected.key, { ok: true, did, controllerDid: didDocument.controller, stage: registration.stage }));
+  }
+  const taskQueries = runtimeResources.map(resource => {
+    const entry = runtimeManifest.resources[resource.key];
+    return { query: `Production E2E ${id}`, protocol: resource.protocol, resourceType: entry.resourceType, limit: 100 };
+  });
+  const storedManifest = {
+    schemaVersion: 1,
+    runId: id,
+    baseUrl,
+    createdAt: now(),
+    controllers: runtimeManifest.controllers,
+    resources: Object.fromEntries(runtimeResources.map(resource => [resource.key, runtimeManifest.resources[resource.key]]))
+  };
+  await writeFile(resolve(stateRoot, 'run-manifest.json'), JSON.stringify(storedManifest, null, 2), { encoding: 'utf8', mode: 0o600 });
+  return {
+    manifest: runtimeManifest,
+    resources: runtimeResources,
+    taskQueries,
+    registration: result(items.length === selectedResources.length && items.every(item => item.status === STATUS.PASS) ? STATUS.PASS : STATUS.FAIL, {
+      code: 'production_write_run', runId: id, requested: selectedResources.length, accepted: items.filter(item => item.status === STATUS.PASS).length, items
+    })
+  };
+}
+
+async function waitForDiscovery(baseUrl, entries, timeoutMs, intervalMs, requestTimeoutMs) {
+  const deadline = Date.now() + timeoutMs;
+  const pending = new Set(entries.map(entry => entry.did));
+  while (pending.size && Date.now() < deadline) {
+    await Promise.all([...pending].map(async did => {
+      try {
+        const { body } = await request(baseUrl, `/discovery/index/resources/${encodeURIComponent(did)}`, {}, requestTimeoutMs);
+        if (body?.package?.resourceDid === did) pending.delete(did);
+      } catch { /* Publication is asynchronous; retry until the bounded deadline. */ }
+    }));
+    if (pending.size) await delay(intervalMs);
+  }
+  return [...pending];
 }
 
 function validatePackage(entry, packageResponse, expectedProtocol) {
@@ -90,21 +222,36 @@ async function probeProtocol(resource, timeoutMs, exercise) {
 }
 
 async function mutualStatus() {
-  return result(STATUS.UNSUPPORTED, { code: 'runtime_not_configured', detail: 'This read-only official flow does not invent a Runtime/Sidecar transport. Configure a real component adapter for mutual challenge-response.' });
+  return result(STATUS.UNSUPPORTED, { code: 'runtime_not_configured', detail: 'This official registry/discovery flow does not invent a Runtime/Sidecar transport. Configure a real component adapter for mutual challenge-response.' });
 }
 
 export async function runOfficialE2e(options = {}) {
   const config = options.config ?? await json(resolve(root, 'config/official-e2e-demo.json'));
-  const manifest = options.manifest ?? await json(resolve(root, 'config/oan-identities.json'));
+  let manifest = options.manifest ?? await json(resolve(root, 'config/oan-identities.json'));
   const baseUrl = trimUrl(options.baseUrl ?? config.baseUrl);
   const timeoutMs = options.timeoutMs ?? config.timeoutMs ?? 10000;
   const probeLocal = options.probeLocal ?? config.probeLocalEndpoints === true;
   const exercise = options.exercise ?? config.exerciseBusinessCalls === true;
   const writesEnabled = options.allowWrites === true || config.writesEnabled === true;
   if (writesEnabled && process.env.OAN_OFFICIAL_E2E_ALLOW_WRITES !== '1') throw new Error('official_writes_require_OAN_OFFICIAL_E2E_ALLOW_WRITES');
-  const report = { schemaVersion: 1, generatedAt: now(), scope: { baseUrl, writesEnabled, probeLocalEndpoints: probeLocal, exerciseBusinessCalls: exercise, sameHostLoopback: true }, officialNodes: {}, registration: writesEnabled
-    ? result(STATUS.BLOCKED, { code: 'official_registration_adapter_not_configured', detail: 'This flow is read-only. Use a separately reviewed Community Skill workflow with dedicated identities before adding an official write adapter.' })
-    : result(STATUS.PASS, { code: 'pre_registered_manifest', detail: 'The demo verifies the five identities already registered in the official Registrar; no production registration write is performed.' }), resources: [], summary: {} };
+  let selectedResources = config.resources ?? [];
+  let taskQueries = config.taskQueries ?? [];
+  const report = { schemaVersion: 1, generatedAt: now(), scope: { baseUrl, writesEnabled, probeLocalEndpoints: probeLocal, exerciseBusinessCalls: exercise, sameHostLoopback: true }, officialNodes: {}, registration: result(STATUS.PASS, { code: 'pre_registered_manifest', detail: 'The default demo reuses two fixed controllers and five fixed resources; no production registration write is performed.' }), resources: [], summary: {} };
+  if (writesEnabled) {
+    const adapter = options.registrationAdapter ?? registerProductionResources;
+    const outcome = await adapter({ config, manifest, baseUrl, timeoutMs, selectedResources });
+    manifest = outcome.manifest;
+    selectedResources = outcome.resources;
+    taskQueries = outcome.taskQueries;
+    report.registration = outcome.registration;
+    const entries = selectedResources.map(selected => manifest.resources?.[selected.key]).filter(Boolean);
+    report.registration.discoveryWait = {
+      timeoutMs: options.propagationTimeoutMs ?? config.writePropagationTimeoutMs ?? 180000,
+      intervalMs: options.propagationPollIntervalMs ?? config.writePropagationPollIntervalMs ?? 2000
+    };
+    report.registration.discoveryWait.pendingDids = await waitForDiscovery(baseUrl, entries, report.registration.discoveryWait.timeoutMs, report.registration.discoveryWait.intervalMs, timeoutMs);
+    report.registration.discoveryWait.status = report.registration.discoveryWait.pendingDids.length ? STATUS.FAIL : STATUS.PASS;
+  }
   const statusErrors = [];
   for (const [name, path, key] of [['registrar', '/registrar/status', 'registrarStatus'], ['discovery', '/discovery/status', 'discoveryStatus'], ['root', '/root/status', 'rootStatus']]) {
     try { const { body } = await request(baseUrl, path, {}, timeoutMs); report.officialNodes[key] = result(STATUS.PASS, { ...(name === 'registrar' ? { registrarDid: body.registrarDid } : {}), ...(name === 'discovery' ? { discoveryDid: body.discoveryDid } : {}), ...(name === 'root' ? { rootDid: body.rootDid } : {}) }); }
@@ -112,11 +259,11 @@ export async function runOfficialE2e(options = {}) {
   }
   try { const { body } = await request(baseUrl, '/discovery/root-authorization', {}, timeoutMs); report.officialNodes.rootAuthorization = result(body?.status === 'active' ? STATUS.PASS : STATUS.BLOCKED, { authorizationStatus: body?.status, rootReachable: body?.rootReachable }); } catch (error) { report.officialNodes.rootAuthorization = result(STATUS.BLOCKED, { code: error?.message || 'root_authorization_unavailable' }); }
   const queryResults = [];
-  for (const query of config.taskQueries ?? []) {
+  for (const query of taskQueries) {
     try { const { body } = await request(baseUrl, '/discovery/resources/query', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(query) }, timeoutMs); queryResults.push({ query, status: STATUS.PASS, candidates: Array.isArray(body?.candidates) ? body.candidates : [] }); }
     catch (error) { queryResults.push({ query, status: STATUS.BLOCKED, candidates: [], code: error?.message || 'discovery_query_failed' }); }
   }
-  for (const selected of config.resources ?? []) {
+  for (const selected of selectedResources) {
     const entry = manifest.resources?.[selected.key];
     const item = { key: selected.key, protocol: selected.protocol, ...(entry ? safeManifestEntry(entry) : {}), registration: undefined, discoveryByDid: undefined, discoveryByTask: undefined, evidence: undefined, endpoint: undefined, protocolProbe: undefined, mutualVerification: undefined, protectedCall: undefined };
     if (!entry) { item.discoveryByDid = result(STATUS.FAIL, { code: 'manifest_resource_missing' }); report.resources.push(item); continue; }
@@ -124,7 +271,8 @@ export async function runOfficialE2e(options = {}) {
       const { body } = await request(baseUrl, `/resources/${encodeURIComponent(entry.did)}`, {}, timeoutMs);
       const record = body?.record;
       const registered = record?.resourceDid === entry.did && record?.packageVersion === entry.packageVersion && record?.resourceType === entry.resourceType;
-      item.registration = result(registered ? STATUS.PASS : STATUS.FAIL, { ...(registered ? {} : { code: 'registrar_record_mismatch' }), resourceDid: record?.resourceDid, packageVersion: record?.packageVersion, resourceType: record?.resourceType, rootStatus: record?.rootStatus });
+      const rootAccepted = record?.rootStatus === 'resource-verified-and-queued';
+      item.registration = result(registered && rootAccepted ? STATUS.PASS : STATUS.FAIL, { ...(!registered ? { code: 'registrar_record_mismatch' } : !rootAccepted ? { code: 'root_acceptance_not_confirmed' } : {}), resourceDid: record?.resourceDid, packageVersion: record?.packageVersion, resourceType: record?.resourceType, rootStatus: record?.rootStatus });
     } catch (error) { item.registration = result(STATUS.BLOCKED, { code: error?.message || 'registrar_record_unavailable' }); }
     try {
       const { body } = await request(baseUrl, `/discovery/index/resources/${encodeURIComponent(entry.did)}`, {}, timeoutMs);
@@ -142,8 +290,9 @@ export async function runOfficialE2e(options = {}) {
     report.resources.push(item);
   }
   const all = report.resources;
+  const registrationComplete = report.registration.status === STATUS.PASS && (!writesEnabled || report.registration.discoveryWait?.status === STATUS.PASS);
   report.summary = {
-    l0: all.length && all.every(r => r.registration?.status === STATUS.PASS && r.discoveryByDid?.status === STATUS.PASS && r.discoveryByTask?.status === STATUS.PASS) && !statusErrors.length ? STATUS.PASS : STATUS.FAIL,
+    l0: registrationComplete && all.length && all.every(r => r.registration?.status === STATUS.PASS && r.discoveryByDid?.status === STATUS.PASS && r.discoveryByTask?.status === STATUS.PASS) && !statusErrors.length ? STATUS.PASS : STATUS.FAIL,
     l1: all.length && all.every(r => r.evidence?.status === STATUS.PASS) ? STATUS.PASS : STATUS.BLOCKED,
     mutual: all.length && all.every(r => r.mutualVerification?.status === STATUS.PASS) ? STATUS.PASS : STATUS.UNSUPPORTED,
     l2: all.length && all.every(r => r.protectedCall?.status === STATUS.PASS) ? STATUS.PASS : exercise ? STATUS.BLOCKED : STATUS.NOT_RUN
@@ -154,7 +303,7 @@ export async function runOfficialE2e(options = {}) {
 async function main() {
   const args = new Set(process.argv.slice(2));
   const config = await json(resolve(root, 'config/official-e2e-demo.json'));
-  const report = await runOfficialE2e({ config, probeLocal: args.has('--probe-local'), exercise: args.has('--exercise'), allowWrites: args.has('--allow-writes') });
+  const report = await runOfficialE2e({ config, probeLocal: args.has('--probe-local'), exercise: args.has('--exercise'), allowWrites: args.has('--production-write') || args.has('--allow-writes') });
   const output = args.has('--output') ? process.argv[process.argv.indexOf('--output') + 1] : resolve(root, config.reportDirectory ?? 'reports', 'official-e2e-demo.json');
   await mkdir(dirname(output), { recursive: true }); await writeFile(output, JSON.stringify(report, null, 2), { encoding: 'utf8', mode: 0o600 });
   console.log(JSON.stringify(report, null, 2));

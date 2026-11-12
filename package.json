@@ -22,6 +22,7 @@
     "integration:validate": "node scripts/validate-integration-coverage.mjs",
     "official:e2e:check": "node scripts/official-e2e-demo.mjs --require-l0",
     "official:e2e": "node scripts/official-e2e-demo.mjs",
+    "official:e2e:write": "node scripts/official-e2e-demo.mjs --production-write --require-l0",
     "g0:validate": "node scripts/validate-g0.mjs",
     "test:gates": "node --test test-cases/gates/*.test.mjs",
     "test:g5": "npm --prefix ../oan-identity-runtime run build && node --test test-cases/g5/*.test.mjs",

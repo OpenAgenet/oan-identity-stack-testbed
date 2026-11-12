@@ -7,8 +7,9 @@ import { createHash, randomBytes, randomUUID } from 'node:crypto';
 import { mkdir, readFile, rm, writeFile, appendFile, stat } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import { join, dirname, resolve } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import net from 'node:net';
+import { compactVerify, importJWK } from 'jose';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const labRoot = resolve(here, '..');
@@ -63,6 +64,19 @@ async function waitUnix(path, timeout = 8000) {
   }
   throw new Error('runtime_ipc_start_timeout');
 }
+async function waitRuntimeIpc(path, timeout = 8000) {
+  if (process.platform !== 'win32') return waitUnix(path, timeout);
+  const end = Date.now() + timeout;
+  while (Date.now() < end) {
+    const ready = await new Promise(resolveReady => {
+      const socket = net.connect(path, () => { socket.destroy(); resolveReady(true); });
+      socket.once('error', () => resolveReady(false));
+    });
+    if (ready) return;
+    await new Promise(resolveReady => setTimeout(resolveReady, 50));
+  }
+  throw new Error('runtime_ipc_start_timeout');
+}
 function a2aBody(value) {
   return JSON.stringify({ jsonrpc: '2.0', id: randomUUID(), method: 'SendStreamingMessage', params: { message: { messageId: randomUUID(), role: 'ROLE_USER', parts: [{ text: 'record:' + value }] }, configuration: { returnImmediately: false } } });
 }
@@ -99,7 +113,6 @@ export async function createSidecarAdapter(protocol, options = {}) {
       ] };
     },
     async setup(c) {
-      if (process.platform === 'win32') throw new Error('unix_runtime_ipc_required');
       if (!existsSync(sidecarBin) || !existsSync(runtimeIpc)) throw new Error('g5_component_binary_missing');
       context = c; ledger = c.ledger; callerDid = c.topology.actors.caller.did; resourceDid = c.topology.actors.resource.did;
       if (hermes && isA2a) {
@@ -126,20 +139,39 @@ export async function createSidecarAdapter(protocol, options = {}) {
       // directory is intentionally descriptive and can exceed that limit, so
       // keep the socket in /tmp with a short, run-unique name and remove it on
       // close. The generated IPC source/config remain in the private run dir.
-      socketPath = join('/tmp', `oan-g5-${randomUUID().slice(0, 12)}.sock`); backendToken = token(); runtimeToken = token();
       await mkdir(c.directory, { recursive: true, mode: 0o700 });
+      socketPath = process.platform === 'win32'
+        ? `\\\\.\\pipe\\oan-g5-${randomUUID().slice(0, 12)}`
+        : join('/tmp', `oan-g5-${randomUUID().slice(0, 12)}.sock`);
+      backendToken = token(); runtimeToken = token();
       const backendEntry = isA2a ? resolve(labRoot, 'dist/src/agents/a2a.js') : resolve(labRoot, 'dist/src/agents/mcp.js');
       backend = spawnLogged(process.execPath, [backendEntry], { logBase: join(c.directory, 'backend'), env: { ...process.env, PORT: String(backendPort), BIND_HOST: '127.0.0.1', INSTANCE_ID: isA2a ? 'g5-a2a-backend' : 'g5-mcp-backend', LEDGER_PATH: ledger, BACKEND_AUTH_TOKEN: backendToken } });
       await waitTcp(backendPort);
       const health = await httpProbe(backendPort, '/healthz');
       await debug('backend-health', { status: health.status, body: (await health.text()).slice(0, 1024) });
       const joseModule = resolve(labRoot, 'node_modules/jose/dist/webapi/index.js');
-      const ipcSource = `import { createAuthenticatedRuntimeIpc } from ${JSON.stringify(runtimeIpc)}; import { CompactSign, importJWK } from ${JSON.stringify(joseModule)}; const token=${JSON.stringify(runtimeToken)}, callerId=${JSON.stringify(callerDid)}, tenantId='g5-lab'; const resource=${JSON.stringify(resourceDid)}, resourceKey=${JSON.stringify(resourceIdentity.privateKeyJwk)}, resourceKid=${JSON.stringify(resourceIdentity.verificationMethodId)}; const server=createAuthenticatedRuntimeIpc({token,callerId,tenantId,verify: async input=>{ const e=input.envelope; if(!e || e.subjectDid!==${JSON.stringify(callerDid)} || e.audienceDid!==input.audience || e.requestId!==input.requestId || e.payloadDigest!==input.payloadDigest) throw new Error('message_binding_mismatch'); if(e.fault || e.operation==='forbidden') throw new Error('policy_denied'); if(input.callbackDid && input.callbackDid!==resource) throw new Error('callback_binding_mismatch'); const replay=input.requestId; if(globalThis.seen?.has(replay)) throw new Error('replay_detected'); globalThis.seen ??= new Set(); globalThis.seen.add(replay); return {subjectDid:${JSON.stringify(callerDid)},audienceDid:input.audience,requestId:input.requestId,payloadDigest:input.payloadDigest,callbackDid:input.callbackDid,callerId,tenantId}; }, sign: async intent=>{ const key=await importJWK(resourceKey,'EdDSA'); const envelope={...intent,senderDid:resource,verificationMethod:resourceKid}; const value=await new CompactSign(new TextEncoder().encode(JSON.stringify(envelope))).setProtectedHeader({alg:'EdDSA',kid:resourceKid,typ:'oan-sidecar-response+jws'}).sign(key); return {envelope,signature:{verificationMethod:resourceKid,value}}; }}); server.listen(${JSON.stringify(socketPath)});`;
-      runtimeFilePath = join('/tmp', `oan-g5-${randomUUID().slice(0, 12)}.mjs`);
+      const ipcSource = `import { createAuthenticatedRuntimeIpc } from ${JSON.stringify(pathToFileURL(runtimeIpc).href)}; import { CompactSign, importJWK } from ${JSON.stringify(pathToFileURL(joseModule).href)}; const token=${JSON.stringify(runtimeToken)}, callerId=${JSON.stringify(callerDid)}, tenantId='g5-lab'; const resource=${JSON.stringify(resourceDid)}, resourceKey=${JSON.stringify(resourceIdentity.privateKeyJwk)}, resourceKid=${JSON.stringify(resourceIdentity.verificationMethodId)}; const server=createAuthenticatedRuntimeIpc({token,callerId,tenantId,verify: async input=>{ const e=input.envelope; if(!e || e.subjectDid!==${JSON.stringify(callerDid)} || e.audienceDid!==input.audience || e.requestId!==input.requestId || e.payloadDigest!==input.payloadDigest) throw new Error('message_binding_mismatch'); if(e.fault || e.operation==='forbidden') throw new Error('policy_denied'); if(input.callbackDid && input.callbackDid!==resource) throw new Error('callback_binding_mismatch'); const replay=input.requestId; if(globalThis.seen?.has(replay)) throw new Error('replay_detected'); globalThis.seen ??= new Set(); globalThis.seen.add(replay); return {subjectDid:${JSON.stringify(callerDid)},audienceDid:input.audience,requestId:input.requestId,payloadDigest:input.payloadDigest,callbackDid:input.callbackDid,callerId,tenantId}; }, sign: async intent=>{ const key=await importJWK(resourceKey,'EdDSA'); const envelope={...intent,senderDid:resource,verificationMethod:resourceKid}; const value=await new CompactSign(new TextEncoder().encode(JSON.stringify(envelope))).setProtectedHeader({alg:'EdDSA',kid:resourceKid,typ:'oan-sidecar-response+jws'}).sign(key); return {envelope,signature:{verificationMethod:resourceKid,value}}; }}); server.listen(${JSON.stringify(socketPath)});`;
+      runtimeFilePath = process.platform === 'win32'
+        ? join(c.directory, `oan-g5-runtime-${randomUUID().slice(0, 12)}.mjs`)
+        : join('/tmp', `oan-g5-${randomUUID().slice(0, 12)}.mjs`);
       await writeFile(runtimeFilePath, ipcSource, { encoding: 'utf8', mode: 0o600 });
-      runtimeServer = spawnLogged(process.execPath, [runtimeFilePath], { logBase: join(c.directory, 'runtime') }); await waitUnix(socketPath);
-      const cfg = { resourceDid, backendUrl: `http://127.0.0.1:${backendPort}`, runtimeEndpoint: `unix:${socketPath}`, ingressBind: `127.0.0.1:${ingressPort}`, backendAuthToken: backendToken, runtimeBearer: runtimeToken, callerId: callerDid, tenantId: 'g5-lab', runtimeOwnerUid: process.getuid?.() ?? 0, responseSigning: true };
-      cfgPath = join('/tmp', `oan-g5-${randomUUID().slice(0, 12)}.json`); await writeFile(cfgPath, JSON.stringify(cfg), { encoding: 'utf8', mode: 0o600 });
+      runtimeServer = spawnLogged(process.execPath, [runtimeFilePath], { logBase: join(c.directory, 'runtime') }); await waitRuntimeIpc(socketPath);
+      const cfg = {
+        resourceDid,
+        backendUrl: `http://127.0.0.1:${backendPort}`,
+        runtimeEndpoint: `${process.platform === 'win32' ? 'pipe' : 'unix'}:${socketPath}`,
+        ingressBind: `127.0.0.1:${ingressPort}`,
+        backendAuthToken: backendToken,
+        runtimeBearer: runtimeToken,
+        callerId: callerDid,
+        tenantId: 'g5-lab',
+        ...(process.platform === 'win32' ? { runtimeOwnerPid: runtimeServer.pid } : { runtimeOwnerUid: process.getuid?.() ?? 0 }),
+        responseSigning: true,
+      };
+      cfgPath = process.platform === 'win32'
+        ? join(c.directory, `oan-g5-config-${randomUUID().slice(0, 12)}.json`)
+        : join('/tmp', `oan-g5-${randomUUID().slice(0, 12)}.json`);
+      await writeFile(cfgPath, JSON.stringify(cfg), { encoding: 'utf8', mode: 0o600 });
       sidecar = spawnLogged(sidecarBin, ['serve', cfgPath], { cwd: sidecarRoot, logBase: join(c.directory, 'sidecar') }); await waitTcp(ingressPort);
       await debug('ready', { backendPort, ingressPort, socketPath });
     },
@@ -178,7 +210,13 @@ export async function createSidecarAdapter(protocol, options = {}) {
       const responseText = await response.clone().text();
       const protocolError = responseText.includes('"error"') || responseText.includes('"error":');
       if (input.fault === 'replay') { const second = await fetch(`http://127.0.0.1:${ingressPort}${isA2a ? '/' : '/mcp'}`, { method: 'POST', headers, body }); const secondText = await second.text(); if (second.status < 400 && !secondText.includes('"error"')) throw new Error('replay_accepted'); return { outcome: 'rejected', trustedResult: false, errorCode: 'replay_detected', evidenceRefs: ['runtime:replay-bound'] }; }
-      const encodedResponse = response.headers.get('x-oan-response-envelope');
+      const proofMarker = '\nevent: oan-response-proof\ndata: ';
+      const proofOffset = responseText.lastIndexOf(proofMarker);
+      const streamedProof = proofOffset >= 0
+        ? responseText.slice(proofOffset + proofMarker.length).split(/\r?\n/, 1)[0]
+        : null;
+      const responsePayload = Buffer.from(proofOffset >= 0 ? responseText.slice(0, proofOffset) : responseText);
+      const encodedResponse = response.headers.get('x-oan-response-envelope') ?? streamedProof;
       const signedResponse = encodedResponse ? JSON.parse(Buffer.from(encodedResponse, 'base64url').toString('utf8')) : null;
       const verifyResponse = async bytes => {
         if (!signedResponse?.envelope || !signedResponse?.signature?.value) throw new Error('response_proof_missing');
@@ -189,13 +227,13 @@ export async function createSidecarAdapter(protocol, options = {}) {
       };
       if (input.fault === 'tampered-response') {
         if (!response.ok) throw new Error('sidecar_positive_failed');
-        const changed = Buffer.from(responseText); changed[changed.length - 1] ^= 1;
+        const changed = Buffer.from(responsePayload); changed[changed.length - 1] ^= 1;
         try { await verifyResponse(changed); throw new Error('tampered_response_accepted'); }
         catch (error) { if (error.message === 'tampered_response_accepted') throw error; return { outcome: 'rejected', trustedResult: false, errorCode: 'response_signature_invalid', evidenceRefs: ['sidecar:response-bound'] }; }
       }
       if (input.fault !== 'none') { if (response.status < 400 && !protocolError) throw new Error('fault_accepted'); return { outcome: 'rejected', trustedResult: false, errorCode: 'runtime_verification_failed', evidenceRefs: ['runtime:callback-bound'] }; }
       if (!response.ok) throw new Error(`sidecar_request_failed_${response.status}_${(await response.text()).slice(0,120)}`);
-      const text = await response.text(); if (!text) throw new Error('empty_backend_response'); await verifyResponse(Buffer.from(text));
+      const text = responsePayload.toString('utf8'); if (!text) throw new Error('empty_backend_response'); await verifyResponse(responsePayload);
       if (isA2a && (!text.includes('artifactUpdate') || !text.includes('statusUpdate') || !text.includes('TASK_STATE_COMPLETED'))) throw new Error('a2a_stream_not_observed');
       if (!isA2a) {
         const cancelBody = mcpSlow(1000);

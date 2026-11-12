@@ -5,6 +5,9 @@
   "exerciseBusinessCalls": false,
   "probeLocalEndpoints": false,
   "timeoutMs": 10000,
+  "writePropagationTimeoutMs": 180000,
+  "writePropagationPollIntervalMs": 2000,
+  "officialRunDirectory": ".state/official-runs",
   "taskQueries": [
     { "query": "OAN Agent Integration Lab", "protocol": "a2a", "resourceType": "agent_service", "limit": 100 },
     { "query": "OAN Agent Integration Lab", "protocol": "mcp", "resourceType": "mcp_server", "limit": 100 },

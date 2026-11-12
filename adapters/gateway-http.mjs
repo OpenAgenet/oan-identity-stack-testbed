@@ -5,9 +5,11 @@
 import assert from 'node:assert/strict';
 import { spawn } from 'node:child_process';
 import { createHash, randomBytes, randomUUID } from 'node:crypto';
-import { mkdir, readFile, rm, appendFile } from 'node:fs/promises';
+import { mkdir, readFile, rm, appendFile, stat, writeFile } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
 import { join, resolve } from 'node:path';
+import { pathToFileURL } from 'node:url';
+import net from 'node:net';
 import { compactVerify, importJWK } from 'jose';
 import { runtime, lab } from './g3-g4-host.mjs';
 import { faultsForLevel } from '../dist/src/integration/runner.js';
@@ -19,6 +21,19 @@ const token = () => randomBytes(48).toString('base64url');
 const digest = body => 'sha256:' + createHash('sha256').update(body).digest('hex');
 const portFor = (run, salt) => 46100 + (createHash('sha256').update(run + salt).digest().readUInt16BE(0) % 500);
 const waitTcp = async port => { for (let i=0;i<160;i++){ try { const net = await import('node:net'); await new Promise((resolveReady,reject)=>{const s=net.connect({host:'127.0.0.1',port},()=>{s.destroy();resolveReady()});s.once('error',reject)}); return; }catch{} await new Promise(r=>setTimeout(r,50)); } throw new Error('gateway_start_timeout'); };
+const waitRuntimeIpc = async (path, timeout=8000) => {
+  const end=Date.now()+timeout;
+  while(Date.now()<end){
+    if(process.platform==='win32'){
+      const ready=await new Promise(resolveReady=>{const socket=net.connect(path,()=>{socket.destroy();resolveReady(true)});socket.once('error',()=>resolveReady(false))});
+      if(ready)return;
+    }else{
+      try{if(((await stat(path)).mode&0o077)===0)return}catch{}
+    }
+    await new Promise(resolveReady=>setTimeout(resolveReady,50));
+  }
+  throw new Error('runtime_ipc_start_timeout');
+};
 const spawnLogged = (command,args,opts={}) => { const child=spawn(command,args,{cwd:lab,env:{...process.env,...opts.env},stdio:['ignore','pipe','pipe']}); if(opts.logBase){child.stdout.on('data',c=>void appendFile(opts.logBase+'.stdout.log',c));child.stderr.on('data',c=>void appendFile(opts.logBase+'.stderr.log',c));} else {child.stdout.resume();child.stderr.resume();} return child; };
 const stop = child => new Promise(resolve => { if(!child)return resolve(); const t=setTimeout(()=>{try{child.kill('SIGTERM')}catch{} resolve()},1500); child.once('exit',()=>{clearTimeout(t);resolve()}); });
 const b64 = value => Buffer.from(JSON.stringify(value)).toString('base64url');
@@ -27,7 +42,7 @@ const jsonRpc = value => JSON.stringify({jsonrpc:'2.0',id:randomUUID(),method:'S
 export async function createAdapter() {
   let context, backend, gateway, runtimeServer, backendPort, ingressPort, backendToken, runtimeToken, socketPath, configPath, runtimeFile;
   let callerDid, resourceDid, proxyDid, resourcePublicJwk, tenant = 'gateway-lab'; let seen = new Set();
-  const available = process.platform !== 'win32' && existsSync(gatewayBin);
+  const available = existsSync(gatewayBin);
   return {
     contractVersion: 1, ownsFixture: true,
     async capabilities() { return { levels: available ? ['L2'] : [], faults: available ? [...faultsForLevel('L2'),'restart-replay','concurrent-replay','vault-locked','wrong-tenant','ipc-impersonation'] : [], components:[{name:'oan-identity-gateway',version:'0.1.0'},{name:'oan-identity-runtime',version:'0.1.0'},{name:'@a2a-js/sdk',version:'1.3.0'}] }; },
@@ -38,16 +53,18 @@ export async function createAdapter() {
       proxyDid=manifest.controllers['controller-a'].did;
       resourcePublicJwk=JSON.parse(await readFile(resolve(lab, manifest.resources['a2a-b'].materials.oanIdentity),'utf8')).publicKeyJwk;
       backendPort=portFor(c.runId,'backend'); ingressPort=portFor(c.runId,'gateway'); backendToken=token(); runtimeToken=token();
-      socketPath=join('/tmp',`oan-g7-${randomUUID().slice(0,12)}.sock`); await mkdir(c.directory,{recursive:true,mode:0o700});
+      await mkdir(c.directory,{recursive:true,mode:0o700});
+      socketPath=process.platform==='win32'?`\\\\.\\pipe\\oan-g7-${randomUUID().slice(0,12)}`:join('/tmp',`oan-g7-${randomUUID().slice(0,12)}.sock`);
       backend=spawnLogged(process.execPath,[resolve(lab,'dist/src/agents/a2a.js')],{logBase:join(c.directory,'gateway-backend'),env:{PORT:String(backendPort),BIND_HOST:'127.0.0.1',INSTANCE_ID:'g7-backend',PUBLIC_URL:`http://127.0.0.1:${backendPort}/`,LEDGER_PATH:c.ledger,BACKEND_AUTH_TOKEN:backendToken}}); await waitTcp(backendPort);
       const ipc=resolve(lab,'../oan-identity-runtime/dist/host/verify-ipc.js');
       const identity = JSON.parse(await readFile(resolve(lab, manifest.resources['a2a-b'].materials.oanIdentity), 'utf8'));
       const joseModule = resolve(lab, 'node_modules/jose/dist/webapi/index.js');
-      const source=`import {createAuthenticatedRuntimeIpc} from ${JSON.stringify(ipc)}; import {CompactSign,importJWK} from ${JSON.stringify(joseModule)}; const token=${JSON.stringify(runtimeToken)}, callerId=${JSON.stringify(callerDid)}, tenantId=${JSON.stringify(tenant)}, target=${JSON.stringify(resourceDid)}, proxy=${JSON.stringify(proxyDid)}, key=${JSON.stringify(identity.privateKeyJwk)}, kid=${JSON.stringify(identity.verificationMethodId)}, seen=new Set(); const server=createAuthenticatedRuntimeIpc({token,callerId,tenantId,verify:async input=>{const e=input.envelope;if(!e||e.subjectDid!==callerId||e.audienceDid!==target||e.requestId!==input.requestId||e.payloadDigest!==input.payloadDigest||e.tenantId!==tenantId||e.proxyDid!==proxy)throw new Error('message_binding_mismatch');if(e.fault)throw new Error('policy_denied');if(seen.has(input.requestId))throw new Error('replay_detected');seen.add(input.requestId);return {subjectDid:callerId,audienceDid:input.audience,requestId:input.requestId,payloadDigest:input.payloadDigest,callerId,tenantId,...(e.delegationDigest?{delegationVerified:true,delegationDigest:e.delegationDigest}: {})};},sign:async intent=>{const jwk=await importJWK(key,'EdDSA');const envelope={...intent,senderDid:target,verificationMethod:kid};const value=await new CompactSign(new TextEncoder().encode(JSON.stringify(envelope))).setProtectedHeader({alg:'EdDSA',kid,typ:'oan-gateway-response+jws'}).sign(jwk);return {envelope,signature:{verificationMethod:kid,value}};}});server.listen(${JSON.stringify(socketPath)});`;
-      runtimeFile=join('/tmp',`oan-g7-${randomUUID().slice(0,12)}.mjs`); await (await import('node:fs/promises')).writeFile(runtimeFile,source,{encoding:'utf8',mode:0o600}); runtimeServer=spawnLogged(process.execPath,[runtimeFile],{logBase:join(c.directory,'gateway-runtime')});
-      for(let i=0;i<160;i++){try{const s=await (await import('node:fs/promises')).stat(socketPath);if((s.mode&0o077)===0)break}catch{} await new Promise(r=>setTimeout(r,50));}
-      const cfg={runtimeEndpoint:`unix:${socketPath}`,runtimeOwnerUid:process.getuid?.()??0,gatewayDid:proxyDid,ingressBind:`127.0.0.1:${ingressPort}`,runtimeBearer:runtimeToken,callerId:callerDid,backendAuthToken:backendToken,allowLoopbackHttp:true,routes:[{tenantId:tenant,resourceDid, destination:`http://127.0.0.1:${backendPort}`} ]};
-      configPath=join('/tmp',`oan-g7-${randomUUID().slice(0,12)}.json`); await (await import('node:fs/promises')).writeFile(configPath,JSON.stringify(cfg),{encoding:'utf8',mode:0o600}); gateway=spawnLogged(gatewayBin,['serve',configPath],{cwd:gatewayRoot,logBase:join(c.directory,'gateway')}); await waitTcp(ingressPort);
+      const source=`import {createAuthenticatedRuntimeIpc} from ${JSON.stringify(pathToFileURL(ipc).href)}; import {CompactSign,importJWK} from ${JSON.stringify(pathToFileURL(joseModule).href)}; const token=${JSON.stringify(runtimeToken)}, callerId=${JSON.stringify(callerDid)}, tenantId=${JSON.stringify(tenant)}, target=${JSON.stringify(resourceDid)}, proxy=${JSON.stringify(proxyDid)}, key=${JSON.stringify(identity.privateKeyJwk)}, kid=${JSON.stringify(identity.verificationMethodId)}, seen=new Set(); const server=createAuthenticatedRuntimeIpc({token,callerId,tenantId,verify:async input=>{const e=input.envelope;if(!e||e.subjectDid!==callerId||e.audienceDid!==target||e.requestId!==input.requestId||e.payloadDigest!==input.payloadDigest||e.tenantId!==tenantId||e.proxyDid!==proxy)throw new Error('message_binding_mismatch');if(e.fault)throw new Error('policy_denied');if(seen.has(input.requestId))throw new Error('replay_detected');seen.add(input.requestId);return {subjectDid:callerId,audienceDid:input.audience,requestId:input.requestId,payloadDigest:input.payloadDigest,callerId,tenantId,...(e.delegationDigest?{delegationVerified:true,delegationDigest:e.delegationDigest}: {})};},sign:async intent=>{const jwk=await importJWK(key,'EdDSA');const envelope={...intent,senderDid:target,verificationMethod:kid};const value=await new CompactSign(new TextEncoder().encode(JSON.stringify(envelope))).setProtectedHeader({alg:'EdDSA',kid,typ:'oan-gateway-response+jws'}).sign(jwk);return {envelope,signature:{verificationMethod:kid,value}};}});server.listen(${JSON.stringify(socketPath)});`;
+      runtimeFile=process.platform==='win32'?join(c.directory,`oan-g7-runtime-${randomUUID().slice(0,12)}.mjs`):join('/tmp',`oan-g7-${randomUUID().slice(0,12)}.mjs`);
+      await writeFile(runtimeFile,source,{encoding:'utf8',mode:0o600}); runtimeServer=spawnLogged(process.execPath,[runtimeFile],{logBase:join(c.directory,'gateway-runtime')}); await waitRuntimeIpc(socketPath);
+      const cfg={runtimeEndpoint:`${process.platform==='win32'?'pipe':'unix'}:${socketPath}`,...(process.platform==='win32'?{runtimeOwnerPid:runtimeServer.pid}:{runtimeOwnerUid:process.getuid?.()??0}),gatewayDid:proxyDid,ingressBind:`127.0.0.1:${ingressPort}`,runtimeBearer:runtimeToken,callerId:callerDid,backendAuthToken:backendToken,allowLoopbackHttp:true,routes:[{tenantId:tenant,resourceDid, destination:`http://127.0.0.1:${backendPort}`} ]};
+      configPath=process.platform==='win32'?join(c.directory,`oan-g7-config-${randomUUID().slice(0,12)}.json`):join('/tmp',`oan-g7-${randomUUID().slice(0,12)}.json`);
+      await writeFile(configPath,JSON.stringify(cfg),{encoding:'utf8',mode:0o600}); gateway=spawnLogged(gatewayBin,['serve',configPath],{cwd:gatewayRoot,logBase:join(c.directory,'gateway')}); await waitTcp(ingressPort);
     },
     async exercise(input) {
       const body=jsonRpc(input.value), requestId=input.requestId, payloadDigest=digest(body);

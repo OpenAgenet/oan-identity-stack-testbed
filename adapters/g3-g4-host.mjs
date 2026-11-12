@@ -8,7 +8,7 @@ import {randomBytes} from 'node:crypto';
 import * as runtime from '../../oan-identity-runtime/dist/index.js';
 import {SqliteBlobStore} from '../../oan-identity-runtime/dist/store/sqlite.js';
 import {verifyPinnedRootPackage} from '../../oan-sdk-ts/dist/packages/sdk-ts/src/index.js';
-import {faultMutation} from './g2-common.mjs';
+import {faultMutation,freshFixturePolicy} from './g2-common.mjs';
 export {runtime};
 export const lab=resolve(import.meta.dirname,'..');
 export const read=async file=>JSON.parse(await readFile(file,'utf8'));
@@ -22,10 +22,14 @@ export async function createHost(config){
   const resolvePeer=async did=>{
     const entry=Object.entries(manifest.resources).find(([,v])=>v.did===did);if(!entry)throw new Error('unknown_resource');
     const snapshot=await read(resolve(lab,`fixtures/feasibility/${entry[0]}.json`));
-    if(did===peer.did && fault!=='none'){
-      if(fault==='unknown-status')snapshot.observedAt='unknown';else faultMutation(fault)?.(snapshot);
-    }
-    const checked=await verifyPinnedRootPackage({resourcePackage:snapshot.package,expectedDid:did,anchor,observedAt:snapshot.observedAt,maxAgeMs:86400000});
+    if(did===peer.did && fault!=='none')faultMutation(fault)?.(snapshot);
+    // These frozen, Root-signed packages are cryptographic integration fixtures.
+    // Give each run a bounded local observation lease; live status is checked by
+    // the separate official read-only gate and is never inferred from this file.
+    const policy=fault==='unknown-status'
+      ? {observedAt:'unknown',maxAgeMs:86400000,now:Date.now()}
+      : freshFixturePolicy();
+    const checked=await verifyPinnedRootPackage({resourcePackage:snapshot.package,expectedDid:did,anchor,...policy});
     return {...checked,did,evidenceBinding:checked.packageHash,evidenceChecks:[
       ...['signature','documentBinding','registrationEvidence','registrationStatus','freshness'].map(name=>({name,status:'valid',source:snapshot.source})),
       ...['liveGovernance','liveRevocation','controllerBinding'].map(name=>({name,status:'unknown'})),

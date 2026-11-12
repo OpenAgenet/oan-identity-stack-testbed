@@ -73,6 +73,11 @@ export function copyFixture(fixture) {
   return structuredClone(fixture);
 }
 
+export function freshFixturePolicy() {
+  const observedAt = new Date().toISOString();
+  return { observedAt, maxAgeMs: 86_400_000, now: Date.parse(observedAt) + 1000 };
+}
+
 export async function verifyPackage(fixture, expectedDid, mutate) {
   const sdk = await loadSdk();
   const anchor = await loadAnchor();

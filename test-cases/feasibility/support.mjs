@@ -7,6 +7,7 @@ import { randomBytes } from 'node:crypto';
 import * as runtime from '../../../oan-identity-runtime/dist/index.js';
 import { SqliteBlobStore } from '../../../oan-identity-runtime/dist/store/sqlite.js';
 import { verifyPinnedRootPackage } from '../../../oan-sdk-ts/dist/packages/sdk-ts/src/index.js';
+import { freshFixturePolicy } from '../../adapters/g2-common.mjs';
 export { runtime };
 export const read = async p => JSON.parse(await readFile(p,'utf8'));
 export const lab = resolve(import.meta.dirname,'../..');
@@ -17,10 +18,10 @@ export async function evidence() {
   const verified=new Map(), snapshots={};
   for(const name of ['a2a-a','mcp']) {
     const snapshot=await read(resolve(lab,`fixtures/feasibility/${name}.json`)); snapshots[name]=snapshot;
-    const result=await verifyPinnedRootPackage({resourcePackage:snapshot.package,expectedDid:snapshot.package.resourceDid,anchor,observedAt:snapshot.observedAt,maxAgeMs:86400000});
+    const result=await verifyPinnedRootPackage({resourcePackage:snapshot.package,expectedDid:snapshot.package.resourceDid,anchor,...freshFixturePolicy()});
     verified.set(snapshot.package.resourceDid,{...result,did:snapshot.package.resourceDid});
   }
-  return {anchor,snapshots,verified,async resolvePeer(did){const v=verified.get(did);if(!v || v.validUntil <= Date.now())throw new Error('evidence_unknown_or_expired');return structuredClone(v);}};
+  return {anchor,snapshots,verified,policy:freshFixturePolicy,async resolvePeer(did){const v=verified.get(did);if(!v || v.validUntil <= Date.now())throw new Error('evidence_unknown_or_expired');return structuredClone(v);}};
 }
 export async function host(name,directory,proof,transport='http',peerName) {
   const manifest=await read(resolve(lab,'config/oan-identities.json')), actor=manifest.resources[name];
