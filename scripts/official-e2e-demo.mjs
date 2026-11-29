@@ -51,6 +51,23 @@ function runId() {
   return `${now().replace(/[-:.TZ]/g, '').slice(0, 14)}-${randomUUID().slice(0, 8)}`;
 }
 
+const productionDiscoveryProfiles = Object.freeze({
+  'a2a-a': 'initiate an A2A identity validation request and coordinate the caller side',
+  'a2a-b': 'receive an A2A validation task and return deterministic task artifacts',
+  mcp: 'provide deterministic MCP echo and isolated record tools for identity validation',
+  'hermes-a': 'coordinate outbound Hermes A2A identity validation calls',
+  'hermes-b': 'serve as the protected Hermes A2A validation responder'
+});
+
+export function productionDiscoveryProfile(key, label, endpoint) {
+  const task = productionDiscoveryProfiles[key] ?? `validate the ${label} service at ${endpoint}`;
+  return {
+    description: `This resource is intended to ${task}.`,
+    query: task,
+    capabilityTag: `production-e2e-${key}`
+  };
+}
+
 function controllerEntryForDid(manifest, did) {
   return Object.values(manifest.controllers ?? {}).find(entry => entry.did === did);
 }
@@ -99,6 +116,7 @@ async function registerProductionResources({ config, manifest, baseUrl, timeoutM
     const sourceMetadata = sourceDocument.oanMetadata ?? {};
     const sourceDescription = sourceMetadata.resourceDescription ?? {};
     const label = `${sourceDescription.name ?? selected.key} Production E2E ${id}`;
+    const discoveryProfile = productionDiscoveryProfile(selected.key, label, existing.localEndpoint);
     const identityDir = resolve(stateRoot, selected.key);
     const registration = await skill.register({
       identityDir,
@@ -106,11 +124,11 @@ async function registerProductionResources({ config, manifest, baseUrl, timeoutM
       generateIdentity: {
         resourceLabel: label,
         resourceType: existing.resourceType,
-        description: `${sourceDescription.description ?? 'OAN Agent Integration Lab resource.'} This distinct identity was created by production end-to-end run ${id} to verify Registrar acceptance, Root processing and Discovery propagation without modifying the fixed demonstration identities.`,
-        capabilityTags: [...new Set([...(sourceMetadata.capabilityTags ?? []), 'production-e2e'])],
+        description: `${discoveryProfile.description} ${sourceDescription.description ?? 'OAN identity stack testbed resource.'} This distinct identity was created by production end-to-end run ${id} to verify Registrar acceptance, Root processing and Discovery propagation without modifying the fixed demonstration identities.`,
+        capabilityTags: [...new Set([...(sourceMetadata.capabilityTags ?? []), 'production-e2e', discoveryProfile.capabilityTag])],
         authorizedDomains: sourceMetadata.authorizedDomains,
         endpoint: existing.localEndpoint,
-        manifestUrl: existing.sourceRepository ?? 'https://github.com/OpenAgenet/oan-agent-integration-lab',
+        manifestUrl: existing.sourceRepository ?? 'https://github.com/OpenAgenet/oan-identity-stack-testbed',
         packageVersion: '1.0.0',
         protocol: selected.protocol
       }
@@ -136,12 +154,12 @@ async function registerProductionResources({ config, manifest, baseUrl, timeoutM
       identityRef: registration.data.files.oanIdentity,
       materials: registration.data.files
     };
-    runtimeResources.push({ ...selected, taskQueryIndex: runtimeResources.length });
+    runtimeResources.push({ ...selected, taskQueryIndex: runtimeResources.length, taskQuery: discoveryProfile.query, capabilityTag: discoveryProfile.capabilityTag });
     items.push(publicRegistrationItem(selected.key, { ok: true, did, controllerDid: didDocument.controller, stage: registration.stage }));
   }
   const taskQueries = runtimeResources.map(resource => {
     const entry = runtimeManifest.resources[resource.key];
-    return { query: `Production E2E ${id}`, protocol: resource.protocol, resourceType: entry.resourceType, limit: 100 };
+    return { query: resource.taskQuery, protocol: resource.protocol, resourceType: entry.resourceType, capabilityTags: [resource.capabilityTag], limit: 100 };
   });
   const storedManifest = {
     schemaVersion: 1,

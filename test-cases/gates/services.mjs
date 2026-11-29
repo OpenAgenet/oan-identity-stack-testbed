@@ -73,10 +73,21 @@ export async function isolatedServices() {
       lifecycleState:metadata.lifecycleState,authorizedDomains:metadata.authorizedDomains};
     const pkg={...body,metadata,createdAt:new Date().toISOString(),rootProof:{rootDid:root.did,packageClaims:claims,proof:proof(root,claims)}};
     delete pkg.subjectControlProof;delete pkg.controllerAuthorizationProof;
-    const vc={issuer:registrar.did,type:['VerifiableCredential','OANResourceRegistrationCredential'],issuanceDate:new Date().toISOString(),
-      credentialSubject:{id:body.resourceDid,registrarDid:registrar.did,packageVersion:body.packageVersion,
-        didDocumentHash:body.didDocumentHash,metadataHash:body.metadataHash,packageHash:body.packageHash}};
-    vc.proof=proof(registrar,vc);records.set(body.resourceDid,pkg);credentials.set(body.resourceDid,vc);
+    const validFrom=new Date().toISOString();
+    const vc=await sdk.signVerifiableCredential({
+      '@context':['https://www.w3.org/ns/credentials/v2','https://www.openagenet.xyz/ns/credentials'],
+      id:`urn:oan:local-registration:${encode(Buffer.from(body.resourceDid,'utf8')).slice(0,32)}`,
+      issuer:registrar.did,type:['VerifiableCredential','OANResourceRegistrationCredential'],validFrom,
+      credentialSubject:{id:body.resourceDid,resourceType:body.resourceType,subjectType:m.subjectType,
+        registrarDid:registrar.did,packageVersion:body.packageVersion,didDocumentHash:body.didDocumentHash,
+        metadataHash:body.metadataHash,packageHash:body.packageHash,hashAlgorithm:'sha256',
+        authorizedDomains:m.authorizedDomains??[],externalIdentifiers:m.externalIdentifiers??[],
+        lifecycleState:body.metadata.lifecycleState??'active'},
+      credentialStatus:{id:`${endpoint}/credentials/${encode(Buffer.from(body.resourceDid,'utf8')).slice(0,32)}/status`,
+        type:'OANCredentialStatus',status:'active'},
+      credentialSchema:{id:'https://www.openagenet.xyz/schemas/credentials/OANResourceRegistrationCredential.json',type:'JsonSchema'},
+    },await sdk.createJwkOanSigner(registrar.verificationMethodId,registrar.privateKeyJwk),validFrom);
+    records.set(body.resourceDid,pkg);credentials.set(body.resourceDid,vc);
     return {status:'submitted',resourceDid:body.resourceDid,registrationCredential:vc};
   }
   const server=createServer(async(req,res)=>{

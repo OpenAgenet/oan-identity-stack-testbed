@@ -3,10 +3,17 @@
 // Email: jlxufly@gmail.com
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { runOfficialE2e, STATUS } from '../scripts/official-e2e-demo.mjs';
+import { productionDiscoveryProfile, runOfficialE2e, STATUS } from '../scripts/official-e2e-demo.mjs';
 
 const manifest = { resources: { one: { did: 'did:oan:test:one', resourceType: 'agent_service', controllerDid: 'did:oan:test:controller', packageVersion: '1.0.0', protocol: 'a2a', localEndpoint: 'http://127.0.0.1:4101/' } } };
 const config = { baseUrl: 'https://official.invalid', writesEnabled: false, probeLocalEndpoints: false, taskQueries: [{ query: 'agent', limit: 5 }], resources: [{ key: 'one', protocol: 'a2a', taskQueryIndex: 0 }] };
+
+test('production discovery profiles distinguish every testbed role', () => {
+  const profiles = ['a2a-a', 'a2a-b', 'mcp', 'hermes-a', 'hermes-b'].map(key => productionDiscoveryProfile(key, key, `http://127.0.0.1/${key}`));
+  assert.equal(new Set(profiles.map(profile => profile.query)).size, profiles.length);
+  assert.equal(new Set(profiles.map(profile => profile.capabilityTag)).size, profiles.length);
+  assert.ok(profiles.every(profile => profile.description.length > 40 && profile.description.includes(profile.query)));
+});
 
 function mockFetch(routes) {
   return async (url, options = {}) => {

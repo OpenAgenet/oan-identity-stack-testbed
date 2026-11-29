@@ -97,6 +97,16 @@ test('PUB-03: self-held credential recovery infers its own persisted controller 
     const before=p.services.requests.filter(r=>r.path==='/resources/register').length;
     const recovered=await backend.recoverResult(attempt,candidate);
     assert.equal(recovered.response.registrationCredential.credentialSubject.id,identity.did);
+    assert.deepEqual(recovered.response.registrationCredential['@context'],[
+      'https://www.w3.org/ns/credentials/v2','https://www.openagenet.xyz/ns/credentials',
+    ]);
+    assert.equal(typeof recovered.response.registrationCredential.validFrom,'string');
+    assert.equal(recovered.response.registrationCredential.issuanceDate,undefined);
+    assert.deepEqual({
+      type:recovered.response.registrationCredential.proof.type,
+      cryptosuite:recovered.response.registrationCredential.proof.cryptosuite,
+      proofPurpose:recovered.response.registrationCredential.proof.proofPurpose,
+    },{type:'DataIntegrityProof',cryptosuite:'eddsa-jcs-2022',proofPurpose:'assertionMethod'});
     assert.equal(p.services.requests.filter(r=>r.path==='/resources/register').length,before);
   }finally{await p.close();}
 });

@@ -1,5 +1,5 @@
 {
-  "name": "@openagenet/oan-agent-integration-lab",
+  "name": "@openagenet/oan-identity-stack-testbed",
   "version": "0.1.0",
   "private": true,
   "type": "module",

@@ -16,7 +16,7 @@ mkdir -p "$report"
 export TMPDIR="$workspace/../tmp"
 mkdir -p "$TMPDIR"
 export CARGO_BUILD_JOBS=1
-export OAN_LAB_ROOT="$workspace/oan-agent-integration-lab"
+export OAN_LAB_ROOT="$workspace/oan-identity-stack-testbed"
 unset OAN_LAB_LIVE OAN_LAB_TOPOLOGIES
 : > "$report/results.tsv"
 
@@ -32,7 +32,7 @@ step() {
   echo "PASS $name"
 }
 
-for repo in oan-sdk-ts oan-community-skill oan-identity-runtime oan-agent-integration-lab; do
+for repo in oan-sdk-ts oan-community-skill oan-identity-runtime oan-identity-stack-testbed; do
   step "install-$repo" "$repo" npm ci --no-audit --no-fund --ignore-scripts
   if [[ "$repo" == oan-community-skill ]]; then
     # Test the exact sibling SDK changes; do not change the published dependency/lockfile.
@@ -56,13 +56,13 @@ for repo in oan-sdk-ts oan-community-skill oan-identity-runtime oan-agent-integr
   step "unit-$repo" "$repo" npm test
 done
 
-step g0-contract oan-agent-integration-lab npm run g0:validate
-step coverage oan-agent-integration-lab npm run integration:validate
-step g1-g2-gates oan-agent-integration-lab npm run test:gates
+step g0-contract oan-identity-stack-testbed npm run g0:validate
+step coverage oan-identity-stack-testbed npm run integration:validate
+step g1-g2-gates oan-identity-stack-testbed npm run test:gates
 step runtime-lab oan-identity-runtime npm run test:lab
-step feasibility oan-agent-integration-lab npm run feasibility
-step native-topologies oan-agent-integration-lab node scripts/run-integration.mjs --native --require-ready
+step feasibility oan-identity-stack-testbed npm run feasibility
+step native-topologies oan-identity-stack-testbed node scripts/run-integration.mjs --native --require-ready
 for topology in sdk-register-discover skill-register-discover tools-register-discover runtime-mcp runtime-a2a-l1; do
-  step "$topology" oan-agent-integration-lab node scripts/run-integration.mjs "$topology" --require-ready
+  step "$topology" oan-identity-stack-testbed node scripts/run-integration.mjs "$topology" --require-ready
 done
 echo 'G0-G2 isolated verification completed; no production writes or service management requested.'

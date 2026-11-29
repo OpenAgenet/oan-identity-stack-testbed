@@ -37,7 +37,7 @@
       "requirement": "MCP-PROFILES",
       "owner": [
         "oan-identity-runtime",
-        "oan-agent-integration-lab"
+        "oan-identity-stack-testbed"
       ],
       "artifacts": [
         "config/identity-profiles.json"
@@ -79,7 +79,7 @@
       "owner": [
         "oan-sdk-ts",
         "oan-identity-runtime",
-        "oan-agent-integration-lab"
+        "oan-identity-stack-testbed"
       ],
       "artifacts": [
         "test-cases/error-codes.json"
@@ -169,7 +169,7 @@
       "requirement": "HERMES-ADAPTER",
       "owner": [
         "oan-community-skill",
-        "oan-agent-integration-lab"
+        "oan-identity-stack-testbed"
       ],
       "artifacts": [
         "adapters/hermes-skill-bridge.py",
