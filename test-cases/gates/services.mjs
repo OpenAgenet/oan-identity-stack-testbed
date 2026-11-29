@@ -12,6 +12,7 @@ export async function isolatedServices() {
   const sdk = await loadSdk();
   const root = await sdk.createOanIdentityRecord({label:'isolated-root',kind:'agent',resourceType:'skill'});
   const registrar = await sdk.createOanIdentityRecord({label:'isolated-registrar',kind:'agent',resourceType:'skill',did:'did:oan:RtAAn:HmxwA'+'1'.repeat(27)});
+  const registrarCredentialMethod = `${registrar.did}#key-multikey`;
   const records = new Map(), credentials = new Map(), requests = [];
   let dropNextResponse = false;
   const hash = value => 'sha256:' + createHash('sha256').update(sdk.canonicalJson(value),'utf8').digest('hex');
@@ -86,7 +87,7 @@ export async function isolatedServices() {
       credentialStatus:{id:`${endpoint}/credentials/${encode(Buffer.from(body.resourceDid,'utf8')).slice(0,32)}/status`,
         type:'OANCredentialStatus',status:'active'},
       credentialSchema:{id:'https://www.openagenet.xyz/schemas/credentials/OANResourceRegistrationCredential.json',type:'JsonSchema'},
-    },await sdk.createJwkOanSigner(registrar.verificationMethodId,registrar.privateKeyJwk),validFrom);
+    },await sdk.createJwkOanSigner(registrarCredentialMethod,registrar.privateKeyJwk),validFrom);
     records.set(body.resourceDid,pkg);credentials.set(body.resourceDid,vc);
     return {status:'submitted',resourceDid:body.resourceDid,registrationCredential:vc};
   }
@@ -123,7 +124,7 @@ export async function isolatedServices() {
   await new Promise((resolve,reject)=>{server.once('error',reject);server.listen(0,'127.0.0.1',resolve);});
   const endpoint='http://127.0.0.1:'+server.address().port;
   return {endpoint,registrarDid:registrar.did,records,requests,anchor:{rootDid:root.did,verificationMethod:root.verificationMethodId,publicKeyJwk:root.publicKeyJwk},
-    registrar:{did:registrar.did,verificationMethod:registrar.verificationMethodId,publicKeyJwk:registrar.publicKeyJwk},
+    registrar:{did:registrar.did,verificationMethod:registrarCredentialMethod,didDocument:registrar.didDocument},
     dropResponse(){dropNextResponse=true;},
     profile:{nodeSelectionMode:'custom-only',registrarEndpoint:endpoint,discoveryEndpoint:endpoint,registrarDid:registrar.did,retryPolicy:{maxAttempts:1,delayMs:0}},
     async close(){await new Promise((resolve,reject)=>{server.close(e=>e?reject(e):resolve());server.closeAllConnections();});}};
