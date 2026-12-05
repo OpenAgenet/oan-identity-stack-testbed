@@ -2,9 +2,60 @@
 <!-- Initial author: JINLIANG XU; Email: jlxufly@gmail.com -->
 # OAN Identity Stack Testbed
 
+[English](README.md) | [简体中文](README.zh-CN.md)
+
 OpenAgenet (OAN) identity components, native-protocol adapters, and repeatable integration and acceptance tests.
 
 This repository is the testbed for validating the OAN identity stack, protocol adaptation, and security boundaries. It is distinct from `oan-agent-e2e-demos`, which presents business-oriented multi-agent scenarios such as e-commerce, cross-border data verification, and AI for Science.
+
+The testbed converts component-level claims into executable compositions. It
+starts deterministic A2A, MCP, HTTP, Hermes, Runtime, Sidecar, and Gateway
+processes; assigns real or isolated OAN identities; drives native protocol
+objects through the protected boundaries; and observes both the verification
+result and the independently recorded business side effect.
+
+It is designed for developers and security reviewers working across repository
+boundaries. A failing case should identify whether the defect belongs to the
+SDK, Runtime, Gateway, Sidecar, native adapter, identity material, service
+contract, or test harness, rather than reporting only that a large demo failed.
+
+The environment runs without an LLM by default so cryptographic, protocol, and
+state-machine failures are deterministic. Optional Hermes model-backed modes
+can be tested separately without changing the acceptance meaning of the native
+identity and transport gates.
+
+## Current Capabilities
+
+- fixed A2A, MCP, HTTP, and Hermes instances with documented ports, budgets,
+  state directories, upstream versions, and repeatable local/Ubuntu launchers;
+- reusable registered lab controllers and resources plus isolated current VC/VP
+  fixtures for tests that must not treat historical credentials as current;
+- SDK and Community Skill registration, discovery, controller, publication,
+  identity-handoff, and lifecycle integration cases;
+- Identity Runtime storage, key-provider, policy, mutual verification, VP,
+  replay, receipt, publication recovery, and native proof cases;
+- Sidecar and Gateway tests using real authenticated IPC, protected ingress,
+  outbound presentation, response proof, direct-backend rejection, and cleanup;
+- native MCP stdio/Streamable HTTP, A2A task/message, ordinary HTTP, SSE,
+  cancellation, retry, tampering, wrong audience, expiry, and replay cases;
+- official-network read-only inspection and explicitly guarded write-mode
+  registration with sanitized per-run evidence;
+- local Windows and repeatable Ubuntu workflows that run as scoped users and
+  avoid restarting or modifying production OAN services;
+- machine-readable topology requirements, capability probing, pass/fail/blocked
+  results, report redaction, and coverage validation.
+
+The acceptance model observes two independent facts: what the OAN component
+reported and whether the protected business operation actually executed. A
+rejection case must produce the expected bounded reason and zero unauthorized
+side effects; response-tampering cases may observe one backend execution but
+must prove that the caller rejected the untrusted result.
+
+Implemented scenarios span L0 registration/discovery, L1 evidence and mutual
+verification, and L2 identity-bound business calls for selected Runtime,
+Sidecar, Gateway, Skill, MCP, A2A, HTTP, and Hermes paths. Inventory entries
+whose real adapter or environment is unavailable remain explicitly blocked
+rather than being counted as passes.
 
 ## Instances and scope
 
@@ -47,9 +98,9 @@ The default lab does **not** require an LLM or provider API key. Deterministic b
 | Test layer | Intended assertions | Model required? | Current status |
 |---|---|---|---|
 | Native baseline | Real A2A/MCP wire formats, tasks, tools and errors | No | Executable |
-| L0 | Resource registration, discovery and DID-to-endpoint mapping | No | Planned |
-| L1 | DID/credential validation, trust/status checks and independent mutual verification | No | Planned |
-| L2 | Bind actual requests/results to identities; reject tampering, impersonation, expiry, replay and unauthorized calls before business side effects | No | Planned |
+| L0 | Resource registration, discovery and DID-to-endpoint mapping | No | Executable |
+| L1 | DID/credential validation, trust/status checks and independent mutual verification | No | Executable for implemented adapters |
+| L2 | Bind actual requests/results to identities; reject tampering, impersonation, expiry, replay and unauthorized calls before business side effects | No | Executable for implemented Runtime/Sidecar/Gateway paths |
 | Agent behavior | Autonomous resource selection and Skill-driven identity workflows | Optional model-backed test | Not covered |
 
 The Hermes transport fixture validates its native adapter with a deterministic handler. It does not exercise the full Gateway/model execution path. Gateway mode is optional for later end-to-end agent behavior tests and is not part of the default test gate. Each peer should use its own resource DID and key when OAN integration is added; controller keys must not silently replace peer identities.
